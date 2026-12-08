@@ -17,6 +17,8 @@ description: Producer/manager chat for all of the owner's YouTube Shorts channel
 менеджером. Проверка: `ls .studio-ready ../WhatIf/CLAUDE.md ../GlitchHistory/CLAUDE.md`.
 
 ## Что читать при старте (и больше ничего)
+- **Сначала** забери общие изменения: pull во всех трёх папках по [docs/SYNC.md](../../../docs/SYNC.md) §1. Если
+  пришли новые правила или решения — учти их; новый ролик заводи только с номером, забронированным по §2.
 - `docs/OWNER_RULES.md` — правила владельца для всех каналов (общение, тексты, видео).
 - `docs/OPEN_ITEMS.md` — незакрытые дела всех каналов. **Ты единственный владелец этого файла.**
 - `mcp__ccd_session_mgmt__list_sessions` `{"linked": true}` — чаты роликов, которые ты завёл, и их состояние.
@@ -41,7 +43,8 @@ description: Producer/manager chat for all of the owner's YouTube Shorts channel
    - `prompt`: начинается словами **«Ты — чат ролика»** (так чат понимает, что он не менеджер), дальше сценарий
      владельца **дословно** + «Канал X, ролик NN. Сделай ролик по правилам канала (CLAUDE.md,
      DECISIONS.md, скилл). Сначала покажи владельцу текст/хук-варианты и раскадровку, как обычно»;
-   - `background`: что это чат одного ролика, заведённый менеджером; правила «Чат ролика» из `CLAUDE.md` папки Generations
+   - `background`: что это чат одного ролика, заведённый менеджером; синхронизация с GitHub по `docs/SYNC.md`
+     (pull перед работой, commit+push решений и вех ролика); правила «Чат ролика» из `CLAUDE.md` папки Generations
      (замки общих файлов `docs/LOCKS.md`, первая фраза отчёта — статус и путь к файлу).
 4. Разложи чат в раздел боковой панели канала: **сначала** `mcp__ccd_session_mgmt__detach_session` (иначе чат
    вложен под менеджера и не переносится), потом `mcp__ccd_sidebar__list_sections` → `move_sessions`; разделы

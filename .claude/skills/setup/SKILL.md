@@ -48,7 +48,13 @@ description: Первая установка видео-студии (Generation
 Включи длинные пути для git: `git config --global core.longpaths true`.
 
 ### 3. Репозитории каналов
-- Репозитории публичные (GitHub владельца) — аккаунт GitHub не нужен, клонирование без входа.
+- Репозитории публичные (GitHub владельца): клонирование без входа. Но студия — **общая память** (docs/SYNC.md):
+  чаты отправляют свои решения и правки обратно. Для этого человек: принимает приглашение владельца в соавторы
+  всех трёх репозиториев (https://github.com/notifications), задаёт имя и скрытую почту GitHub
+  (`git config --global user.name/user.email`, почта из GitHub → Settings → Emails), а при первом push входит в
+  GitHub в окне браузера сам. Проверка: `git -C "$GEN" push --dry-run` без ошибки доступа.
+- Создай локальные файлы из шаблонов, если их нет: `docs/LOCKS.md` ← `docs/LOCKS.template.md`,
+  `docs/OPEN_ITEMS.md` ← `docs/OPEN_ITEMS.template.md` (они не в git — у каждого компьютера свои).
 - Адреса бери от адреса самого Generations: `git -C "$GEN" remote get-url origin` → замени `Generations` на
   `WhatIf` и `GlitchHistory`.
 - Клонируй рядом, если папок ещё нет:

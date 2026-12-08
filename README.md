@@ -32,6 +32,9 @@ git -c core.longpaths=true clone https://github.com/Almaz192/Generations.git
 Как писать менеджеру и давать правки — [docs/HOW_TO_WORK.md](docs/HOW_TO_WORK.md).
 
 ## Важно
+- **Общая память на троих.** Чаты сами забирают чужие изменения перед работой и отправляют свои решения и правки
+  в GitHub ([docs/SYNC.md](docs/SYNC.md)). Для этого примите приглашение владельца в соавторы всех трёх
+  репозиториев (письмо от GitHub или https://github.com/notifications) и при первой отправке войдите в GitHub.
 - **Всегда открывайте папку `Generations`**, даже для What If и Glitch History: там менеджер и общие правила
   ([docs/OWNER_RULES.md](docs/OWNER_RULES.md)).
 - Папки каналов должны лежать рядом: `<папка>/Generations`, `<папка>/WhatIf`, `<папка>/GlitchHistory`;

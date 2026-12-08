@@ -30,3 +30,7 @@ study/**/*.webp
 
 # не публикуем (остаётся только на диске владельца)
 saved/retro-modern/
+
+# локальное для каждого компьютера (шаблоны — *.template.md)
+docs/LOCKS.md
+docs/OPEN_ITEMS.md
