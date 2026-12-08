@@ -1,0 +1,35 @@
+{
+ "name": "Wall Clock",
+ "authors": {
+  "PierreB3D": "All"
+ },
+ "polycount": 3658,
+ "dimensions": [
+  320.4909861087799,
+  47.2230945505423,
+  320.4909861087799
+ ],
+ "categories": [
+  "collection: project_lighthouse",
+  "decorative",
+  "appliances"
+ ],
+ "tags": [
+  "time",
+  "timepiece",
+  "watch",
+  "watchface",
+  "wall clock",
+  "analog",
+  "modern",
+  "office decor",
+  "home interior",
+  "admin",
+  "office",
+  "90s"
+ ],
+ "description": "Free 4K model of a modern wall clock with a worn metal bezel, clear glass, bold numerals, gray hour/minute hands, and a slim red second hand on a clean dial.",
+ "id": "wall_clock",
+ "url": "https://polyhaven.com/a/wall_clock",
+ "license": "CC0"
+}

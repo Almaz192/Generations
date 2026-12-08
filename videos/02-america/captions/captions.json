@@ -1,0 +1,402 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "Every generation gets",
+   "f0": 1,
+   "f1": 35
+  },
+  {
+   "text": "to run America",
+   "f0": 35,
+   "f1": 61
+  },
+  {
+   "text": "for ONE day!",
+   "f0": 61,
+   "f1": 107
+  },
+  {
+   "text": "And one",
+   "f0": 107,
+   "f1": 115
+  },
+  {
+   "text": "of them",
+   "f0": 115,
+   "f1": 134
+  },
+  {
+   "text": "DESTROYS it",
+   "f0": 134,
+   "f1": 161
+  },
+  {
+   "text": "before midnight!",
+   "f0": 161,
+   "f1": 193
+  },
+  {
+   "text": "Boomers' first order:",
+   "f0": 206,
+   "f1": 249
+  },
+  {
+   "text": "declare war",
+   "f0": 249,
+   "f1": 267
+  },
+  {
+   "text": "on Germany",
+   "f0": 267,
+   "f1": 297
+  },
+  {
+   "text": "Immediately",
+   "f0": 297,
+   "f1": 330
+  },
+  {
+   "text": "Nobody has",
+   "f0": 330,
+   "f1": 347
+  },
+  {
+   "text": "the heart",
+   "f0": 347,
+   "f1": 357
+  },
+  {
+   "text": "to tell him",
+   "f0": 357,
+   "f1": 371
+  },
+  {
+   "text": "Germany's been",
+   "f0": 371,
+   "f1": 389
+  },
+  {
+   "text": "an ally",
+   "f0": 389,
+   "f1": 409
+  },
+  {
+   "text": "since 1955",
+   "f0": 409,
+   "f1": 458
+  },
+  {
+   "text": "Gen X's",
+   "f0": 471,
+   "f1": 489
+  },
+  {
+   "text": "first law:",
+   "f0": 489,
+   "f1": 513
+  },
+  {
+   "text": "it's 1985 again",
+   "f0": 513,
+   "f1": 569
+  },
+  {
+   "text": "Every car",
+   "f0": 569,
+   "f1": 580
+  },
+  {
+   "text": "on the road",
+   "f0": 580,
+   "f1": 596
+  },
+  {
+   "text": "is now",
+   "f0": 596,
+   "f1": 609
+  },
+  {
+   "text": "a DeLorean",
+   "f0": 609,
+   "f1": 639
+  },
+  {
+   "text": "And the new",
+   "f0": 639,
+   "f1": 649
+  },
+  {
+   "text": "national anthem",
+   "f0": 649,
+   "f1": 676
+  },
+  {
+   "text": "is Billie Jean",
+   "f0": 676,
+   "f1": 710
+  },
+  {
+   "text": "So before",
+   "f0": 710,
+   "f1": 724
+  },
+  {
+   "text": "every game,",
+   "f0": 724,
+   "f1": 749
+  },
+  {
+   "text": "the whole stadium",
+   "f0": 749,
+   "f1": 779
+  },
+  {
+   "text": "stands up",
+   "f0": 779,
+   "f1": 802
+  },
+  {
+   "text": "and moonwalks",
+   "f0": 802,
+   "f1": 838
+  },
+  {
+   "text": "Millennials' America",
+   "f0": 851,
+   "f1": 885
+  },
+  {
+   "text": "runs on wellness",
+   "f0": 885,
+   "f1": 926
+  },
+  {
+   "text": "Every morning starts",
+   "f0": 926,
+   "f1": 956
+  },
+  {
+   "text": "with national yoga",
+   "f0": 956,
+   "f1": 994
+  },
+  {
+   "text": "Fridays are",
+   "f0": 994,
+   "f1": 1017
+  },
+  {
+   "text": "mental health days",
+   "f0": 1017,
+   "f1": 1047
+  },
+  {
+   "text": "The national drink:",
+   "f0": 1047,
+   "f1": 1083
+  },
+  {
+   "text": "iced coffee,",
+   "f0": 1083,
+   "f1": 1110
+  },
+  {
+   "text": "even in January",
+   "f0": 1110,
+   "f1": 1147
+  },
+  {
+   "text": "America's never been",
+   "f0": 1147,
+   "f1": 1182
+  },
+  {
+   "text": "this calm",
+   "f0": 1182,
+   "f1": 1205
+  },
+  {
+   "text": "Or this caffeinated",
+   "f0": 1224,
+   "f1": 1263
+  },
+  {
+   "text": "Gen Z's",
+   "f0": 1276,
+   "f1": 1292
+  },
+  {
+   "text": "president starts",
+   "f0": 1292,
+   "f1": 1316
+  },
+  {
+   "text": "with a vlog:",
+   "f0": 1316,
+   "f1": 1343
+  },
+  {
+   "text": "A day",
+   "f0": 1343,
+   "f1": 1354
+  },
+  {
+   "text": "in the life",
+   "f0": 1354,
+   "f1": 1370
+  },
+  {
+   "text": "of the president",
+   "f0": 1370,
+   "f1": 1401
+  },
+  {
+   "text": "New rule:",
+   "f0": 1401,
+   "f1": 1422
+  },
+  {
+   "text": "a law",
+   "f0": 1422,
+   "f1": 1437
+  },
+  {
+   "text": "only passes",
+   "f0": 1437,
+   "f1": 1459
+  },
+  {
+   "text": "if it gets",
+   "f0": 1459,
+   "f1": 1471
+  },
+  {
+   "text": "a million likes",
+   "f0": 1471,
+   "f1": 1506
+  },
+  {
+   "text": "And the",
+   "f0": 1506,
+   "f1": 1514
+  },
+  {
+   "text": "White House throws",
+   "f0": 1514,
+   "f1": 1537
+  },
+  {
+   "text": "the biggest party",
+   "f0": 1537,
+   "f1": 1560
+  },
+  {
+   "text": "in its history,",
+   "f0": 1560,
+   "f1": 1590
+  },
+  {
+   "text": "where everyone's",
+   "f0": 1590,
+   "f1": 1615
+  },
+  {
+   "text": "filming",
+   "f0": 1615,
+   "f1": 1635
+  },
+  {
+   "text": "Gen Alpha's America:",
+   "f0": 1649,
+   "f1": 1693
+  },
+  {
+   "text": "Robux is",
+   "f0": 1693,
+   "f1": 1714
+  },
+  {
+   "text": "the national currency",
+   "f0": 1714,
+   "f1": 1753
+  },
+  {
+   "text": "Homework is illegal",
+   "f0": 1753,
+   "f1": 1796
+  },
+  {
+   "text": "Every phone",
+   "f0": 1796,
+   "f1": 1812
+  },
+  {
+   "text": "in the country",
+   "f0": 1812,
+   "f1": 1830
+  },
+  {
+   "text": "gets swapped",
+   "f0": 1830,
+   "f1": 1848
+  },
+  {
+   "text": "for an iPad",
+   "f0": 1848,
+   "f1": 1878
+  },
+  {
+   "text": "At nine pm,",
+   "f0": 1878,
+   "f1": 1905
+  },
+  {
+   "text": "the president",
+   "f0": 1905,
+   "f1": 1928
+  },
+  {
+   "text": "addresses the nation",
+   "f0": 1928,
+   "f1": 1959
+  },
+  {
+   "text": "The whole speech",
+   "f0": 1959,
+   "f1": 1982
+  },
+  {
+   "text": "is two words:",
+   "f0": 1982,
+   "f1": 2017
+  },
+  {
+   "text": "Six,",
+   "f0": 2017,
+   "f1": 2029
+  },
+  {
+   "text": "seven!",
+   "f0": 2029,
+   "f1": 2081
+  },
+  {
+   "text": "Wall Street crashes",
+   "f0": 2081,
+   "f1": 2113
+  },
+  {
+   "text": "before he puts",
+   "f0": 2113,
+   "f1": 2134
+  },
+  {
+   "text": "his hands down",
+   "f0": 2134,
+   "f1": 2159
+  }
+ ]
+}

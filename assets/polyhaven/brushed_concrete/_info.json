@@ -1,0 +1,32 @@
+{
+ "name": "Brushed Concrete ",
+ "authors": {
+  "Dario Barresi": "Processing",
+  "Dimitrios Savva": "Photography"
+ },
+ "polycount": null,
+ "dimensions": [
+  2500,
+  2500
+ ],
+ "categories": [
+  "man made",
+  "dirty",
+  "floor",
+  "plaster-concrete",
+  "concrete"
+ ],
+ "tags": [
+  "rough",
+  "weathered",
+  "dirty",
+  "floor",
+  "ground",
+  "discolored",
+  "stained"
+ ],
+ "description": "Free 8K texture of rough brushed concrete with circular trowel marks, weathered discoloration, stains and subtle surface pitting.",
+ "id": "brushed_concrete",
+ "url": "https://polyhaven.com/a/brushed_concrete",
+ "license": "CC0"
+}

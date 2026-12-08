@@ -1,0 +1,22 @@
+{
+ "_readme": "Assets added by the gen02 White House / Oval Office / Europe map task. Same fields as catalog.json.",
+ "updated": "2026-11-29",
+ "assets": [
+  {
+   "name": "ne_110m_admin_0_countries",
+   "kind": "vector-data",
+   "source": "Natural Earth",
+   "sourceId": "ne_110m_admin_0_countries",
+   "author": "Natural Earth (NACIS)",
+   "url": "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/",
+   "license": "Public domain",
+   "path": "assets/naturalearth/ne_110m_admin_0_countries.geojson",
+   "tris": null,
+   "textureSize": null,
+   "sizeKB": 819,
+   "location": "europe map (gen02)",
+   "tags": ["map", "europe", "countries", "outlines", "geography"],
+   "notes": "Source GeoJSON kept in assets/naturalearth/ (not shipped). assets/naturalearth/convert_europe.py makes app/src/videos/gen02/locations/wh/europe110.ts (57 countries, 1756 points, LAEA 15E 52N, 1100 x 1050 design px, 27 KB)."
+  }
+ ]
+}

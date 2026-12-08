@@ -1,0 +1,153 @@
+  -0.18s  f   -6  amb_fireplace_eve[5.70-6.50] -12LU a fire pop on the mantel (key)
+   0.00s  f    0  bed amb_fireplace_eve -17 LU -> f265
+   0.13s  f    4  ~fast pull-back from the fireplace -15LU
+   0.22s  f    6  amb_fireplace_eve[8.15-8.95] -12LU a fire pop on the mantel (key)
+   0.60s  f   18  pen_writing[0.20-0.70] -22LU a pen scratches (light)
+   0.62s  f   18  amb_fireplace_eve[5.70-6.50] -12LU a fire pop on the mantel (key)
+   1.00s  f   30  soft era shimmer -20LU
+   1.07s  f   32  pen_writing[0.55-1.05] -22LU a pen scratches (light)
+   1.40s  f   42  soft era shimmer -20LU
+   1.53s  f   46  pen_writing[0.90-1.40] -22LU a pen scratches (light)
+   1.77s  f   53  soft era shimmer -20LU
+   2.00s  f   60  pen_writing[1.25-1.75] -22LU a pen scratches (light)
+   2.17s  f   65  soft era shimmer -20LU
+   2.57s  f   77  TV hum 1962 / 2015
+   2.63s  f   79  soft era shimmer -17LU
+   2.83s  f   85  ~TV commercial jingle (1950s chime, small speaker) -17LU
+   5.50s  f  165  ~TV commercial jingle (1950s chime, small speaker) -17LU
+   5.50s  f  165  ~the TV potato dances (boing) -18LU
+   5.90s  f  177  ~the TV potato dances (boing) -18LU
+   6.53s  f  196  ~TV switches to the price card (ding) -12LU
+   6.70s  f  201  ~price card: tiny register ring -18LU
+   7.93s  f  238  paper_rustle[0.15-0.60] -24LU he turns round
+   8.13s  f  244  ~the kid begs: please? (soft cartoon plucks) -17LU
+   8.68s  f  260  gift_rip_lid[1.30-2.00] -11LU lid slides off (key)
+   8.70s  f  261  bed amb_xmas_morning -17 LU -> f345
+   8.77s  f  263  gift_rip_lid[0.00-0.90] -9LU the wrapping rips (key)
+   8.87s  f  266  paper_rustle[0.15-1.00] -19LU paper rustle
+   9.17s  f  275  a part hops out (small whoosh)
+   9.32s  f  280  plastic_parts[0.15-0.70] -11LU a plastic part (eyes / nose / mouth)
+  10.03s  f  301  a part hops out (small whoosh)
+  10.18s  f  305  plastic_parts[0.55-1.10] -11LU a plastic part (eyes / nose / mouth)
+  10.77s  f  323  a part hops out (small whoosh)
+  10.77s  f  323  gift_rip_lid[1.30-1.90] -14LU the empty box tips (scrape)
+  10.92s  f  328  plastic_parts[0.95-1.50] -11LU a plastic part (eyes / nose / mouth)
+  11.20s  f  336  ~settle knock (wood) -14LU
+  11.20s  f  336  ~the box settles (knock) -12LU
+  11.33s  f  340  ~the box is empty: wah wah wah wahhh -18LU
+  11.43s  f  343  bed amb_kitchen62 -19 LU -> f424
+  11.73s  f  352  potato_sack[0.00-1.20] -10LU the potato grab (key)
+  12.43s  f  373  paper_rustle[0.15-0.60] -26LU her apron turns
+  12.50s  f  375  ~Mom turns around (dun-dun) -16LU
+  13.10s  f  393  potato_plop[0.00-0.70] -10LU the potato put on the table (proud beat)
+  13.17s  f  395  ~proud sparkle -17LU
+  13.37s  f  401  ~a plastic part clicks on -15LU
+  14.03s  f  421  bed amb_fireplace_eve -18 LU -> f685
+  14.10s  f  423  soft era shimmer -17LU
+  14.13s  f  424  cube_twist[0.15-0.90] -15LU cube twisting
+  14.63s  f  439  cube_twist[0.30-1.05] -14LU cube twisting
+  15.13s  f  454  cube_twist[0.45-1.20] -13LU cube twisting
+  15.63s  f  469  cube_twist[0.60-1.35] -13LU cube twisting
+  16.13s  f  484  cube_twist[0.15-0.90] -12LU cube twisting
+  16.63s  f  499  cube_twist[0.30-1.05] -9LU cube twisting (louder)
+  16.97s  f  509  cube_twist[0.45-1.20] -11LU cube twisting
+  17.47s  f  524  cube_twist[0.60-1.35] -10LU cube twisting
+  17.63s  f  529  cube_twist[0.50-1.10] -8LU a frantic burst of clicks
+  17.77s  f  533  cube_twist[0.60-1.20] -8LU a frantic burst of clicks
+  17.90s  f  537  cube_twist[0.70-1.30] -8LU a frantic burst of clicks
+  18.97s  f  569  cube_twist[0.40-0.90] -14LU the cube is handed to Dad
+  19.10s  f  573  ~the cube lands in his hand -20LU
+  19.87s  f  596  paper_rustle[0.15-0.70] -22LU Dad's sweater shrug
+  19.93s  f  598  ~Dad shrugs (meh) -17LU
+  21.40s  f  642  sticker_peel[0.10-0.75] -9LU a sticker peels off (key)
+  21.73s  f  652  sticker_peel[0.45-1.10] -9LU a sticker peels off (key)
+  21.73s  f  652  sticker_peel[0.90-1.15] -15LU sticker pressed on
+  21.80s  f  654  ~solved: the smug ta-da -15LU
+  22.00s  f  660  sticker_peel[0.80-1.45] -9LU a sticker peels off (key)
+  22.73s  f  682  bed amb_xmas_morning -17 LU -> f886
+  22.80s  f  684  soft era shimmer -17LU
+  24.93s  f  748  gift_rip_lid[0.00-0.90] -12LU the box flaps open
+  25.12s  f  754  gift_rip_lid[1.30-2.00] -11LU the box lid (key)
+  25.27s  f  758  toy_robot_chirps[0.00-0.60] -13LU the toy rises (soft whirr)
+  26.17s  f  785  toy_robot_chirps[0.40-1.10] -19LU the toy hums while Millennial looks at it (filler, no frame from the picture)
+  27.03s  f  811  toy_giggle_creepy[0.00-0.45] -15LU it talks (cute chirp)
+  27.20s  f  816  toy_robot_chirps[1.40-1.90] -9LU eyelid blink click (key)
+  27.27s  f  818  toy_giggle_creepy[0.50-0.60] -15LU it talks (second chirp)
+  28.30s  f  849  toy_giggle_creepy[0.20-0.90] -17LU a new word
+  28.30s  f  849  ~learned: a bright accent -14LU
+  29.43s  f  883  bed amb_bedroom98 -14 LU -> f1015
+  29.43s  f  883  toy_giggle_creepy[0.05-1.00] -10LU the toy chatters non-stop (key)
+  29.43s  f  883  ~tension riser -24LU
+  29.43s  f  883  ~the toy's eyes glow (cold ting) -19LU
+  29.77s  f  893  plastic_parts[1.00-1.45] -13LU the toy rattles on the shelf
+  29.98s  f  899  plastic_parts[1.00-1.45] -13LU the toy rattles on the shelf
+  30.25s  f  908  plastic_parts[1.00-1.45] -13LU the toy rattles on the shelf
+  30.47s  f  914  toy_giggle_creepy[0.15-1.10] -11LU the toy chatters non-stop (key)
+  30.70s  f  921  paper_rustle[0.15-1.10] -16LU he turns it over (blanket)
+  30.83s  f  925  ~heartbeat -17LU
+  30.91s  f  927  plastic_parts[0.15-0.70] -17LU toy handled
+  31.30s  f  939  ~heartbeat -17LU
+  31.63s  f  949  ~no off switch: a low bwomp -13LU
+  31.73s  f  952  ~descending despair -19LU
+  32.77s  f  983  screwdriver_squeak[0.20-0.90] -11LU screwdriver squeaks on the screw (key)
+  33.13s  f  994  screwdriver_squeak[0.40-1.10] -11LU screwdriver squeaks on the screw (key)
+  33.50s  f 1005  screwdriver_squeak[0.60-1.30] -11LU screwdriver squeaks on the screw (key)
+  33.65s  f 1010  plastic_parts[0.15-0.50] -15LU door clicks
+  33.70s  f 1011  ~the battery door pops off -11LU
+  33.83s  f 1015  bed amb_bedroom98 -27 LU -> f1048
+  33.83s  f 1015  ~batteries fall -24LU
+  33.83s  f 1015  ~the toy powers down (key) -11LU
+  33.87s  f 1016  plastic_parts[1.00-1.45] -11LU batteries land (key)
+  34.01s  f 1020  plastic_parts[1.00-1.40] -16LU a battery bounces
+  34.10s  f 1023  ~relief exhale -16LU
+  34.87s  f 1046  bed amb_xmas_morning -17 LU -> f1278
+  34.87s  f 1046  hoverboard ride whirr (looped) -17 LU
+  34.93s  f 1048  soft era shimmer -17LU
+  35.97s  f 1079  hoverboard_pass[0.00-2.00] -10LU hoverboard whirrs past (key accent)
+  37.63s  f 1129  hoverboard_pass[0.00-2.00] -10LU hoverboard whirrs past (key accent)
+  40.67s  f 1220  ~TV news sting (key) -11LU
+  40.73s  f 1222  news lower-third whoosh
+  40.80s  f 1224  ~the hoverboard smokes (hiss) -13LU
+  41.30s  f 1239  ~a flame whooshes up (key) -11LU
+  41.50s  f 1245  ~the family gasps (no voices: a breath-in) -17LU
+  41.77s  f 1253  ~shock stab on 'fire' -15LU
+  42.42s  f 1273  footsteps_concrete[0.05-1.60] -9LU Dad's footsteps on concrete (key)
+  42.50s  f 1275  bed amb_garage15 -15 LU -> f1381
+  43.93s  f 1318  ~the board leaves his hands -22LU
+  44.20s  f 1326  board_clunk[0.00-1.20] -8LU the board clunks onto the concrete (key)
+  45.10s  f 1353  extinguisher_down[0.00-1.00] -9LU extinguisher close-up accent (key)
+  45.30s  f 1359  ~extinguisher: low accent -17LU
+  45.57s  f 1367  ~sad little bell -23LU
+  45.77s  f 1373  pen_writing[0.15-0.85] -13LU Dear (pen)
+  45.93s  f 1378  bed amb_kitchen26 -17 LU -> f1709
+  46.00s  f 1380  soft era shimmer -17LU
+  46.60s  f 1398  pen_writing[0.90-1.50] -17LU writing the letter
+  47.27s  f 1418  pen_writing[0.90-1.50] -17LU writing the letter
+  47.93s  f 1438  pen_writing[0.90-1.50] -17LU writing the letter
+  48.43s  f 1453  pen_writing[0.15-1.17] -13LU PS5 (pen)
+  49.40s  f 1482  ~PS5 appears -21LU
+  49.60s  f 1488  pen_writing[0.60-1.42] -13LU GTA (pen)
+  50.37s  f 1511  ~GTA appears -21LU
+  50.43s  f 1513  pen_writing[0.30-0.72] -13LU dashes (pen)
+  50.80s  f 1524  ~dashes appears -21LU
+  50.83s  f 1525  ~the tablet lights up -14LU
+  51.50s  f 1545  ~dreamy sparkle over the poster-city (filler) -22LU
+  52.33s  f 1570  ~dreamy sparkle over the poster-city (filler) -22LU
+  53.43s  f 1603  pen_writing[0.20-0.82] -12LU TOTAL (pen)
+  53.92s  f 1618  pen_writing[1.50-1.72] -11LU underline stroke
+  54.09s  f 1623  pen_writing[1.50-1.68] -11LU underline stroke
+  54.40s  f 1632  ~the pen lifts -22LU
+  54.47s  f 1634  ~cha-ching (the total) -21LU
+  54.50s  f 1635  chair_creak[0.10-1.00] -12LU the chair creaks as he leans back (key)
+  55.43s  f 1663  paper_rustle[0.20-0.75] -12LU Grandpa takes the paper
+  56.06s  f 1682  glasses_fold[0.15-0.75] -9LU glasses off (key)
+  56.60s  f 1698  ~twice! (dun-dun) -14LU
+  56.83s  f 1705  bed amb_xmas_morning -17 LU -> f1817
+  56.83s  f 1705  gift_rip_lid[0.00-1.05] -9LU gift-wrap rip (key)
+  57.10s  f 1713  paper_rustle[0.15-1.00] -15LU tissue paper
+  57.93s  f 1738  ~Grandpa's proud 'hm' (cartoon, warm) -15LU
+  58.67s  f 1760  potato_plop[0.00-0.90] -9LU close-up on the potato (soft, warm)
+  58.70s  f 1761  ~warm low bump under the reveal -16LU
+  59.13s  f 1774  ~Alpha's confused let-down -19LU
+  59.53s  f 1786  ~the gentle Christmas sting -16LU
+  59.73s  f 1792  sleigh-bell tail to the end (loop rhyme with the first frame)

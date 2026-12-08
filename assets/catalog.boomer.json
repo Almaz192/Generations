@@ -1,0 +1,55 @@
+{
+ "_readme": "Boomer locations of video 01 (BankInterior L7, FloridaRoad L8, RV prop). Same fields as catalog.json; merge into it when convenient. path is relative to app/public. tris = triangles after optimisation. bbox in metres [x, y, z]; for textures it is the real-world tile size.",
+ "updated": "2026-11-28",
+ "assets": [
+  {
+   "name": "wall_clock", "kind": "model", "source": "Poly Haven", "sourceId": "wall_clock", "author": "PierreB3D",
+   "url": "https://polyhaven.com/a/wall_clock", "license": "CC0", "path": "assets/models/wall_clock/wall_clock.glb",
+   "tris": 3551, "textureSize": 1024, "sizeKB": 1520, "bbox": [0.32, 0.32, 0.047], "location": "bank",
+   "tags": ["bank", "clock", "wall clock", "office"],
+   "notes": "Face toward +z, origin at the back centre (stands vertical, x/y = face). Used at scale 2.1 on the counter pediment. Glass is BLEND. gltf-transform optimize --texture-size 1024, no compression."
+  },
+  {
+   "name": "chandelier_02", "kind": "model", "source": "Poly Haven", "sourceId": "Chandelier_02", "author": "Kirill Sannikov",
+   "url": "https://polyhaven.com/a/Chandelier_02", "license": "CC0", "path": "assets/models/chandelier_02/chandelier_02.glb",
+   "tris": 20703, "textureSize": 1024, "sizeKB": 1132, "bbox": [0.68, 0.91, 0.62], "location": "bank",
+   "tags": ["bank", "chandelier", "brass", "ceiling", "classic"],
+   "notes": "Hook at y 0.91, bottom at y 0.06. Material 'Chandelier_02_bulb' is swapped for an emissive one in code (BankInterior bulbs()). Used at scale 2.3."
+  },
+  {
+   "name": "velour_velvet", "kind": "texture", "source": "Poly Haven", "sourceId": "velour_velvet", "author": "colormass (photo), Rico Cilliers",
+   "url": "https://polyhaven.com/a/velour_velvet", "license": "CC0", "path": "assets/textures/velour_velvet/",
+   "maps": ["color.jpg", "normal_gl.jpg", "arm.jpg"], "textureSize": 1024, "sizeKB": 2504, "bbox": [2.84, 2.73], "location": "bank",
+   "tags": ["velvet", "red", "rope", "stanchion"], "notes": "Velvet ropes of the queue stanchions (tinted darker red)."
+  },
+  {
+   "name": "dark_wood", "kind": "texture", "source": "Poly Haven", "sourceId": "dark_wood", "author": "Dimitrios Savva (photo), Dario Barresi, Rico Cilliers",
+   "url": "https://polyhaven.com/a/dark_wood", "license": "CC0", "path": "assets/textures/dark_wood/",
+   "maps": ["color.jpg", "normal_gl.jpg", "arm.jpg"], "textureSize": 1024, "sizeKB": 1688, "bbox": [2.0, 2.0], "location": "bank",
+   "tags": ["wood", "mahogany", "counter", "desk"], "notes": "Teller counter, frieze, desks, MANAGER plate block. Brightened in code with a colour multiplier > 1 (albedo is very dark)."
+  },
+  {
+   "name": "sparse_grass", "kind": "texture", "source": "Poly Haven", "sourceId": "sparse_grass", "author": "Amal Kumar",
+   "url": "https://polyhaven.com/a/sparse_grass", "license": "CC0", "path": "assets/textures/sparse_grass/",
+   "maps": ["color.jpg", "normal_gl.jpg", "arm.jpg"], "textureSize": 1024, "sizeKB": 3300, "bbox": [2.0, 2.0], "location": "florida",
+   "tags": ["sand", "grass", "verge", "ground"], "notes": "Sandy verges and the far ground of the Florida road (tinted warm)."
+  },
+  {
+   "name": "country_club", "kind": "hdri", "source": "Poly Haven", "sourceId": "country_club", "author": "Sergej Majboroda",
+   "url": "https://polyhaven.com/a/country_club", "license": "CC0", "path": "assets/hdri/country_club_1k.hdr",
+   "textureSize": 1024, "sizeKB": 1692, "location": "bank", "tags": ["indoor", "victorian", "hall", "windows"],
+   "notes": "Environment light / reflections of the bank hall (not shown as background)."
+  },
+  {
+   "name": "evening_road_01_puresky", "kind": "hdri", "source": "Poly Haven", "sourceId": "evening_road_01_puresky", "author": "Sergej Majboroda, Jarod Guest",
+   "url": "https://polyhaven.com/a/evening_road_01_puresky", "license": "CC0", "path": "assets/hdri/evening_road_01_puresky_1k.hdr",
+   "textureSize": 1024, "sizeKB": 1280, "location": "florida", "tags": ["sky", "sunset", "outdoor"],
+   "notes": "Environment light / chrome reflections on the Florida road; the visible sky is a painted shader."
+  }
+ ],
+ "builtInCode": [
+  "RV (props/RV.tsx): ~10k triangles, all canvas textures brush-painted (livery, curtains, sticker, plate, grille, awning).",
+  "Palms (locations/boomer/palms.tsx): 3 procedural variants, ~1.3k triangles each, ~75 instances; saw-palmetto scrub cards, 240 instances.",
+  "Bank hall architecture, counter, vault door, stanchions, bell, MANAGER plate: code (BankInterior.tsx)."
+ ]
+}

@@ -1,0 +1,998 @@
+{
+ "_readme": "Asset catalog. path is relative to app/public. tris = triangles after optimisation. textureSize = max texture side (px). bbox = model size in metres [x width, y height, z depth], Y-up, floor at y=0; for textures it is the real-world tile size. Geometry is uncompressed (no Draco/Meshopt decoder needed). Sources (unpacked downloads) live in assets/<source>/<id>/.",
+ "updated": "2026-11-28",
+ "assets": [
+  {
+   "name": "street_lamp_01",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "street_lamp_01",
+   "author": "Josh Dean",
+   "url": "https://polyhaven.com/a/street_lamp_01",
+   "license": "CC0",
+   "path": "assets/models/street_lamp_01/street_lamp_01.glb",
+   "tris": 20052,
+   "textureSize": 1024,
+   "sizeKB": 849,
+   "bbox": [
+    0.7,
+    3.87,
+    0.39
+   ],
+   "location": "plaza",
+   "tags": [
+    "plaza",
+    "street",
+    "lamp",
+    "victorian",
+    "cast iron",
+    "classic"
+   ],
+   "notes": "Classic lamp post 3.87 m. Glass panes BLEND. Lossless simplify 30.6k -> 20k tris."
+  },
+  {
+   "name": "park_bench",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "modular_street_seating",
+   "author": "Stuart Attenborrow",
+   "url": "https://polyhaven.com/a/modular_street_seating",
+   "license": "CC0",
+   "path": "assets/models/park_bench/park_bench.glb",
+   "tris": 8281,
+   "textureSize": 1024,
+   "sizeKB": 1594,
+   "bbox": [
+    2.45,
+    0.87,
+    0.67
+   ],
+   "location": "plaza",
+   "tags": [
+    "plaza",
+    "park",
+    "bench",
+    "timber slats",
+    "steel",
+    "modern street furniture"
+   ],
+   "notes": "One complete bench (backrest, armrests) extracted from the modular set, centred, floor at y=0. Lossless simplify 12.5k -> 8.3k tris."
+  },
+  {
+   "name": "trash_can",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "metal_trash_can",
+   "author": "GurJas Studios",
+   "url": "https://polyhaven.com/a/metal_trash_can",
+   "license": "CC0",
+   "path": "assets/models/trash_can/trash_can.glb",
+   "tris": 6310,
+   "textureSize": 1024,
+   "sizeKB": 767,
+   "bbox": [
+    0.78,
+    0.91,
+    0.56
+   ],
+   "location": "plaza",
+   "tags": [
+    "plaza",
+    "street",
+    "trash",
+    "bin",
+    "galvanized"
+   ],
+   "notes": "Clean (non-rust) galvanized can only. Lid is a separate node \"metal_trash_can_lid\" leaning on the side: hide it for an open bin."
+  },
+  {
+   "name": "potted_tree",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "potted_plant_01",
+   "author": "Rico Cilliers",
+   "url": "https://polyhaven.com/a/potted_plant_01",
+   "license": "CC0",
+   "path": "assets/models/potted_tree/potted_tree.glb",
+   "tris": 35240,
+   "textureSize": 1024,
+   "sizeKB": 2111,
+   "bbox": [
+    0.59,
+    1.34,
+    0.63
+   ],
+   "location": "plaza",
+   "tags": [
+    "plaza",
+    "planter",
+    "potted tree",
+    "terracotta urn",
+    "entrance",
+    "interior"
+   ],
+   "notes": "Small tree in a terracotta urn, 1.35 m (scale x1.3-1.5 for an entrance planter). Simplified 176k -> 35k tris (ratio 0.2), looks the same; leaves alpha MASK."
+  },
+  {
+   "name": "tree_small",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "tree_small_02",
+   "author": "Rico Cilliers",
+   "url": "https://polyhaven.com/a/tree_small_02",
+   "license": "CC0",
+   "path": "assets/models/tree_small/tree_small.glb",
+   "tris": 113493,
+   "textureSize": 1024,
+   "sizeKB": 6608,
+   "bbox": [
+    2.94,
+    4.56,
+    4.26
+   ],
+   "location": "plaza",
+   "tags": [
+    "plaza",
+    "park",
+    "tree",
+    "broadleaf",
+    "background"
+   ],
+   "notes": "Young broadleaf tree 4.56 m. Source 2.06M tris: 60% of leaf clusters removed (rest scaled x1.4), then meshopt simplify -> 113k tris. Leaves BLEND -> MASK. For background / out-of-focus use; canopy is slim, not a big shade tree. Heavy source .bin deleted (re-download from url)."
+  },
+  {
+   "name": "pavingstones128",
+   "kind": "texture",
+   "source": "ambientCG",
+   "sourceId": "PavingStones128",
+   "author": "ambientCG (Lennart Demes)",
+   "url": "https://ambientcg.com/a/PavingStones128",
+   "license": "CC0",
+   "path": "assets/textures/pavingstones128/",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 1698,
+   "bbox": [
+    3.5,
+    3.5
+   ],
+   "location": "plaza",
+   "maps": [
+    "color",
+    "normal_gl",
+    "roughness",
+    "ao"
+   ],
+   "tags": [
+    "plaza",
+    "paving",
+    "pavers",
+    "ground"
+   ],
+   "notes": "bbox = real-world tile size (m) for UV repeat. Files: color.jpg, normal_gl.jpg, roughness.jpg, ao.jpg."
+  },
+  {
+   "name": "large_square_pattern_01",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "large_square_pattern_01",
+   "author": "Rob Tuytel",
+   "url": "https://polyhaven.com/a/large_square_pattern_01",
+   "license": "CC0",
+   "path": "assets/textures/large_square_pattern_01/",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 1144,
+   "bbox": [
+    3,
+    3
+   ],
+   "location": "plaza",
+   "maps": [
+    "color",
+    "normal_gl",
+    "arm"
+   ],
+   "tags": [
+    "plaza",
+    "sidewalk",
+    "concrete slabs",
+    "grass joints",
+    "ground"
+   ],
+   "notes": "bbox = real-world tile size (m) for UV repeat. Files: color.jpg, normal_gl.jpg, arm.jpg (arm: R=AO, G=roughness, B=metalness)."
+  },
+  {
+   "name": "asphalt_04",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "asphalt_04",
+   "author": "Jenelle van Heerden, Sergej Majboroda",
+   "url": "https://polyhaven.com/a/asphalt_04",
+   "license": "CC0",
+   "path": "assets/textures/asphalt_04/",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 1425,
+   "bbox": [
+    4.04,
+    4.04
+   ],
+   "location": "plaza",
+   "maps": [
+    "color",
+    "normal_gl",
+    "arm"
+   ],
+   "tags": [
+    "road",
+    "asphalt",
+    "street",
+    "highway"
+   ],
+   "notes": "bbox = real-world tile size (m) for UV repeat. Files: color.jpg, normal_gl.jpg, arm.jpg (arm: R=AO, G=roughness, B=metalness)."
+  },
+  {
+   "name": "marble_01",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "marble_01",
+   "author": "Rob Tuytel",
+   "url": "https://polyhaven.com/a/marble_01",
+   "license": "CC0",
+   "path": "assets/textures/marble_01/",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 459,
+   "bbox": [
+    1.5,
+    1.5
+   ],
+   "location": "plaza",
+   "maps": [
+    "color",
+    "normal_gl",
+    "arm"
+   ],
+   "tags": [
+    "facade",
+    "limestone",
+    "ashlar",
+    "stone blocks",
+    "bank",
+    "classic",
+    "wall"
+   ],
+   "notes": "Despite the name it looks like beige limestone ashlar: main bank facade. bbox = real-world tile size (m) for UV repeat. Files: color.jpg, normal_gl.jpg, arm.jpg (arm: R=AO, G=roughness, B=metalness)."
+  },
+  {
+   "name": "white_sandstone_blocks_02",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "white_sandstone_blocks_02",
+   "author": "Rob Tuytel",
+   "url": "https://polyhaven.com/a/white_sandstone_blocks_02",
+   "license": "CC0",
+   "path": "assets/textures/white_sandstone_blocks_02/",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 1431,
+   "bbox": [
+    2,
+    2
+   ],
+   "location": "plaza",
+   "maps": [
+    "color",
+    "normal_gl",
+    "arm"
+   ],
+   "tags": [
+    "wall",
+    "sandstone",
+    "brick",
+    "rustic",
+    "side buildings"
+   ],
+   "notes": "Rough small-brick sandstone: secondary walls, plinths, side buildings. bbox = real-world tile size (m) for UV repeat. Files: color.jpg, normal_gl.jpg, arm.jpg (arm: R=AO, G=roughness, B=metalness)."
+  },
+  {
+   "name": "marble012",
+   "kind": "texture",
+   "source": "ambientCG",
+   "sourceId": "Marble012",
+   "author": "ambientCG (Lennart Demes)",
+   "url": "https://ambientcg.com/a/Marble012",
+   "license": "CC0",
+   "path": "assets/textures/marble012/",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 1209,
+   "bbox": [
+    2,
+    2
+   ],
+   "location": "plaza",
+   "maps": [
+    "color",
+    "normal_gl",
+    "roughness"
+   ],
+   "tags": [
+    "marble",
+    "columns",
+    "steps",
+    "bank interior",
+    "floor",
+    "white",
+    "grey"
+   ],
+   "notes": "Physical size not given by source; ~2 m assumed. bbox = real-world tile size (m) for UV repeat. Files: color.jpg, normal_gl.jpg, roughness.jpg."
+  },
+  {
+   "name": "grass004",
+   "kind": "texture",
+   "source": "ambientCG",
+   "sourceId": "Grass004",
+   "author": "ambientCG (Lennart Demes)",
+   "url": "https://ambientcg.com/a/Grass004",
+   "license": "CC0",
+   "path": "assets/textures/grass004/",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 2210,
+   "bbox": [
+    1.4,
+    1.4
+   ],
+   "location": "plaza",
+   "maps": [
+    "color",
+    "normal_gl",
+    "roughness",
+    "ao"
+   ],
+   "tags": [
+    "grass",
+    "lawn",
+    "park",
+    "hedge (stand-in)",
+    "ground"
+   ],
+   "notes": "bbox = real-world tile size (m) for UV repeat. Files: color.jpg, normal_gl.jpg, roughness.jpg, ao.jpg."
+  },
+  {
+   "name": "brown_leather",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "brown_leather",
+   "author": "Rob Tuytel",
+   "url": "https://polyhaven.com/a/brown_leather",
+   "license": "CC0",
+   "path": "assets/textures/brown_leather/",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 1405,
+   "bbox": [
+    0.4,
+    0.4
+   ],
+   "location": "plaza",
+   "maps": [
+    "color",
+    "normal_gl",
+    "arm"
+   ],
+   "tags": [
+    "leather",
+    "briefcase",
+    "suitcase",
+    "prop material"
+   ],
+   "notes": "For the code-built briefcases. bbox = real-world tile size (m) for UV repeat. Files: color.jpg, normal_gl.jpg, arm.jpg (arm: R=AO, G=roughness, B=metalness)."
+  },
+  {
+   "name": "ulmer_muenster",
+   "kind": "hdri",
+   "source": "Poly Haven",
+   "sourceId": "ulmer_muenster",
+   "author": "Andreas Mischok",
+   "url": "https://polyhaven.com/a/ulmer_muenster",
+   "license": "CC0",
+   "path": "assets/hdri/ulmer_muenster_1k.hdr",
+   "tris": null,
+   "textureSize": 1024,
+   "sizeKB": 1524,
+   "bbox": null,
+   "location": "plaza",
+   "tags": [
+    "sunny",
+    "clear sky",
+    "morning",
+    "open square",
+    "urban",
+    "europe",
+    "hard shadows"
+   ],
+   "notes": "1024x512 RGBE .hdr (load with RGBELoader). Clear morning sun over an open paved square: fits the sunny plaza. Use for lighting and reflections; the background is low-res, so render your own sky or backdrop."
+  },
+  {
+   "name": "wall_clock",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "wall_clock",
+   "author": "PierreB3D",
+   "url": "https://polyhaven.com/a/wall_clock",
+   "license": "CC0",
+   "path": "assets/models/wall_clock/wall_clock.glb",
+   "tris": 3551,
+   "textureSize": 1024,
+   "sizeKB": 1520,
+   "bbox": [
+    0.32,
+    0.32,
+    0.047
+   ],
+   "location": "bank",
+   "tags": [
+    "bank",
+    "clock",
+    "wall clock",
+    "office"
+   ],
+   "notes": "Face toward +z, origin at the back centre (stands vertical, x/y = face). Used at scale 2.1 on the counter pediment. Glass is BLEND. gltf-transform optimize --texture-size 1024, no compression."
+  },
+  {
+   "name": "chandelier_02",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "Chandelier_02",
+   "author": "Kirill Sannikov",
+   "url": "https://polyhaven.com/a/Chandelier_02",
+   "license": "CC0",
+   "path": "assets/models/chandelier_02/chandelier_02.glb",
+   "tris": 20703,
+   "textureSize": 1024,
+   "sizeKB": 1132,
+   "bbox": [
+    0.68,
+    0.91,
+    0.62
+   ],
+   "location": "bank",
+   "tags": [
+    "bank",
+    "chandelier",
+    "brass",
+    "ceiling",
+    "classic"
+   ],
+   "notes": "Hook at y 0.91, bottom at y 0.06. Material 'Chandelier_02_bulb' is swapped for an emissive one in code (BankInterior bulbs()). Used at scale 2.3."
+  },
+  {
+   "name": "velour_velvet",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "velour_velvet",
+   "author": "colormass (photo), Rico Cilliers",
+   "url": "https://polyhaven.com/a/velour_velvet",
+   "license": "CC0",
+   "path": "assets/textures/velour_velvet/",
+   "maps": [
+    "color.jpg",
+    "normal_gl.jpg",
+    "arm.jpg"
+   ],
+   "textureSize": 1024,
+   "sizeKB": 2504,
+   "bbox": [
+    2.84,
+    2.73
+   ],
+   "location": "bank",
+   "tags": [
+    "velvet",
+    "red",
+    "rope",
+    "stanchion"
+   ],
+   "notes": "Velvet ropes of the queue stanchions (tinted darker red)."
+  },
+  {
+   "name": "dark_wood",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "dark_wood",
+   "author": "Dimitrios Savva (photo), Dario Barresi, Rico Cilliers",
+   "url": "https://polyhaven.com/a/dark_wood",
+   "license": "CC0",
+   "path": "assets/textures/dark_wood/",
+   "maps": [
+    "color.jpg",
+    "normal_gl.jpg",
+    "arm.jpg"
+   ],
+   "textureSize": 1024,
+   "sizeKB": 1688,
+   "bbox": [
+    2.0,
+    2.0
+   ],
+   "location": "bank",
+   "tags": [
+    "wood",
+    "mahogany",
+    "counter",
+    "desk"
+   ],
+   "notes": "Teller counter, frieze, desks, MANAGER plate block. Brightened in code with a colour multiplier > 1 (albedo is very dark)."
+  },
+  {
+   "name": "sparse_grass",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "sparse_grass",
+   "author": "Amal Kumar",
+   "url": "https://polyhaven.com/a/sparse_grass",
+   "license": "CC0",
+   "path": "assets/textures/sparse_grass/",
+   "maps": [
+    "color.jpg",
+    "normal_gl.jpg",
+    "arm.jpg"
+   ],
+   "textureSize": 1024,
+   "sizeKB": 3300,
+   "bbox": [
+    2.0,
+    2.0
+   ],
+   "location": "florida",
+   "tags": [
+    "sand",
+    "grass",
+    "verge",
+    "ground"
+   ],
+   "notes": "Sandy verges and the far ground of the Florida road (tinted warm)."
+  },
+  {
+   "name": "country_club",
+   "kind": "hdri",
+   "source": "Poly Haven",
+   "sourceId": "country_club",
+   "author": "Sergej Majboroda",
+   "url": "https://polyhaven.com/a/country_club",
+   "license": "CC0",
+   "path": "assets/hdri/country_club_1k.hdr",
+   "textureSize": 1024,
+   "sizeKB": 1692,
+   "location": "bank",
+   "tags": [
+    "indoor",
+    "victorian",
+    "hall",
+    "windows"
+   ],
+   "notes": "Environment light / reflections of the bank hall (not shown as background)."
+  },
+  {
+   "name": "evening_road_01_puresky",
+   "kind": "hdri",
+   "source": "Poly Haven",
+   "sourceId": "evening_road_01_puresky",
+   "author": "Sergej Majboroda, Jarod Guest",
+   "url": "https://polyhaven.com/a/evening_road_01_puresky",
+   "license": "CC0",
+   "path": "assets/hdri/evening_road_01_puresky_1k.hdr",
+   "textureSize": 1024,
+   "sizeKB": 1280,
+   "location": "florida",
+   "tags": [
+    "sky",
+    "sunset",
+    "outdoor"
+   ],
+   "notes": "Environment light / chrome reflections on the Florida road; the visible sky is a painted shader."
+  },
+  {
+   "name": "potted_plant_04",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "potted_plant_04",
+   "author": "James Ray Cock",
+   "url": "https://polyhaven.com/a/potted_plant_04",
+   "license": "CC0",
+   "path": "assets/models/potted_plant_04/potted_plant_04.glb",
+   "tris": 8697,
+   "textureSize": 1024,
+   "sizeKB": 2064,
+   "bbox": [
+    0.17,
+    0.27,
+    0.18
+   ],
+   "location": "genz-room",
+   "tags": [
+    "interior",
+    "desk",
+    "succulent",
+    "haworthia",
+    "pot",
+    "plant"
+   ],
+   "notes": "Small succulent in a white pot. gltf-transform optimize (lossless simplify), uncompressed geometry. On the desk at scale 1.1."
+  },
+  {
+   "name": "throw_pillows_01",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "throw_pillows_01",
+   "author": "Serhii Khromov",
+   "url": "https://polyhaven.com/a/throw_pillows_01",
+   "license": "CC0",
+   "path": "assets/models/throw_pillows_01/throw_pillows_01.glb",
+   "tris": 6356,
+   "textureSize": 1024,
+   "sizeKB": 1164,
+   "bbox": [
+    0.94,
+    0.45,
+    0.45
+   ],
+   "location": "genz-room",
+   "tags": [
+    "interior",
+    "bedroom",
+    "bed",
+    "cushion",
+    "pillow",
+    "fabric"
+   ],
+   "notes": "Two decorative pillows leaning back. Used on the bed at scale 0.78."
+  },
+  {
+   "name": "laminate_floor_02",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "laminate_floor_02",
+   "author": "Dario Barresi, Charlotte Baglioni",
+   "url": "https://polyhaven.com/a/laminate_floor_02",
+   "license": "CC0",
+   "path": "assets/textures/laminate_floor_02/",
+   "textureSize": 1024,
+   "sizeKB": 1796,
+   "bbox": [
+    1.7,
+    1.7
+   ],
+   "location": "genz-room",
+   "tags": [
+    "interior",
+    "floor",
+    "laminate",
+    "light oak",
+    "wood"
+   ],
+   "notes": "color / normal_gl / arm. Tinted #e8dccd in the room."
+  },
+  {
+   "name": "painted_plaster_wall",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "painted_plaster_wall",
+   "author": "Amal Kumar",
+   "url": "https://polyhaven.com/a/painted_plaster_wall",
+   "license": "CC0",
+   "path": "assets/textures/painted_plaster_wall/",
+   "textureSize": 1024,
+   "sizeKB": 2052,
+   "bbox": [
+    2,
+    2
+   ],
+   "location": "genz-room",
+   "tags": [
+    "interior",
+    "wall",
+    "plaster",
+    "painted",
+    "smooth"
+   ],
+   "notes": "Neutral painted plaster, tint to any wall colour (#cfc3e6 lavender in the stream room). normalScale 0.5."
+  },
+  {
+   "name": "curly_teddy_natural",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "curly_teddy_natural",
+   "author": "colormass, Rico Cilliers",
+   "url": "https://polyhaven.com/a/curly_teddy_natural",
+   "license": "CC0",
+   "path": "assets/textures/curly_teddy_natural/",
+   "textureSize": 1024,
+   "sizeKB": 2228,
+   "bbox": [
+    0.34,
+    0.33
+   ],
+   "location": "genz-room",
+   "tags": [
+    "fabric",
+    "teddy",
+    "fleece",
+    "boucle",
+    "fluffy",
+    "rug",
+    "upholstery"
+   ],
+   "notes": "Fluffy cream teddy fleece: the round rug (tint #f5cfe2), bed base and headboard (tint #f1e4f2)."
+  },
+  {
+   "name": "waffle_pique_cotton",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "waffle_pique_cotton",
+   "author": "colormass, Rico Cilliers",
+   "url": "https://polyhaven.com/a/waffle_pique_cotton",
+   "license": "CC0",
+   "path": "assets/textures/waffle_pique_cotton/",
+   "textureSize": 1024,
+   "sizeKB": 2700,
+   "bbox": [
+    0.28,
+    0.28
+   ],
+   "location": "genz-room",
+   "tags": [
+    "fabric",
+    "cotton",
+    "waffle",
+    "bedding",
+    "duvet",
+    "white"
+   ],
+   "notes": "White waffle cotton, tinted lilac #c9b3f2 on the draped duvet."
+  },
+  {
+   "name": "woodsiding008",
+   "kind": "texture",
+   "source": "ambientCG",
+   "sourceId": "WoodSiding008",
+   "author": "ambientCG (Lennart Demes)",
+   "url": "https://ambientcg.com/a/WoodSiding008",
+   "license": "CC0",
+   "path": "assets/textures/woodsiding008/",
+   "textureSize": 1024,
+   "sizeKB": 688,
+   "bbox": [
+    2.6,
+    2.6
+   ],
+   "location": "house",
+   "tags": [
+    "siding",
+    "lap siding",
+    "clapboard",
+    "wood",
+    "facade"
+   ],
+   "notes": "Files: color.jpg, normal_gl.jpg, roughness.jpg, ao.jpg. ~16 boards per tile, used at 2.6 m (0.16 m reveal). Used as PAINTED siding: kind \"paint\" in locations/house/kit.tsx TX() = normal + roughness + ao with a flat paint colour (the scan's albedo is dark brown wood). Also the porch deck boards."
+  },
+  {
+   "name": "roofingtiles013a",
+   "kind": "texture",
+   "source": "ambientCG",
+   "sourceId": "RoofingTiles013A",
+   "author": "ambientCG (Lennart Demes)",
+   "url": "https://ambientcg.com/a/RoofingTiles013A",
+   "license": "CC0",
+   "path": "assets/textures/roofingtiles013a/",
+   "textureSize": 1024,
+   "sizeKB": 484,
+   "bbox": [
+    2.9,
+    2.9
+   ],
+   "location": "house",
+   "tags": [
+    "roof",
+    "shingles",
+    "slate",
+    "dark"
+   ],
+   "notes": "Files: color.jpg, normal_gl.jpg, roughness.jpg, ao.jpg. Dark flat tiles, reads as asphalt shingles; used at 2.2 m tile. Rows follow the eave via worldBox(..., { swapY: true })."
+  },
+  {
+   "name": "red_brick_03",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "red_brick_03",
+   "author": "Rob Tuytel",
+   "url": "https://polyhaven.com/a/red_brick_03",
+   "license": "CC0",
+   "path": "assets/textures/red_brick_03/",
+   "textureSize": 1024,
+   "sizeKB": 924,
+   "bbox": [
+    1.0,
+    1.0
+   ],
+   "location": "house",
+   "tags": [
+    "brick",
+    "red",
+    "foundation",
+    "steps",
+    "chimney"
+   ],
+   "notes": "Files: color.jpg, normal_gl.jpg, arm.jpg. Foundation, porch skirt, steps, chimney."
+  },
+  {
+   "name": "brushed_concrete",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "brushed_concrete",
+   "author": "Dimitrios Savva, Dario Barresi",
+   "url": "https://polyhaven.com/a/brushed_concrete",
+   "license": "CC0",
+   "path": "assets/textures/brushed_concrete/",
+   "textureSize": 1024,
+   "sizeKB": 688,
+   "bbox": [
+    2.5,
+    2.5
+   ],
+   "location": "house",
+   "tags": [
+    "concrete",
+    "sidewalk",
+    "path",
+    "driveway",
+    "curb"
+   ],
+   "notes": "Files: color.jpg, normal_gl.jpg, arm.jpg. The scan is dark: the house lifts material.color to ~1.7 for sunlit poured concrete. Path / sidewalk slabs are separate boxes (joints = gaps)."
+  },
+  {
+   "name": "wood_floor",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "wood_floor",
+   "author": "Dimitrios Savva",
+   "url": "https://polyhaven.com/a/wood_floor",
+   "license": "CC0",
+   "path": "assets/textures/wood_floor/",
+   "textureSize": 1024,
+   "sizeKB": 348,
+   "bbox": [
+    1.7,
+    1.7
+   ],
+   "location": "empty room",
+   "tags": [
+    "floor",
+    "oak",
+    "planks",
+    "interior"
+   ],
+   "notes": "Files: color.jpg, normal_gl.jpg, arm.jpg. Warm oak planks."
+  },
+  {
+   "name": "plastered_wall_04",
+   "kind": "texture",
+   "source": "Poly Haven",
+   "sourceId": "plastered_wall_04",
+   "author": "Rob Tuytel",
+   "url": "https://polyhaven.com/a/plastered_wall_04",
+   "license": "CC0",
+   "path": "assets/textures/plastered_wall_04/",
+   "textureSize": 1024,
+   "sizeKB": 136,
+   "bbox": [
+    3.2,
+    3.2
+   ],
+   "location": "empty room",
+   "tags": [
+    "plaster",
+    "wall",
+    "ceiling",
+    "interior"
+   ],
+   "notes": "Files: color.jpg, normal_gl.jpg, arm.jpg. Mid-grey scan: the room lifts material.color to ~1.3 warm for painted walls and ceiling."
+  },
+  {
+   "name": "suburban_garden (HDRI 1k)",
+   "kind": "hdri",
+   "source": "Poly Haven",
+   "sourceId": "suburban_garden",
+   "author": "Dimitrios Savva, Jarod Guest",
+   "url": "https://polyhaven.com/a/suburban_garden",
+   "license": "CC0",
+   "path": "assets/hdri/suburban_garden_1k.hdr",
+   "textureSize": 1024,
+   "sizeKB": 1588,
+   "location": "house, empty room",
+   "tags": [
+    "hdri",
+    "outdoor",
+    "garden",
+    "suburban",
+    "clear noon"
+   ],
+   "notes": "House: environment light (intensity 0.36). Empty room: the view through the window (kit PanoBackdrop, an inside-out sphere with the panorama, gain 1.7)."
+  },
+  {
+   "name": "small_empty_room_1 (HDRI 1k)",
+   "kind": "hdri",
+   "source": "Poly Haven",
+   "sourceId": "small_empty_room_1",
+   "author": "Sergej Majboroda",
+   "url": "https://polyhaven.com/a/small_empty_room_1",
+   "license": "CC0",
+   "path": "assets/hdri/small_empty_room_1_1k.hdr",
+   "textureSize": 1024,
+   "sizeKB": 1516,
+   "location": "empty room",
+   "tags": [
+    "hdri",
+    "interior",
+    "empty room",
+    "window"
+   ],
+   "notes": "Empty room environment light (intensity 0.6)."
+  },
+  {
+   "name": "lightbulb_01",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "lightbulb_01",
+   "author": "Josh Dean",
+   "url": "https://polyhaven.com/a/lightbulb_01",
+   "license": "CC0",
+   "path": "assets/models/lightbulb_01/lightbulb_01.glb",
+   "tris": 4338,
+   "textureSize": 1024,
+   "sizeKB": 216,
+   "bbox": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "location": "empty room",
+   "tags": [
+    "bulb",
+    "bare bulb",
+    "filament",
+    "lighting"
+   ],
+   "notes": "Base at the bottom (y -0.017), glass up: hang it upside down. The file's glass uses KHR_materials_transmission: EmptyRoom swaps it for a plain transparent MeshStandardMaterial (no transmission pass). WebP textures (EXT_texture_webp). Socket, cord and ceiling canopy are built in code."
+  },
+  {
+   "name": "cardboard_box_01",
+   "kind": "model",
+   "source": "Poly Haven",
+   "sourceId": "cardboard_box_01",
+   "author": "Rahul Chaudhary",
+   "url": "https://polyhaven.com/a/cardboard_box_01",
+   "license": "CC0",
+   "path": "assets/models/cardboard_box_01/cardboard_box_01.glb",
+   "tris": 15334,
+   "textureSize": 1024,
+   "sizeKB": 560,
+   "bbox": [
+    0.39,
+    0.34,
+    0.52
+   ],
+   "location": "empty room",
+   "tags": [
+    "box",
+    "cardboard",
+    "moving",
+    "taped"
+   ],
+   "notes": "Worn taped moving box, floor at y ~0. WebP textures. Used at scale 1.15."
+  }
+ ]
+}

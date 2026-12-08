@@ -1,0 +1,41 @@
+   0.00s  f    0  bed amb_classroom -38.53956447772481 LUFS -> 6.27s
+   0.00s  f    0  drawer_open_full -29.539564477724806 drawer slides out, full (key)
+   0.33s  f   10  spinners_whir -41.53956447772481 the one spinner still spinning
+   3.63s  f  109  the phone lands on the pile
+   4.10s  f  123  drawer_slam -24.539564477724806 phone in, drawer SLAM (key)
+   6.07s  f  182  bed amb_recess -43.53956447772481 LUFS -> 8.50s
+   6.13s  f  184  school_bell_old -31.539564477724806 1968 school bell
+   8.67s  f  260  barber_scissors -31.539564477724806 scissors snip (a68 SNIPS 262-327)
+  10.80s  f  324  barber_scissors -27.539564477724806 the cut (key)
+  11.53s  f  346  bed amb_classroom -38.53956447772481 LUFS -> 14.13s
+  13.37s  f  401  ruler taps the collar
+  13.93s  f  418  bed amb_recess -36.53956447772481 LUFS -> 18.77s
+  16.37s  f  491  kids_ew -27.539564477724806 EW! + laughs (key)
+  18.63s  f  559  bed amb_classroom -38.53956447772481 LUFS -> 20.53s
+  18.93s  f  568  cards_sweep -27.539564477724806 forearm sweeps the stickers off her desk (key)
+  19.43s  f  583  drawer_open_full -35.53956447772481 the drawer slides open (s7b)
+  19.50s  f  585  cards_sweep -31.539564477724806 the handful rains into the drawer
+  20.40s  f  612  bed amb_recess -34.53956447772481 LUFS -> 22.60s
+  20.60s  f  618  kids_ew -36.53956447772481 the crowd begs
+  22.40s  f  672  bed amb_classroom -38.53956447772481 LUFS -> 26.03s
+  24.63s  f  739  binder_snap -26.539564477724806 binder snapped shut (key)
+  25.13s  f  754  binder_snap -34.53956447772481 the binder drops into the drawer (s9b)
+  25.90s  f  777  bed amb_bathroom -36.53956447772481 LUFS -> 30.60s
+  26.17s  f  785  cards_sweep -37.53956447772481 cards trade hands
+  28.20s  f  846  trader_shout -33.53956447772481 broker shouts (under the voice)
+  30.40s  f  912  bed amb_hallway -36.53956447772481 LUFS -> 35.63s
+  30.53s  f  916  heelys_roll -28.539564477724806 wheels on the hall floor (key)
+  34.07s  f 1022  binder_snap -34.53956447772481 the heelys drop into the drawer (s12b)
+  35.43s  f 1063  bed amb_classroom -38.53956447772481 LUFS -> 40.80s
+  35.50s  f 1065  spinners_whir -33.53956447772481 thirty spinners (key)
+  39.00s  f 1170  cards_sweep -28.539564477724806 the teacher sweeps the spinners off the desk
+  39.73s  f 1192  cards_sweep -30.539564477724806 spinners rain into the drawer (s14b)
+  40.60s  f 1218  bed amb_classroom -38.53956447772481 LUFS -> 51.10s
+  43.13s  f 1294  pouch_lock -27.539564477724806 phone pouch click (key)
+  44.80s  f 1344  watch clinks in the drawer
+  47.00s  f 1410  BLOCKED buzz (key)
+  47.90s  f 1437  rec beeps
+  50.50s  f 1515  the glasses land in the drawer
+  50.80s  f 1524  drawer_slam -25.539564477724806 the full drawer slams (key)
+  50.97s  f 1529  bed amb_cafeteria_silent -40.53956447772481 LUFS -> 54.17s
+  51.63s  f 1549  a fork taps a tray

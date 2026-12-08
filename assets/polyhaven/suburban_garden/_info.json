@@ -1,0 +1,32 @@
+{
+ "name": "Suburban Garden",
+ "authors": {
+  "Dimitrios Savva": "Photography",
+  "Jarod Guest": "Processing"
+ },
+ "polycount": null,
+ "dimensions": null,
+ "categories": [
+  "outdoor",
+  "natural light",
+  "nature",
+  "high contrast",
+  "clear",
+  "midday",
+  "urban"
+ ],
+ "tags": [
+  "grass",
+  "sun",
+  "garden",
+  "bush",
+  "lapa",
+  "gazebo",
+  "pool",
+  "suburb"
+ ],
+ "description": "Free 20k unclipped HDRI of a sunlit residential garden - clear blue midday sky, strong direct sunlight, warm tone, crisp shadows and lush green details.",
+ "id": "suburban_garden",
+ "url": "https://polyhaven.com/a/suburban_garden",
+ "license": "CC0"
+}

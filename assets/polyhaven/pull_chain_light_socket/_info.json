@@ -1,0 +1,30 @@
+{
+ "name": "Pull Chain Light Socket",
+ "authors": {
+  "Josh Dean": "All"
+ },
+ "polycount": 10902,
+ "dimensions": [
+  110.2633886039257,
+  110.2633848786354,
+  165.41572205081323
+ ],
+ "categories": [
+  "lighting",
+  "collection: hidden_alley"
+ ],
+ "tags": [
+  "light",
+  "fitting",
+  "socket",
+  "bulb",
+  "fixture",
+  "ceiling",
+  "lamp",
+  "chord"
+ ],
+ "description": "Free 8K model of a vintage porcelain pull-chain light socket with worn glossy finish, visible mounting cavities, brass beaded chain and small bell pull.",
+ "id": "pull_chain_light_socket",
+ "url": "https://polyhaven.com/a/pull_chain_light_socket",
+ "license": "CC0"
+}

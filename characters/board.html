@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generations — персонажи v2</title>
+<style>
+:root{--bg:#f1ebe0;--card:#fffaf1;--ink:#1f1d33;--muted:#6b6680;--line:#e1d6c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:22px;margin:0}
+p.lead{color:var(--muted);margin:0 0 18px;max-width:860px}
+section.style{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:22px 0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:10px}
+.head .id{font:600 12px/1 ui-monospace,Consolas,monospace;color:var(--muted)}
+.head p{flex-basis:100%;margin:0;color:#46425e;font-size:14px;max-width:900px}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cell{border-radius:10px;overflow:hidden;background:#f5eddc}
+.cell canvas{display:block;width:100%;height:auto}
+.lab{font-size:12.5px;text-align:center;margin:4px 0 0;color:#3b3754}
+.lab b{display:block;font-size:13.5px;color:var(--ink)}
+.sub{margin:12px 0 6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.missing{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px}
+.demo div{background:#f5eddc;border-radius:10px;padding:6px}
+.demo canvas{width:100%;height:auto;display:block}
+.demo p{margin:4px 0 0;font-size:12.5px;text-align:center;color:#46425e}
+@media (max-width:760px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<h1>Generations: персонажи v2</h1>
+<p class="lead">Основной стиль канала сверху, под ним два стиля, из которых он собран, и ретро для второго канала. В каждом одни и те же пять человек: Gen Alpha, Gen Z, миллениал, Gen X, бумер. Первая строка: в полный рост, нейтрально. Вторая: крупный план, эмоция «шок». Всё рисуется кодом, но через новую «кисть»: линия начинается тонко, набирает толщину и сходит на нет, контур заходит сам на себя, формы чуть кривые, а два глаза никогда не одинаковые.</p>
+
+<section class="style">
+  <div class="head"><h2>Кисть против «идеала»</h2><p>Одна и та же голова: слева обычный круг и линия постоянной толщины (как было в первых концептах), справа наша кисть.</p></div>
+  <div class="demo"><div><canvas id="demoA" width="600" height="400"></canvas><p>Было: идеальный круг, ровная линия</p></div><div><canvas id="demoB" width="600" height="400"></canvas><p>Стало: кисть, нажим, нахлёст, неровность</p></div></div>
+</section>
+
+<div id="styles"></div>
+</main>
+
+<script type="module">
+import { GENS } from "./gens.js";
+import { blob, outline, stroke, fill, dab } from "./brush.js";
+
+const STYLES = [
+  { id: "inkcolor", title: "Тушь и цвет · основной", text: "Линия и рисунок из «Туши и штриха», цвета и плоская тень из «Шаржа». Штриховки нет. У Gen Z мягче подбородок, её эмоция шока взята из «Шаржа»." },
+  { id: "caricature", title: "Шарж: носы и уши · источник цветов", text: "Бугристые головы-картошки, большие носы и уши. Нос и уши растут с возрастом (это правда), поэтому у ребёнка кнопка, у бумера огромный нос. Одна плоская холодная тень." },
+  { id: "inkhatch", title: "Тушь и штрих · источник линии", text: "Скетчбук и газетная карикатура: живая линия туши, тени штриховкой, светлые заливки и один акцентный цвет на поколение." },
+  { id: "retro", title: "Ретро-модерн · сохранён для второго канала", text: "Угловатая геометрия мультфильмов середины XX века. Заливка напечатана со сдвигом от линии, тени из растровых точек. Замороженная копия лежит в saved/retro-modern/." },
+];
+const CW = 300, CH = 520, HS = 300, K = 2;
+
+function cell(parent, w, h) {
+  const d = document.createElement("div"); d.className = "cell";
+  const c = document.createElement("canvas"); c.width = w * K; c.height = h * K; d.appendChild(c); parent.appendChild(d);
+  const g = c.getContext("2d"); g.scale(K, K); return { d, g };
+}
+async function renderStyle(S, host) {
+  const sec = document.createElement("section"); sec.className = "style"; host.appendChild(sec);
+  sec.innerHTML = `<div class="head"><h2>${S.title}</h2><span class="id">styles/${S.id}.js</span><p>${S.text}</p></div>`;
+  let mod;
+  try { mod = await import(`./styles/${S.id}.js?t=${Date.now()}`); }
+  catch (e) { sec.insertAdjacentHTML("beforeend", `<div class="missing">Стиль ещё рисуется (${e.message.slice(0, 80)})</div>`); return; }
+  const bg = mod.meta?.bg || "#f5eddc";
+  const r1 = document.createElement("div"); r1.className = "row"; sec.appendChild(r1);
+  sec.insertAdjacentHTML("beforeend", `<div class="sub">Эмоция: шок</div>`);
+  const r2 = document.createElement("div"); r2.className = "row"; sec.appendChild(r2);
+  GENS.forEach((gen, i) => {
+    try {
+      const a = cell(r1, CW, CH); a.d.style.background = bg;
+      a.g.fillStyle = bg; a.g.fillRect(0, 0, CW, CH);
+      mod.drawCharacter(a.g, gen, { expr: "neutral", seed: i + 1 });
+      a.d.insertAdjacentHTML("beforeend", `<p class="lab"><b>${gen.label}</b>${gen.years}</p>`);
+      const b = cell(r2, HS, HS); b.d.style.background = bg;
+      b.g.fillStyle = bg; b.g.fillRect(0, 0, HS, HS);
+      const hb = mod.headBox(gen), k = (HS * 0.8) / (2.6 * hb.r);
+      b.g.translate(HS / 2, HS / 2 + 10); b.g.scale(k, k); b.g.translate(-hb.cx, -hb.cy);
+      mod.drawCharacter(b.g, gen, { expr: "shock", seed: i + 1 });
+    } catch (e) { console.error(S.id, gen.id, e); }
+  });
+}
+
+// brush demo
+{
+  const ink = "#1d1b2e";
+  const a = document.getElementById("demoA").getContext("2d"); a.scale(2, 2);
+  a.fillStyle = "#f3d2b3"; a.beginPath(); a.arc(150, 100, 70, 0, Math.PI * 2); a.fill();
+  a.lineWidth = 6; a.strokeStyle = ink; a.stroke();
+  a.fillStyle = ink; for (const x of [128, 172]) { a.beginPath(); a.arc(x, 95, 6, 0, Math.PI * 2); a.fill(); }
+  a.beginPath(); a.arc(150, 122, 16, 0.2 * Math.PI, 0.8 * Math.PI); a.lineWidth = 4; a.stroke();
+  const b = document.getElementById("demoB").getContext("2d"); b.scale(2, 2);
+  const hp = blob(150, 100, 72, 68, { nTop: 1.8, nBot: 2.3, egg: -0.1, asym: 0.06, rot: 0.05, seed: 4, wob: 0.016 });
+  fill(b, hp, "#f3d2b3"); outline(b, hp, { w: 7, seed: 5, color: ink });
+  dab(b, 129, 96, 6, 7.5, ink, 2); dab(b, 172, 94, 5.4, 7, ink, 3);
+  stroke(b, [[136, 124], [152, 129], [167, 121]], { w: 4.5, taper: [0.35, 0.45], seed: 6, color: ink });
+  stroke(b, [[112, 70], [140, 66]], { w: 5.5, taper: [0.15, 0.6], seed: 7, color: ink });
+  stroke(b, [[160, 64], [187, 71]], { w: 5.5, taper: [0.6, 0.15], seed: 8, color: ink });
+}
+const host = document.getElementById("styles");
+for (const S of STYLES) await renderStyle(S, host);
+</script>
+</body>
+</html>

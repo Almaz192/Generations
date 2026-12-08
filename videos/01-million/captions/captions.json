@@ -1,0 +1,372 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "Every generation",
+   "f0": 1,
+   "f1": 31
+  },
+  {
+   "text": "just got",
+   "f0": 31,
+   "f1": 54
+  },
+  {
+   "text": "a million dollars",
+   "f0": 54,
+   "f1": 105
+  },
+  {
+   "text": "But only one",
+   "f0": 105,
+   "f1": 129
+  },
+  {
+   "text": "will still",
+   "f0": 129,
+   "f1": 145
+  },
+  {
+   "text": "have it",
+   "f0": 145,
+   "f1": 159
+  },
+  {
+   "text": "a year later",
+   "f0": 159,
+   "f1": 191
+  },
+  {
+   "text": "Gen Alpha",
+   "f0": 191,
+   "f1": 216
+  },
+  {
+   "text": "doesn't see",
+   "f0": 216,
+   "f1": 235
+  },
+  {
+   "text": "a million dollars",
+   "f0": 235,
+   "f1": 278
+  },
+  {
+   "text": "They see Robux",
+   "f0": 278,
+   "f1": 334
+  },
+  {
+   "text": "For one",
+   "f0": 334,
+   "f1": 347
+  },
+  {
+   "text": "glorious afternoon,",
+   "f0": 347,
+   "f1": 386
+  },
+  {
+   "text": "they're the richest",
+   "f0": 386,
+   "f1": 412
+  },
+  {
+   "text": "kid on",
+   "f0": 412,
+   "f1": 421
+  },
+  {
+   "text": "the server",
+   "f0": 421,
+   "f1": 447
+  },
+  {
+   "text": "Gen Z asks",
+   "f0": 447,
+   "f1": 482
+  },
+  {
+   "text": "ChatGPT what to",
+   "f0": 482,
+   "f1": 514
+  },
+  {
+   "text": "do with it",
+   "f0": 514,
+   "f1": 535
+  },
+  {
+   "text": "ChatGPT says:",
+   "f0": 535,
+   "f1": 577
+  },
+  {
+   "text": "invest in",
+   "f0": 577,
+   "f1": 598
+  },
+  {
+   "text": "meme coins",
+   "f0": 598,
+   "f1": 630
+  },
+  {
+   "text": "So Gen Z",
+   "f0": 630,
+   "f1": 657
+  },
+  {
+   "text": "puts everything into",
+   "f0": 657,
+   "f1": 696
+  },
+  {
+   "text": "a meme coin",
+   "f0": 696,
+   "f1": 719
+  },
+  {
+   "text": "from TikTok",
+   "f0": 719,
+   "f1": 749
+  },
+  {
+   "text": "And it goes",
+   "f0": 749,
+   "f1": 764
+  },
+  {
+   "text": "up TEN times!",
+   "f0": 764,
+   "f1": 803
+  },
+  {
+   "text": "They quit",
+   "f0": 803,
+   "f1": 817
+  },
+  {
+   "text": "their job",
+   "f0": 817,
+   "f1": 841
+  },
+  {
+   "text": "On a livestream",
+   "f0": 841,
+   "f1": 868
+  },
+  {
+   "text": "For now",
+   "f0": 868,
+   "f1": 900
+  },
+  {
+   "text": "Gen Z",
+   "f0": 900,
+   "f1": 923
+  },
+  {
+   "text": "is winning",
+   "f0": 923,
+   "f1": 950
+  },
+  {
+   "text": "Millennials pay off",
+   "f0": 950,
+   "f1": 983
+  },
+  {
+   "text": "their student loans",
+   "f0": 983,
+   "f1": 1013
+  },
+  {
+   "text": "Finally buy",
+   "f0": 1038,
+   "f1": 1058
+  },
+  {
+   "text": "a house",
+   "f0": 1058,
+   "f1": 1085
+  },
+  {
+   "text": "Then order",
+   "f0": 1085,
+   "f1": 1108
+  },
+  {
+   "text": "avocado toast",
+   "f0": 1108,
+   "f1": 1145
+  },
+  {
+   "text": "Out of spite",
+   "f0": 1145,
+   "f1": 1176
+  },
+  {
+   "text": "Boomers drive",
+   "f0": 1176,
+   "f1": 1198
+  },
+  {
+   "text": "to the bank",
+   "f0": 1198,
+   "f1": 1225
+  },
+  {
+   "text": "In person",
+   "f0": 1225,
+   "f1": 1254
+  },
+  {
+   "text": "And ask",
+   "f0": 1254,
+   "f1": 1264
+  },
+  {
+   "text": "for the manager",
+   "f0": 1264,
+   "f1": 1294
+  },
+  {
+   "text": "Then buy",
+   "f0": 1312,
+   "f1": 1323
+  },
+  {
+   "text": "an RV",
+   "f0": 1323,
+   "f1": 1345
+  },
+  {
+   "text": "with a sticker:",
+   "f0": 1345,
+   "f1": 1371
+  },
+  {
+   "text": "We're spending",
+   "f0": 1371,
+   "f1": 1390
+  },
+  {
+   "text": "our kids' inheritance",
+   "f0": 1390,
+   "f1": 1425
+  },
+  {
+   "text": "Alpha:",
+   "f0": 1506,
+   "f1": 1518
+  },
+  {
+   "text": "zero Robux",
+   "f0": 1518,
+   "f1": 1556
+  },
+  {
+   "text": "Zero regrets",
+   "f0": 1556,
+   "f1": 1592
+  },
+  {
+   "text": "Gen Z:",
+   "f0": 1592,
+   "f1": 1617
+  },
+  {
+   "text": "the coin",
+   "f0": 1617,
+   "f1": 1627
+  },
+  {
+   "text": "is gone",
+   "f0": 1627,
+   "f1": 1653
+  },
+  {
+   "text": "Now they sell",
+   "f0": 1653,
+   "f1": 1667
+  },
+  {
+   "text": "a course",
+   "f0": 1667,
+   "f1": 1681
+  },
+  {
+   "text": "on getting rich",
+   "f0": 1681,
+   "f1": 1711
+  },
+  {
+   "text": "Millennials:",
+   "f0": 1711,
+   "f1": 1740
+  },
+  {
+   "text": "a house and",
+   "f0": 1740,
+   "f1": 1772
+  },
+  {
+   "text": "nothing to put",
+   "f0": 1772,
+   "f1": 1789
+  },
+  {
+   "text": "in it",
+   "f0": 1789,
+   "f1": 1807
+  },
+  {
+   "text": "Boomers:",
+   "f0": 1807,
+   "f1": 1830
+  },
+  {
+   "text": "somewhere in Florida",
+   "f0": 1830,
+   "f1": 1868
+  },
+  {
+   "text": "So who still",
+   "f0": 1868,
+   "f1": 1894
+  },
+  {
+   "text": "has the million?",
+   "f0": 1894,
+   "f1": 1917
+  },
+  {
+   "text": "Gen X",
+   "f0": 1949,
+   "f1": 1975
+  },
+  {
+   "text": "Secretly the smartest",
+   "f0": 1975,
+   "f1": 2017
+  },
+  {
+   "text": "generation",
+   "f0": 2017,
+   "f1": 2033
+  },
+  {
+   "text": "They don't flex",
+   "f0": 2033,
+   "f1": 2065
+  },
+  {
+   "text": "they just win",
+   "f0": 2065,
+   "f1": 2090
+  }
+ ]
+}

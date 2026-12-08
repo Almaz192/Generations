@@ -1,0 +1,73 @@
+   0.00s  f    0  bed amb_bedroom26 -43.88275379637747 LUFS -> 4.77s
+   0.40s  f   12  hook rise: a whoosh per floor
+   2.40s  f   72  printer_inkjet -32.88275379637747 the printer prints by itself (key)
+   2.90s  f   87  foam ball caught (3)
+   4.57s  f  137  bed sofa_snore -39.88275379637747 LUFS -> 6.13s
+   5.33s  f  160  her laptop checks it by itself (ding)
+   5.93s  f  178  bed amb_kitchen62 -41.88275379637747 LUFS -> 17.20s
+   6.13s  f  184  pencil_writing -36.88275379637747 copying by hand
+   9.63s  f  289  pages_flip_thud[1.55-2.45] -33.9 flips faster, no answer
+  10.55s  f  316  pages_flip_thud[4.25-4.95] -31.9 head on the book (key)
+  10.91s  f  327  door_creak_steps[4.04-4.55] -35.9 Dad's step into the doorway
+  11.24s  f  337  door_creak_steps[4.62-5.13] -35.9 Dad's step into the doorway
+  12.40s  f  372  pencil_writing[1.95-2.15] -36.9 a digit (pencil burst)
+  12.73s  f  382  pencil_writing[2.26-2.46] -36.9 a digit (pencil burst)
+  13.00s  f  390  pencil_writing[2.57-2.77] -36.9 a digit (pencil burst)
+  13.23s  f  397  pencil_writing[2.88-3.08] -36.9 a digit (pencil burst)
+  13.53s  f  406  pencil_writing[3.19-3.39] -36.9 a digit (pencil burst)
+  13.77s  f  413  eraser_rub[0.38-0.75] -35.9 eraser rub
+  14.27s  f  428  pencil_writing[3.5-3.7] -36.9 a digit (pencil burst)
+  14.50s  f  435  pencil_writing[3.8099999999999996-4.01] -36.9 a digit (pencil burst)
+  14.73s  f  442  pencil_writing[2.12-2.3200000000000003] -36.9 a digit (pencil burst)
+  14.93s  f  448  pencil_writing[2.4299999999999997-2.63] -36.9 a digit (pencil burst)
+  15.17s  f  455  pencil_writing[2.74-2.9400000000000004] -36.9 a digit (pencil burst)
+  15.40s  f  462  pencil_writing[3.05-3.25] -36.9 a digit (pencil burst)
+  17.00s  f  510  bed amb_library -41.88275379637747 LUFS -> 25.00s
+  19.07s  f  572  catalog_drawer[2.0-2.75] -32.9 the long catalog drawer slides out (key)
+  19.60s  f  588  catalog_drawer[3.3-5.3] -37.9 flicking through index cards
+  19.87s  f  596  shush -37.88275379637747 the librarian shushes
+  22.67s  f  680  x-ray glow: volume 3 is missing
+  23.82s  f  714  door_creak_steps[5.25-5.6499999999999995] -43.9 walker step
+  24.08s  f  722  door_creak_steps[5.8500000000000005-6.25] -44.9 walker step
+  24.10s  f  723  glow: there's the book
+  24.38s  f  732  door_creak_steps[6.45-6.85] -45.9 walker step
+  24.65s  f  740  door_creak_steps[4.63-5.029999999999999] -46.9 walker step
+  24.80s  f  744  bed4 amb_hallway -42.9 LUFS -> 28.03s
+  26.55s  f  796  door_creak_steps[4.05-4.3999999999999995] -45.9 queue shuffle
+  26.75s  f  802  door_creak_steps[4.63-4.9799999999999995] -45.9 queue shuffle
+  26.95s  f  808  door_creak_steps[5.25-5.6] -45.9 queue shuffle
+  27.12s  f  814  door_creak_steps[5.8500000000000005-6.2] -45.9 queue shuffle
+  27.93s  f  838  bed amb_computer_lab -41.88275379637747 LUFS -> 31.47s
+  28.23s  f  847  chair plop
+  28.70s  f  861  mouse clicks: select all, paste, print
+  30.37s  f  911  printer_laser -34.88275379637747 the report prints
+  31.27s  f  938  bed4 amb_classroom -42.9 LUFS -> 35.23s
+  31.53s  f  946  paper whoosh
+  31.63s  f  949  paper_slap[0.5-1.6] -30.9 the report lands on his desk (key)
+  34.23s  f 1027  sad sting on 'red'
+  35.03s  f 1051  bed amb_bedroom26 -44.88275379637747 LUFS -> 41.70s
+  36.83s  f 1105  viewfinder locks
+  36.87s  f 1106  phone_shutter -33.88275379637747 phone camera over the worksheet (key)
+  37.30s  f 1119  the steps pop up (3 ticks)
+  38.03s  f 1141  answer chime
+  39.77s  f 1193  group chat: photo, text, replies, reactions
+  41.39s  f 1242  papers_spread[2.3-4.0] -33.9 30 identical sheets fanned out (key)
+  41.50s  f 1245  bed4 amb_classroom -42.9 LUFS -> 44.23s
+  43.07s  f 1292  red_pen -39.88275379637747 the same red circle
+  44.03s  f 1321  bed amb_bedroom26 -43.88275379637747 LUFS -> 49.40s
+  44.73s  f 1342  laptop_typing[0.15-1.5833333333333333] -33.9 one sentence (key)
+  46.10s  f 1383  laptop_typing[2.72-3.0] -34.9 enter
+  46.17s  f 1385  send whoosh
+  46.83s  f 1405  the essay pours out
+  47.97s  f 1439  printer_inkjet -35.88275379637747 the printer starts again
+  49.20s  f 1476  bed sofa_snore -52.88275379637747 LUFS -> 51.80s
+  50.43s  f 1513  paste pop
+  50.60s  f 1518  scan whir
+  51.03s  f 1531  the AI check: Grade A (key)
+  51.60s  f 1548  bed amb_class_pens -40.88275379637747 LUFS -> 55.47s
+  51.87s  f 1556  basket_gadgets[4.55-5.0] -42.9 phones rattle in the held basket (no drop)
+  54.33s  f 1630  pencil_writing[3.0-4.0] -39.9 Alpha's pen
+  55.33s  f 1660  bed amb_kitchen62 -42.88275379637747 LUFS -> 56.27s
+  55.33s  f 1660  pencil_writing[1.9-2.7] -37.9 1962 pencil in the match cut
+  56.13s  f 1684  bed amb_class_pens -41.88275379637747 LUFS -> 57.53s
+  56.13s  f 1684  pencil_writing[4.0-5.4] -40.9 Alpha's pen again

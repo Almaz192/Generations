@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generations — концепты стиля</title>
+<style>
+:root{--bg:#f4efe6;--card:#fffaf1;--ink:#23204a;--muted:#6b6680;--line:#e3d9c8;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:21px;margin:40px 0 6px}
+p.lead{color:var(--muted);margin:0 0 18px;max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card.ref{background:#ecebf1;border-style:dashed}
+.card canvas{width:100%;height:auto;display:block;border-radius:9px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:#e9e1d2;color:#5a5470;margin:10px 0 4px}
+.tag.rec{background:#1f8a8a;color:#fff}
+.tag.bold{background:#d9613f;color:#fff}
+.card h3{margin:2px 0 4px;font-size:17px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#3d3a55}
+.card li{margin:2px 0}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pal div{width:62px;font-size:10.5px;color:#4b4766;text-align:center}
+.pal i{display:block;height:40px;border-radius:8px;border:1px solid rgba(0,0,0,.08);margin-bottom:3px}
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.scenes .card{padding:8px}
+.scenes h3{font-size:14px;margin:8px 2px 2px}
+.scenes p{font-size:12.5px;color:var(--muted);margin:0 2px 2px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#ebe3d4;font-size:12.5px}
+td:first-child{font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sig .card h3{font-size:15.5px}
+.sig .card p{font-size:13.5px;color:#3d3a55;margin:4px 0 0}
+footer{margin-top:36px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+<h1>Generations: концепты стиля</h1>
+<p class="lead">Слева формула, по которой шаблон рисует персонажей (её же повторят все, кто скачает репозиторий). Дальше три наших направления. Всё нарисовано тем же способом, что и в пайплайне (Canvas2D), поэтому любой вариант переносится в <code>toon.ts</code> напрямую.</p>
+
+<h2>1. Персонажи</h2>
+<div class="grid">
+  <div class="card ref"><canvas id="cRef" width="640" height="1040"></canvas>
+    <span class="tag">Референс-формула</span><h3>«Боб на палочках»</h3>
+    <ul><li>Белая голова-боб, без носа и ушей</li><li>Полуприкрытые глаза, 0.26 W друг от друга</li><li>Ноги и руки: одна чернильная линия, руки-точки</li><li>Сливовый контур, толще снизу; мягкий полумесяц тени</li><li>3.5 головы в высоту</li></ul></div>
+  <div class="card"><canvas id="cA" width="640" height="1040"></canvas>
+    <span class="tag rec">A · рекомендую</span><h3>«Наследники»</h3>
+    <ul><li>Цветная кожа, высокая голова-яйцо (H/W 1.12)</li><li><b>Нос-картошка</b> и ухо: силуэт сразу другой</li><li>Белые глаза со зрачками, густые брови</li><li>Торс-трапеция, руки-трубочки, кисти в цвет кожи, ботинки</li><li>Индиго-контур, <b>жёсткая</b> cel-тень + бирюзовый рефлекс</li><li>~3 головы: коренастее</li></ul></div>
+  <div class="card"><canvas id="cB" width="640" height="1040"></canvas>
+    <span class="tag bold">B · самый смелый</span><h3>«Деревянные куколки»</h3>
+    <ul><li>Персонажи как расписные куклы-кегли: «игрушки, которые передают из поколения в поколение»</li><li>Лак: блик на голове и полоса на корпусе</li><li>Нарисованные лица, румянец, блики в глазах</li><li>Ходят подпрыгивая: анимация проще и дешевле</li><li>Минус: меньше актёрской игры телом</li></ul></div>
+  <div class="card"><canvas id="cC" width="640" height="1040"></canvas>
+    <span class="tag">C · стильный</span><h3>«Ретро-модерн»</h3>
+    <ul><li>Угловатая геометрия в духе мультфильмов середины XX века</li><li>Нос-треугольник, плоские цвета без теней</li><li><b>Сдвиг печати</b>: заливка смещена от контура</li><li>Растровые точки вместо теней</li><li>Минус: нарисованный 3D-мир тоже придётся «уплощать»</li></ul></div>
+</div>
+
+<h2>2. Мир: свет, тени, цвет</h2>
+<p class="lead">Отличие от референса держится не на одном персонаже. Ниже одна и та же мини-сцена в разных пресетах. У референса тени всегда фиолетово-синие, а чернила чёрные. Предлагаю индиго-чернила, тени с бирюзой, кремовый горизонт и лёгкую фактуру бумаги. Плюс «эпохи»: каждая история получает грейд своей эпохи, это прямо связано с названием канала.</p>
+<div class="scenes">
+  <div class="card ref"><canvas id="s0" width="360" height="640"></canvas><h3>Референс: день</h3><p>Синее небо, фиолетовая тень, чёрная линия</p></div>
+  <div class="card"><canvas id="s1" width="360" height="640"></canvas><h3>Generations: день</h3><p>Кремовый горизонт, бирюзовая тень, индиго-линия, бумага</p></div>
+  <div class="card"><canvas id="s2" width="360" height="640"></canvas><h3>Эпоха: XIX век</h3><p>Сепия и латунь, тёплая коричневая линия, сильнее бумага</p></div>
+  <div class="card"><canvas id="s3" width="360" height="640"></canvas><h3>Эпоха: 1950-е</h3><p>Насыщенная «плёнка»: бирюза, красный, сливки</p></div>
+  <div class="card"><canvas id="s4" width="360" height="640"></canvas><h3>Эпоха: ночь / сейчас</h3><p>Индиго-ночь, тёплые окна со свечением</p></div>
+</div>
+
+<h2>3. Палитры</h2>
+<div class="grid">
+  <div class="card ref"><h3>Референс (замерено в отчётах)</h3><div class="pal" id="palRef"></div></div>
+  <div class="card"><h3>Generations: базовая палитра (черновик)</h3><div class="pal" id="palGen"></div></div>
+</div>
+
+<h2>4. Что именно меняем</h2>
+<div class="tw"><table>
+<tr><th></th><th>Референс</th><th>A · Наследники</th><th>B · Куколки</th><th>C · Ретро-модерн</th></tr>
+<tr><td>Голова</td><td>Белый боб, H/W 0.94, шире снизу</td><td>Цветное яйцо, H/W 1.12, ухо</td><td>Деревянный шар с лаком</td><td>Угловатый многоугольник, плоский верх</td></tr>
+<tr><td>Нос</td><td>Нет</td><td>Круглая картошка</td><td>Нет, нарисованное лицо</td><td>Длинный треугольник</td></tr>
+<tr><td>Глаза</td><td>Полуприкрытые тёмные полудиски</td><td>Белки + зрачки, густые брови</td><td>Точки с бликами, румянец</td><td>Точки под дугой века</td></tr>
+<tr><td>Тело</td><td>Боб, ноги-линии, руки-точки</td><td>Трапеция, руки-трубочки, ботинки</td><td>Корпус-кегля без ног</td><td>Перевёрнутая трапеция, тонкие ноги</td></tr>
+<tr><td>Контур</td><td>Сливовый #241726, толще снизу</td><td>Индиго #23204a, почти ровный</td><td>Коричневый #3a2417, ровный</td><td>Чёрный, ровный, заливка со сдвигом</td></tr>
+<tr><td>Тень</td><td>Мягкий полумесяц</td><td>Жёсткая cel + бирюзовый рефлекс</td><td>Цилиндр + лаковый блик</td><td>Нет; растровые точки</td></tr>
+<tr><td>Анимация</td><td>Ходьба с подпрыгиванием</td><td>Та же, длиннее шаг</td><td>Прыжки-подскоки (проще)</td><td>Угловатые позы, «ключ-ключ»</td></tr>
+</table></div>
+
+<h2>5. Фирменные приёмы канала</h2>
+<div class="sig">
+  <div class="card"><h3>Грейд эпохи</h3><p>Каждая история получает пресет своего времени (XIX век, 1950-е, сегодня). В коде это новые записи в <code>LIGHTS</code>/<code>LOOK</code> и <code>grade.ts</code>.</p></div>
+  <div class="card"><h3>Переход «смена поколений»</h3><p>При прыжке во времени кадр «стареет» или «молодеет»: волна от сепии к цвету проходит по экрану. Это маска поверх грейда, ровно один эффект.</p></div>
+  <div class="card"><h3>Общие планы-миниатюры</h3><p>Тилт-шифт на общих планах: размытые полосы сверху и снизу, мир выглядит как диорама. У референса общие планы всегда резкие.</p></div>
+  <div class="card"><h3>Талисман-камео</h3><p>Маленький повторяющийся персонаж (например, «прадед с карманными часами») спрятан в каждом ролике. Повод пересматривать и писать в комментариях.</p></div>
+  <div class="card"><h3>Звуковой логотип</h3><p>Короткий мотив музыкальной шкатулки под первым словом, а вместо марша: челеста, пиццикато, щётки. Синтезируется теми же <code>audio/*.py</code>.</p></div>
+  <div class="card"><h3>Голос</h3><p>Свой голос и свой темп. Под название подходит тёплый рассказчик постарше, «как дед рассказывает внуку», вместо быстрого ровного диктора.</p></div>
+</div>
+
+<footer>Черновик для обсуждения. Цвета и пропорции — стартовые значения, их подгоняем на реальных рендерах.</footer>
+</main>
+
+<script>
+const TAU = Math.PI * 2;
+// ---------- colour helpers ----------
+const hx = c => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const toHex = a => "#" + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+const mix = (a, b, t) => { const A = hx(a), B = hx(b); return toHex(A.map((v, i) => v * (1 - t) + B[i] * t)); };
+const mul = (a, k) => toHex(hx(a).map((v, i) => v * (Array.isArray(k) ? k[i] : k)));
+const rgba = (c, a) => { const [r, g, b] = hx(c); return `rgba(${r},${g},${b},${a})`; };
+
+// ---------- drawing helpers (same maths as toon.ts) ----------
+function blobPts(cx, cy, a, b, o = {}) {
+  const { nTop = 2, nBot = 2, egg = 0, asym = 0, rot = 0, n = 96 } = o, pts = [];
+  for (let i = 0; i < n; i++) {
+    const t = (i / n) * TAU, c = Math.cos(t), s = Math.sin(t), e = 2 / (s < 0 ? nTop : nBot);
+    let X = Math.sign(c) * Math.abs(c) ** e; const Y = Math.sign(s) * Math.abs(s) ** e;
+    X *= (1 + egg * Y) * (1 + asym * Math.sign(X));
+    const x = a * X, y = b * Y;
+    pts.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]);
+  }
+  return pts;
+}
+function trace(g, pts, close = true) { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (close) g.closePath(); }
+function fillPts(g, pts, col) { trace(g, pts); g.fillStyle = col; g.fill(); }
+function strokePts(g, pts, w, col, close = false, join = "round") { trace(g, pts, close); g.lineWidth = w; g.strokeStyle = col; g.lineCap = "round"; g.lineJoin = join; g.stroke(); }
+function ell(g, x, y, rx, ry, fill, ink, w = 3, rot = 0, a0 = 0, a1 = TAU) {
+  g.beginPath(); g.ellipse(x, y, rx, ry, rot, a0, a1);
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (ink) { g.lineWidth = w; g.strokeStyle = ink; g.lineCap = "round"; g.stroke(); }
+}
+/** shape in the shadow colour, then a copy shifted toward the light in the base colour (blur = soft crescent, 0 = hard cel) */
+function shadeFill(g, pts, base, shadow, dx, dy, blur = 0) {
+  g.save(); trace(g, pts); g.clip();
+  fillPts(g, pts, shadow);
+  if (blur) g.filter = `blur(${blur}px)`;
+  fillPts(g, pts.map(([x, y]) => [x + dx, y + dy]), base);
+  g.filter = "none"; g.restore();
+}
+/** thin sliver inside the edge facing away from (dx,dy) */
+function rim(g, pts, col, dx, dy, alpha = 0.6) {
+  g.save(); trace(g, pts); g.clip();
+  g.beginPath(); g.rect(-2000, -2000, 4000, 4000);
+  pts.map(([x, y]) => [x + dx, y + dy]).forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+  g.closePath(); g.globalAlpha = alpha; g.fillStyle = col; g.fill("evenodd"); g.globalAlpha = 1; g.restore();
+}
+/** thick-thin ink ring, w(θ) = w0 (1 + k cos(θ − thick)) */
+function inkRing(g, pts, w0, thick, k, col) {
+  const n = pts.length; let cx = 0, cy = 0;
+  for (const [x, y] of pts) { cx += x / n; cy += y / n; }
+  const out = [], inn = [];
+  pts.forEach((q, i) => {
+    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];
+    let nx = b[1] - a[1], ny = a[0] - b[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+    const h = 0.5 * w0 * (1 + k * Math.cos(Math.atan2(q[1] - cy, q[0] - cx) - thick));
+    out.push([q[0] + nx * h, q[1] + ny * h]); inn.push([q[0] - nx * h, q[1] - ny * h]);
+  });
+  g.beginPath();
+  out.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath();
+  inn.reverse().forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath();
+  g.fillStyle = col; g.fill("evenodd");
+}
+const thickAngle = L => Math.atan2(-Math.sin(L) + 0.8, -Math.cos(L));
+/** limb with its own outline: ink stroke, then colour stroke */
+function limb(g, pts, w, col, ink, rimW = 3) { strokePts(g, pts, w + 2 * rimW, ink); strokePts(g, pts, w, col); }
+function roundPoly(g, pts, r) {
+  const n = pts.length; g.beginPath();
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const m0 = mid(pts[n - 1], pts[0]); g.moveTo(m0[0], m0[1]);
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n], m = mid(p, q); g.arcTo(p[0], p[1], m[0], m[1], r); }
+  g.closePath();
+}
+function setup(id, bg) {
+  const cv = document.getElementById(id), g = cv.getContext("2d");
+  g.scale(cv.width / 320, cv.height / 520);
+  const gr = g.createLinearGradient(0, 0, 0, 520); gr.addColorStop(0, bg[0]); gr.addColorStop(1, bg[1]);
+  g.fillStyle = gr; g.fillRect(0, 0, 320, 520);
+  return g;
+}
+
+// ================= REFERENCE construction (template formula) =================
+function drawRef() {
+  const g = setup("cRef", ["#e3e7ef", "#d3d8e2"]);
+  const INK = "#241726", cx = 160, sole = 500, a = 60, b = 56.4, HH = 2 * b, W = 2 * a, u = W / 100;
+  const L = -2.25, thick = thickAngle(L), lx = Math.cos(L), ly = Math.sin(L);
+  const torsoBot = sole - 1.4 * HH, chin = torsoBot - 1.1 * HH, hc = chin - b;
+  ell(g, cx + 10, sole + 2, 44, 7, "rgba(60,50,80,.22)");
+  const legCol = mix("#3d4440", INK, 0.55);
+  for (const s of [-1, 1]) {
+    const hip = [cx + s * 15 * u, torsoBot - 0.12 * HH], ft = [cx + s * 22 * u, sole - 4 * u];
+    strokePts(g, [hip, [(hip[0] + ft[0]) / 2 + s * 1.5 * u, (hip[1] + ft[1]) / 2], ft], 5.8 * u, legCol);
+    strokePts(g, [ft, [ft[0] + s * 16 * u, ft[1] + 0.5 * u]], 7.5 * u, INK);
+  }
+  const Ta = 0.8 * W / 2 / 1.06, Tb = 0.5 * (torsoBot - (chin - 0.25 * HH)), tcy = torsoBot - Tb;
+  const tp = blobPts(cx, tcy, Ta, Tb, { nTop: 2.2, nBot: 2.6, egg: 0.12 });
+  const shirt = "#5b7bb5", armCol = mix(shirt, INK, 0.5);
+  for (const s of [-1, 1]) {
+    const x = cx + s * 0.85 * Ta, y = chin + 0.12 * HH, out = cx + s * (1.12 * Ta + 4 * u);
+    const arm = [[x, y], [out, y + 0.48 * HH], [out + s * 3 * u, y + 0.92 * HH]];
+    strokePts(g, arm, 5.2 * u, armCol); ell(g, arm[2][0], arm[2][1], 5.5 * u, 5.5 * u, INK);
+  }
+  shadeFill(g, tp, shirt, mul(shirt, [0.64, 0.66, 0.74]), lx * 0.55 * Ta, ly * 0.55 * Ta, 0.18 * Ta);
+  for (let i = 0; i < 3; i++) ell(g, cx, chin + 0.2 * HH + i * 0.22 * HH, 2.2 * u, 2.2 * u, mul(shirt, 0.7));
+  inkRing(g, tp, 5 * u, thick, 0.45, INK);
+  const hp = blobPts(cx, hc, a, b, { nTop: 1.75, nBot: 2.3, egg: -0.12, asym: 0.08, rot: 0.03 });
+  const head = "#fbf8f4";
+  shadeFill(g, hp, head, mul(head, [0.92, 0.9, 0.96]), lx * 0.3 * a, ly * 0.3 * a, 0.09 * a);
+  inkRing(g, hp, 5 * u, thick, 0.45, INK);
+  const fx = cx + 7 * u;
+  for (const s of [-1, 1]) {
+    const x = fx + s * 13 * u;
+    ell(g, x, hc - u, 7 * u, 6 * u, INK, null, 0, 0, 0, Math.PI);
+    strokePts(g, [[x - 9 * u, hc - u], [x + 9 * u, hc - u]], 3.8 * u, INK);
+    strokePts(g, [[x - 8 * u, hc - 20 * u], [x + 8 * u, hc - 21 * u]], 4 * u, INK);
+  }
+  strokePts(g, [[cx + 2.5 * u, hc + 20 * u], [cx + 13.5 * u, hc + 19.2 * u]], 4 * u, INK);
+}
+
+// ================= A · «Наследники» =================
+function drawHeirs() {
+  const g = setup("cA", ["#fbf1df", "#f1e2c8"]);
+  const INK = "#23204a", cx = 156, sole = 505, a = 58, b = 66, HH = 2 * b, f = 1;
+  const L = -2.3, lx = Math.cos(L), ly = Math.sin(L), thick = thickAngle(L);
+  const torsoBot = sole - 1.12 * HH, chin = torsoBot - 0.95 * HH, hc = chin - b + 14;
+  const skin = "#f2b48a", skinSh = mix(skin, "#7a3d58", 0.3), hair = "#4b2c22";
+  const shirt = "#d9613f", shirtSh = mix(shirt, "#1f4f63", 0.42), pants = "#2f4470", shoe = "#6b3d2a";
+  ell(g, cx + 12, sole + 1, 70, 9, rgba(INK, 0.16));
+  // legs + shoes
+  for (const s of [-1, 1]) {
+    const hip = [cx + s * 17, torsoBot - 14], ft = [cx + s * 22, sole - 12];
+    limb(g, [hip, [(hip[0] + ft[0]) / 2 + s * 2, (hip[1] + ft[1]) / 2], ft], 11, pants, INK, 3);
+  }
+  for (const s of [-1, 1]) {
+    const sp = blobPts(cx + s * 22 + 9, sole - 9, 19, 10, { nTop: 2.2, nBot: 3, egg: 0, asym: 0.15 });
+    shadeFill(g, sp, shoe, mul(shoe, 0.7), lx * 5, ly * 5); strokePts(g, sp, 3, INK, true);
+  }
+  // back arm (hangs)
+  const backArm = [[cx - 28, chin + 16], [cx - 50, chin + 56], [cx - 50, chin + 96]];
+  limb(g, backArm, 9, mix(shirt, INK, 0.12), INK, 3);
+  ell(g, backArm[2][0], backArm[2][1] + 4, 9.5, 9.5, skin, INK, 3);
+  // torso: A-line trapezoid, hard cel + teal bounce rim
+  const Tb = (torsoBot - (chin - 18)) / 2, tp = blobPts(cx + 2, torsoBot - Tb, 47, Tb, { nTop: 2.2, nBot: 3.2, egg: 0.32, asym: 0.03 });
+  shadeFill(g, tp, shirt, shirtSh, lx * 15, ly * 15);
+  rim(g, tp, "#7fd0c6", lx * 4, ly * 4, 0.55);
+  // collar + buttons + pocket
+  for (const s of [-1, 1]) { const c = [[cx + s * 3, chin - 2], [cx + s * 22, chin + 2], [cx + s * 12, chin + 18]]; fillPts(g, c, "#fff6e8"); strokePts(g, c, 2.4, INK, true); }
+  for (let i = 0; i < 3; i++) ell(g, cx + 6, chin + 32 + i * 24, 3.2, 3.2, "#fff6e8", INK, 1.6);
+  strokePts(g, [[cx - 34, chin + 54], [cx - 16, chin + 54], [cx - 16, chin + 70], [cx - 34, chin + 70]], 2, mix(shirt, INK, 0.45), true);
+  inkRing(g, tp, 6, thick, 0.28, INK);
+  // front arm (waving)
+  const frontArm = [[cx + 30, chin + 16], [cx + 64, chin + 44], [cx + 80, chin + 4]];
+  limb(g, frontArm, 9, mix(shirt, INK, 0.05), INK, 3);
+  ell(g, frontArm[2][0] + 2, frontArm[2][1] - 6, 10, 10, skin, INK, 3);
+  // ear (back side) then head
+  const hp = blobPts(cx, hc, a, b, { nTop: 2.3, nBot: 1.85, egg: -0.14, asym: 0.05 * f, rot: 0.04 });
+  ell(g, cx - a + 4, hc + 6, 10, 14, skin, INK, 3);
+  ell(g, cx - a + 6, hc + 6, 4, 7, skinSh);
+  shadeFill(g, hp, skin, skinSh, lx * 17, ly * 17);
+  rim(g, hp, "#ffd9b8", lx * 3, ly * 3, 0.5);
+  inkRing(g, hp, 6, thick, 0.28, INK);
+  // hair: head crown pushed out + swept fringe
+  const crown = hp.slice(51, 94).map(([x, y]) => [cx + (x - cx) * 1.07, hc + (y - hc) * 1.07]);
+  const hairPts = [...crown, [cx + 0.62 * a, hc - 0.5 * b], [cx + 0.18 * a, hc - 0.64 * b], [cx - 0.05 * a, hc - 0.46 * b], [cx - 0.42 * a, hc - 0.58 * b], [cx - 0.8 * a, hc - 0.3 * b], [cx - 0.92 * a, hc + 0.1 * b]];
+  shadeFill(g, hairPts, hair, mul(hair, 0.72), lx * 10, ly * 10);
+  strokePts(g, [[cx - 0.2 * a, hc - 0.95 * b], [cx + 0.1 * a, hc - 0.72 * b]], 2.2, mix(hair, "#ffffff", 0.35));
+  strokePts(g, hairPts, 5, INK, true);
+  // face (slides toward the facing side)
+  const fx = cx + 8 * f;
+  for (const s of [-1, 1]) {
+    const x = fx + s * 15, y = hc + 2;
+    ell(g, x, y, 11, 14, "#ffffff", INK, 3);
+    ell(g, x + 4 * f, y + 4, 6, 6.5, INK);
+    strokePts(g, [[x - 10, y - 21 + (s > 0 ? -3 : 0)], [x + 9, y - 24 + (s > 0 ? -3 : 0)]], 6, INK);
+  }
+  ell(g, cx + 20 * f, hc + 19, 14, 11, mix(skin, "#c45a4a", 0.2), INK, 3.2);
+  ell(g, cx + 16 * f, hc + 15, 4, 3, "rgba(255,255,255,.45)");
+  g.beginPath(); g.ellipse(cx + 6 * f, hc + 35, 13, 7, 0, 0.15 * Math.PI, 0.85 * Math.PI);
+  g.lineWidth = 3.6; g.strokeStyle = INK; g.lineCap = "round"; g.stroke();
+}
+
+// ================= B · «Деревянные куколки» =================
+function drawPeg() {
+  const g = setup("cB", ["#f6ecdc", "#ead9bd"]);
+  const INK = "#3a2417", cx = 160, base = 500, wood = "#e9bd8c", coat = "#1f8a8a";
+  ell(g, cx + 8, base + 2, 74, 11, rgba(INK, 0.18));
+  const prof = [[292, 26], [318, 44], [345, 50], [385, 52], [430, 58], [470, 64], [488, 64]];
+  const w = y => { for (let i = 1; i < prof.length; i++) if (y <= prof[i][0]) { const [y0, w0] = prof[i - 1], [y1, w1] = prof[i], t = (y - y0) / (y1 - y0), s = t * t * (3 - 2 * t); return w0 + (w1 - w0) * s; } return prof[prof.length - 1][1]; };
+  const right = [], left = [];
+  for (let y = 292; y <= 488; y += 4) { right.push([cx + w(y), y]); left.unshift([cx - w(y), y]); }
+  const bottom = []; for (let i = 1; i < 16; i++) { const t = (i / 16) * Math.PI; bottom.push([cx + 64 * Math.cos(t), 488 + 12 * Math.sin(t)]); }
+  const body = [...right, ...bottom, ...left];
+  g.save(); trace(g, body); g.clip();
+  g.fillStyle = coat; g.fillRect(0, 280, 320, 190);
+  g.fillStyle = wood; g.fillRect(0, 470, 320, 40);
+  g.fillStyle = "#f2b53b"; g.fillRect(0, 372, 320, 15);
+  g.fillStyle = "#fbf1df"; g.fillRect(0, 456, 320, 7);
+  for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(cx, 478 + i * 4.5, 64, 6, 0, 0.1, Math.PI - 0.1); g.strokeStyle = rgba("#8a5a36", 0.35); g.lineWidth = 1; g.stroke(); }
+  for (const y of [336, 356]) ell(g, cx + 4, y, 4.5, 4.5, "#fbf1df", INK, 1.5);
+  const sh = g.createLinearGradient(cx - 66, 0, cx + 66, 0);
+  sh.addColorStop(0, "rgba(40,20,30,.38)"); sh.addColorStop(0.28, "rgba(0,0,0,0)"); sh.addColorStop(0.62, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(40,20,30,.5)");
+  g.fillStyle = sh; g.fillRect(0, 280, 320, 240);
+  g.filter = "blur(3px)"; g.fillStyle = "rgba(255,255,255,.42)"; g.fillRect(cx - 34, 318, 10, 140); g.filter = "none";
+  g.restore();
+  strokePts(g, body, 3.5, INK, true);
+  // paddle arms + wooden ball hands
+  for (const s of [-1, 1]) {
+    const ax = cx + s * 49, ay = 356, rot = -s * 0.06;
+    ell(g, ax, ay, 10, 30, coat, INK, 3.5, rot);
+    ell(g, ax - 3 * s, ay - 8, 2.5, 15, "rgba(255,255,255,.25)", null, 0, rot);
+    ell(g, ax - s * 2, ay + 34, 10, 10, wood, INK, 3.5);
+  }
+  // head: varnished wooden ball
+  const hx0 = cx, hy0 = 222, R = 70;
+  const rg = g.createRadialGradient(hx0 - 24, hy0 - 26, 6, hx0, hy0, R + 6);
+  rg.addColorStop(0, "#fbe2bf"); rg.addColorStop(0.55, "#efc391"); rg.addColorStop(1, "#c98a58");
+  ell(g, hx0, hy0, R, R, rg);
+  // painted hair cap
+  g.beginPath(); g.arc(hx0, hy0, R, Math.PI * 1.08, Math.PI * 1.92);
+  for (let i = 0; i <= 8; i++) { const x = hx0 + R * Math.cos(Math.PI * 1.92) - (i / 8) * (2 * R * Math.cos(Math.PI * 0.08)), y = hy0 - 24 + (i % 2 ? 7 : 0); g.lineTo(x, y); }
+  g.closePath(); g.fillStyle = "#5a3423"; g.fill();
+  ell(g, hx0 - 28, hy0 - 54, 16, 6, "rgba(255,255,255,.35)", null, 0, -0.45);
+  ell(g, hx0 - 30, hy0 - 6, 15, 9, "rgba(255,255,255,.55)", null, 0, -0.6);
+  ell(g, hx0, hy0, R, R, null, INK, 3.5);
+  // painted face
+  for (const s of [-1, 1]) {
+    const x = hx0 + 6 + s * 19;
+    ell(g, x, hy0 + 6, 7, 8, "#2a1a12"); ell(g, x - 2.5, hy0 + 3, 2.4, 2.4, "#ffffff");
+    g.beginPath(); g.ellipse(x, hy0 - 8, 9, 5, 0, 1.15 * Math.PI, 1.85 * Math.PI); g.lineWidth = 2.6; g.strokeStyle = "#2a1a12"; g.stroke();
+    ell(g, hx0 + 6 + s * 36, hy0 + 26, 12, 9, "rgba(236,120,104,.5)");
+  }
+  g.beginPath(); g.arc(hx0 + 6, hy0 + 26, 12, 0.2 * Math.PI, 0.8 * Math.PI); g.lineWidth = 3.2; g.strokeStyle = "#2a1a12"; g.lineCap = "round"; g.stroke();
+}
+
+// ================= C · «Ретро-модерн» =================
+function drawRetro() {
+  const g = setup("cC", ["#f3ead6", "#e8dbc0"]);
+  const INK = "#1c1a1a", off = [5, 4], skin = "#f6d3a1", mustard = "#e3a72f";
+  ell(g, 170, 503, 64, 7, rgba(INK, 0.15));
+  const shape = (pts, fill, r = 6, ink = true) => {
+    g.save(); g.translate(off[0], off[1]); roundPoly(g, pts, r); g.fillStyle = fill; g.fill(); g.restore();
+    if (ink) { roundPoly(g, pts, r); g.lineWidth = 3.4; g.strokeStyle = INK; g.lineJoin = "miter"; g.stroke(); }
+  };
+  const line = (pts, w = 4) => { trace(g, pts, false); g.lineWidth = w; g.strokeStyle = INK; g.lineCap = "round"; g.lineJoin = "miter"; g.stroke(); };
+  // legs + pointy shoes
+  line([[146, 384], [140, 488]], 4.5); line([[184, 384], [194, 488]], 4.5);
+  shape([[128, 484], [166, 492], [128, 500]], INK, 2, false); fillPts(g, [[128, 484], [166, 492], [128, 500]], INK);
+  fillPts(g, [[182, 484], [222, 492], [182, 500]], INK);
+  // back arm
+  line([[104, 262], [86, 330], [100, 386]], 4.5); shape([[92, 380], [108, 380], [108, 398], [92, 398]], skin, 7);
+  // torso: inverted trapezoid + halftone shadow + tie
+  const torso = [[96, 250], [228, 250], [202, 386], [124, 386]];
+  shape(torso, mustard, 10);
+  g.save(); g.translate(off[0], off[1]); roundPoly(g, torso, 10); g.clip();
+  g.fillStyle = mix(mustard, "#7a3d1a", 0.45);
+  for (let y = 250; y < 390; y += 7) for (let x = 150; x < 240; x += 7) { const r = Math.max(0, (x - 150) / 90) * 2.4; if (r > 0.3) { g.beginPath(); g.arc(x + ((y / 7) % 2) * 3.5, y, r, 0, TAU); g.fill(); } }
+  g.restore();
+  shape([[146, 250], [162, 268], [178, 250]], "#fbf6ea", 2);
+  shape([[156, 266], [168, 266], [172, 330], [162, 342], [152, 330]], "#d9613f", 2);
+  // front arm, bent
+  line([[222, 262], [256, 316], [236, 360]], 4.5); shape([[228, 352], [244, 352], [244, 370], [228, 370]], skin, 7);
+  // neck, ear, head, nose
+  shape([[150, 228], [172, 228], [170, 254], [152, 254]], skin, 3);
+  shape([[100, 150], [118, 146], [120, 186], [102, 182]], skin, 8);
+  const head = [[106, 110], [210, 104], [226, 166], [186, 238], [150, 236], [112, 212]];
+  shape(head, skin, 14);
+  shape([[200, 140], [248, 192], [200, 194]], skin, 4);
+  // flat-top hair + sideburn
+  shape([[100, 120], [102, 80], [214, 72], [214, 110], [180, 104], [124, 114]], "#2b2b45", 6);
+  shape([[110, 116], [126, 114], [124, 156], [112, 152]], "#2b2b45", 3);
+  // eyes, brows, mouth
+  for (const x of [160, 194]) { g.beginPath(); g.arc(x, 162, 4.6, 0, TAU); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x, 162, 10, 1.15 * Math.PI, 1.85 * Math.PI); g.lineWidth = 3; g.stroke(); }
+  line([[148, 138], [174, 132]], 4.5); line([[186, 130], [208, 138]], 4.5);
+  line([[166, 212], [190, 206]], 3.6); line([[190, 206], [194, 200]], 3);
+}
+
+// ================= mini scenes =================
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const paper = (() => {
+  const c = document.createElement("canvas"); c.width = 360; c.height = 640; const g = c.getContext("2d");
+  g.fillStyle = "#808080"; g.fillRect(0, 0, 360, 640);
+  for (let i = 0; i < 14000; i++) { const v = 128 + (rnd() - 0.5) * 70; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(rnd() * 360, rnd() * 640, 1 + rnd() * 1.5, 1 + rnd() * 1.5); }
+  for (let i = 0; i < 260; i++) { const x = rnd() * 360, y = rnd() * 640, a = rnd() * TAU, l = 4 + rnd() * 10; g.strokeStyle = rnd() < 0.5 ? "rgba(90,90,90,.5)" : "rgba(170,170,170,.5)"; g.lineWidth = 0.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  return c;
+})();
+function scene(id, P) {
+  const g = document.getElementById(id).getContext("2d"), hor = 300;
+  let gr = g.createLinearGradient(0, 0, 0, hor); gr.addColorStop(0, P.top); gr.addColorStop(1, P.hor);
+  g.fillStyle = gr; g.fillRect(0, 0, 360, hor);
+  if (P.moon) { ell(g, 285, 70, 26, 26, "#fff4d6"); g.filter = "blur(14px)"; ell(g, 285, 70, 40, 40, "rgba(255,240,200,.35)"); g.filter = "none"; }
+  for (const [x, y, s] of [[60, 90, 1], [250, 140, 0.7]]) if (P.cloud) { for (const [dx, dy, r] of [[0, 0, 22], [24, -8, 26], [50, 2, 20]]) ell(g, x + dx * s, y + dy * s, r * s, r * 0.8 * s, P.cloud); ell(g, x + 25 * s, y + 10 * s, 45 * s, 10 * s, P.cloudSh); }
+  // fogged hills
+  g.beginPath(); g.moveTo(0, hor); for (let x = 0; x <= 360; x += 10) g.lineTo(x, hor - 26 - 16 * Math.sin(x / 47) - 8 * Math.sin(x / 19)); g.lineTo(360, hor); g.closePath(); g.fillStyle = mix(P.hill, P.hor, 0.55); g.fill();
+  gr = g.createLinearGradient(0, hor, 0, 640); gr.addColorStop(0, mix(P.ground, P.hor, 0.35)); gr.addColorStop(1, P.ground);
+  g.fillStyle = gr; g.fillRect(0, hor, 360, 340);
+  for (let i = 0; i < 7; i++) { const y = 470 + i * 26; g.strokeStyle = rgba(mix(P.ground, P.ink, 0.5), 0.35); g.lineWidth = 1.5 + i * 0.3; g.beginPath(); g.moveTo(0, y + 10); g.lineTo(360, y - 6); g.stroke(); }
+  // cast shadow
+  fillPts(g, [[200, 450], [280, 420], [360, 432], [360, 492], [222, 516]], P.gShade);
+  // tree
+  const tc = [62, 380];
+  fillPts(g, [[tc[0] - 5, 460], [tc[0] + 5, 460], [tc[0] + 4, 400], [tc[0] - 4, 400]], mix(P.roof, P.ink, 0.5));
+  const tp = blobPts(tc[0], tc[1], 42, 46, { nTop: 2, nBot: 2.2, egg: 0.08 });
+  shadeFill(g, tp, P.tree, P.treeSh, -12, -10, P.soft ? 6 : 0);
+  strokePts(g, tp, P.inkW, P.ink, true);
+  // house
+  const A = [80, 280], B = [200, 292], C = [200, 450], D = [80, 436], E = [280, 268], F = [280, 420], G = [140, 215], H = [222, 196];
+  fillPts(g, [A, B, C, D], P.wall); fillPts(g, [A, G, B], P.wall);
+  fillPts(g, [B, E, F, C], P.wallSh);
+  fillPts(g, [G, H, E, B], P.roof);
+  const glass = P.glass, win = (q) => { fillPts(g, q, glass); strokePts(g, q, P.inkW * 0.7, P.ink, true); if (P.glow) { g.filter = "blur(10px)"; fillPts(g, q, rgba(P.glass, 0.7)); g.filter = "none"; } };
+  win([[96, 318], [124, 320], [124, 352], [96, 350]]); win([[150, 322], [178, 324], [178, 356], [150, 354]]);
+  win([[218, 318], [240, 311], [240, 345], [218, 352]]); win([[252, 307], [266, 302], [266, 334], [252, 339]]);
+  fillPts(g, [[122, 384], [152, 386], [152, 446], [122, 442]], mix(P.roof, P.ink, 0.35));
+  for (const q of [[A, B, C, D], [A, G, B], [B, E, F, C], [G, H, E, B]]) strokePts(g, q, P.inkW, P.ink, true);
+  // grade: tint, paper, vignette
+  if (P.tint) { g.globalCompositeOperation = "soft-light"; g.fillStyle = P.tint; g.fillRect(0, 0, 360, 640); g.globalCompositeOperation = "source-over"; }
+  if (P.paper) { g.globalCompositeOperation = "overlay"; g.globalAlpha = P.paper; g.drawImage(paper, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
+  const vg = g.createRadialGradient(180, 300, 120, 180, 320, 420); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, `rgba(${P.vigCol || "20,10,30"},${P.vig})`);
+  g.fillStyle = vg; g.fillRect(0, 0, 360, 640);
+}
+const SCENES = {
+  s0: { top: "#3e7fd2", hor: "#b8d0ec", cloud: "#fbf8f1", cloudSh: "#c3cbe9", hill: "#6f9b5a", ground: "#d6b88c", gShade: "#8f86a6", wall: "#ecd2ab", wallSh: "#8e7f9c", roof: "#c4553f", tree: "#72b04e", treeSh: "#4f6e74", glass: "#7fb3d9", ink: "#0b0a0c", inkW: 2.6, soft: true, vig: 0.22 },
+  s1: { top: "#4fa3e3", hor: "#f3e4c4", cloud: "#fffaf0", cloudSh: "#bfe0dc", hill: "#8fb87a", ground: "#e6c48e", gShade: "#6d9a93", wall: "#f4d6a6", wallSh: "#6f9c9a", roof: "#d9613f", tree: "#8fbf5e", treeSh: "#3f7f76", glass: "#a6dcd6", ink: "#23204a", inkW: 2.8, paper: 0.35, tint: "#f6d9a8", vig: 0.18, vigCol: "35,32,74" },
+  s2: { top: "#c19a72", hor: "#f2dfb8", cloud: "#f7ead0", cloudSh: "#cdb497", hill: "#9b9a66", ground: "#d8b98a", gShade: "#8c7a68", wall: "#ead2a6", wallSh: "#8f7d6c", roof: "#9b5a3c", tree: "#a4a25e", treeSh: "#6c6a4a", glass: "#c9c09a", ink: "#2e2218", inkW: 2.8, paper: 0.6, tint: "#c89a5e", vig: 0.38, vigCol: "60,35,15" },
+  s3: { top: "#1f86d6", hor: "#c6eceb", cloud: "#ffffff", cloudSh: "#b6e0e6", hill: "#4fae7d", ground: "#efd9ae", gShade: "#3f8288", wall: "#f8e6c4", wallSh: "#3f8a90", roof: "#d6372e", tree: "#4fb36b", treeSh: "#1f6f72", glass: "#7fd6e0", ink: "#1d1d2b", inkW: 2.8, paper: 0.25, tint: "#ff9a6a", vig: 0.2, vigCol: "20,30,50" },
+  s4: { top: "#121a44", hor: "#3d4f92", hill: "#2a3566", ground: "#33396a", gShade: "#1f2348", wall: "#4e548f", wallSh: "#2b2f62", roof: "#5a3f73", tree: "#2f5a63", treeSh: "#1d3348", glass: "#ffc76b", glow: true, ink: "#0f0e1f", inkW: 2.6, moon: true, paper: 0.25, vig: 0.45, vigCol: "5,5,20" },
+};
+for (const [id, P] of Object.entries(SCENES)) scene(id, P);
+
+// ================= palettes =================
+const pal = (id, list) => { document.getElementById(id).innerHTML = list.map(([c, n]) => `<div><i style="background:${c}"></i>${n}<br>${c}</div>`).join(""); };
+pal("palRef", [["#0b0a0c", "линия мира"], ["#241726", "контур перс."], ["#fbf8f4", "голова"], ["#3e7fd2", "небо верх"], ["#b8d0ec", "горизонт"], ["#444380", "тень (закат)"], ["#ffb36b", "закатный свет"], ["#ffd08a", "закат горизонт"]]);
+pal("palGen", [["#23204a", "индиго-линия"], ["#f5eddc", "бумага"], ["#f2b48a", "кожа"], ["#d9613f", "терракота"], ["#1f8a8a", "бирюза"], ["#f2b53b", "шафран"], ["#8fb87a", "шалфей"], ["#4fa3e3", "небо"], ["#f3e4c4", "кремовый горизонт"], ["#6d9a93", "тень мира"]]);
+
+drawRef(); drawHeirs(); drawPeg(); drawRetro();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "generations-characters",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hand-drawn character style exploration for the Generations channel",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65"
+  }
+}

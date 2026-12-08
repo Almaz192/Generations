@@ -1,0 +1,784 @@
+{
+"words": [
+{
+"w": "How",
+"start": 0.0,
+"end": 0.24
+},
+{
+"w": "did",
+"start": 0.24,
+"end": 0.38
+},
+{
+"w": "parents",
+"start": 0.38,
+"end": 0.62
+},
+{
+"w": "get",
+"start": 0.62,
+"end": 0.96
+},
+{
+"w": "every",
+"start": 0.96,
+"end": 1.26
+},
+{
+"w": "generation",
+"start": 1.26,
+"end": 1.84
+},
+{
+"w": "home",
+"start": 1.84,
+"end": 2.1
+},
+{
+"w": "before",
+"start": 2.1,
+"end": 2.48
+},
+{
+"w": "dark?",
+"start": 2.48,
+"end": 2.7
+},
+{
+"w": "For",
+"start": 3.34,
+"end": 3.5
+},
+{
+"w": "one",
+"start": 3.5,
+"end": 3.76
+},
+{
+"w": "generation,",
+"start": 3.76,
+"end": 4.2
+},
+{
+"w": "they",
+"start": 4.7,
+"end": 4.8
+},
+{
+"w": "never",
+"start": 4.8,
+"end": 5.04
+},
+{
+"w": "had",
+"start": 5.04,
+"end": 5.3
+},
+{
+"w": "to.",
+"start": 5.3,
+"end": 5.56
+},
+{
+"w": "Boomers'",
+"start": 5.96,
+"end": 6.42
+},
+{
+"w": "dad",
+"start": 6.42,
+"end": 6.6
+},
+{
+"w": "just",
+"start": 6.6,
+"end": 6.88
+},
+{
+"w": "whistled",
+"start": 6.88,
+"end": 7.28
+},
+{
+"w": "with",
+"start": 7.28,
+"end": 7.4
+},
+{
+"w": "two",
+"start": 7.4,
+"end": 7.6
+},
+{
+"w": "fingers.",
+"start": 7.6,
+"end": 8.02
+},
+{
+"w": "They",
+"start": 8.44,
+"end": 8.56
+},
+{
+"w": "heard",
+"start": 8.56,
+"end": 8.7
+},
+{
+"w": "it",
+"start": 8.7,
+"end": 8.84
+},
+{
+"w": "three",
+"start": 8.84,
+"end": 9.08
+},
+{
+"w": "streets",
+"start": 9.08,
+"end": 9.42
+},
+{
+"w": "away.",
+"start": 9.42,
+"end": 9.86
+},
+{
+"w": "So",
+"start": 10.66,
+"end": 10.88
+},
+{
+"w": "did",
+"start": 10.88,
+"end": 11.06
+},
+{
+"w": "the",
+"start": 11.06,
+"end": 11.18
+},
+{
+"w": "neighbor's",
+"start": 11.18,
+"end": 11.54
+},
+{
+"w": "dog.",
+"start": 11.54,
+"end": 11.78
+},
+{
+"w": "Gen",
+"start": 12.44,
+"end": 12.44
+},
+{
+"w": "X",
+"start": 12.44,
+"end": 12.68
+},
+{
+"w": "had",
+"start": 12.68,
+"end": 12.92
+},
+{
+"w": "one",
+"start": 12.92,
+"end": 13.22
+},
+{
+"w": "rule:",
+"start": 13.22,
+"end": 13.52
+},
+{
+"w": "be",
+"start": 13.98,
+"end": 14.02
+},
+{
+"w": "home",
+"start": 14.02,
+"end": 14.28
+},
+{
+"w": "when",
+"start": 14.28,
+"end": 14.52
+},
+{
+"w": "the",
+"start": 14.52,
+"end": 14.62
+},
+{
+"w": "streetlights",
+"start": 14.62,
+"end": 15.04
+},
+{
+"w": "come",
+"start": 15.04,
+"end": 15.34
+},
+{
+"w": "on.",
+"start": 15.34,
+"end": 15.52
+},
+{
+"w": "Until",
+"start": 15.94,
+"end": 16.02
+},
+{
+"w": "then,",
+"start": 16.02,
+"end": 16.36
+},
+{
+"w": "nobody",
+"start": 16.62,
+"end": 16.84
+},
+{
+"w": "knew",
+"start": 16.84,
+"end": 17.12
+},
+{
+"w": "where",
+"start": 17.12,
+"end": 17.28
+},
+{
+"w": "they",
+"start": 17.28,
+"end": 17.42
+},
+{
+"w": "were.",
+"start": 17.42,
+"end": 17.64
+},
+{
+"w": "If",
+"start": 18.02,
+"end": 18.08
+},
+{
+"w": "they",
+"start": 18.08,
+"end": 18.22
+},
+{
+"w": "were",
+"start": 18.22,
+"end": 18.36
+},
+{
+"w": "late,",
+"start": 18.36,
+"end": 18.6
+},
+{
+"w": "Mom",
+"start": 18.96,
+"end": 19.06
+},
+{
+"w": "yelled",
+"start": 19.06,
+"end": 19.3
+},
+{
+"w": "one",
+"start": 19.3,
+"end": 19.72
+},
+{
+"w": "name",
+"start": 19.72,
+"end": 19.96
+},
+{
+"w": "from",
+"start": 19.96,
+"end": 20.12
+},
+{
+"w": "the",
+"start": 20.12,
+"end": 20.26
+},
+{
+"w": "porch...",
+"start": 20.26,
+"end": 20.5
+},
+{
+"w": "and",
+"start": 20.96,
+"end": 21.04
+},
+{
+"w": "five",
+"start": 21.04,
+"end": 21.5
+},
+{
+"w": "Jennifers",
+"start": 21.5,
+"end": 22.0
+},
+{
+"w": "ran",
+"start": 22.0,
+"end": 22.26
+},
+{
+"w": "home.",
+"start": 22.26,
+"end": 22.52
+},
+{
+"w": "Millennials",
+"start": 23.2,
+"end": 23.32
+},
+{
+"w": "got",
+"start": 23.32,
+"end": 23.6
+},
+{
+"w": "a",
+"start": 23.6,
+"end": 23.7
+},
+{
+"w": "Nokia,",
+"start": 23.7,
+"end": 23.96
+},
+{
+"w": "but",
+"start": 24.32,
+"end": 24.48
+},
+{
+"w": "every",
+"start": 24.48,
+"end": 24.78
+},
+{
+"w": "text",
+"start": 24.78,
+"end": 25.08
+},
+{
+"w": "cost",
+"start": 25.08,
+"end": 25.46
+},
+{
+"w": "money,",
+"start": 25.46,
+"end": 25.74
+},
+{
+"w": "so",
+"start": 26.12,
+"end": 26.24
+},
+{
+"w": "Mom",
+"start": 26.24,
+"end": 26.54
+},
+{
+"w": "just",
+"start": 26.54,
+"end": 26.78
+},
+{
+"w": "called.",
+"start": 26.78,
+"end": 26.98
+},
+{
+"w": "One",
+"start": 27.54,
+"end": 27.64
+},
+{
+"w": "missed",
+"start": 27.64,
+"end": 27.84
+},
+{
+"w": "call",
+"start": 27.84,
+"end": 28.08
+},
+{
+"w": "meant",
+"start": 28.08,
+"end": 28.4
+},
+{
+"w": "come",
+"start": 28.4,
+"end": 28.7
+},
+{
+"w": "home.",
+"start": 28.7,
+"end": 28.96
+},
+{
+"w": "Three",
+"start": 28.96,
+"end": 29.62
+},
+{
+"w": "missed",
+"start": 29.62,
+"end": 29.86
+},
+{
+"w": "calls",
+"start": 29.86,
+"end": 30.08
+},
+{
+"w": "meant",
+"start": 30.08,
+"end": 30.56
+},
+{
+"w": "you're",
+"start": 30.56,
+"end": 30.84
+},
+{
+"w": "already",
+"start": 30.84,
+"end": 31.16
+},
+{
+"w": "grounded.",
+"start": 31.16,
+"end": 31.54
+},
+{
+"w": "Gen",
+"start": 32.04,
+"end": 32.22
+},
+{
+"w": "Z's",
+"start": 32.22,
+"end": 32.62
+},
+{
+"w": "mom",
+"start": 32.62,
+"end": 32.8
+},
+{
+"w": "could",
+"start": 32.8,
+"end": 33.0
+},
+{
+"w": "watch",
+"start": 33.0,
+"end": 33.22
+},
+{
+"w": "them",
+"start": 33.22,
+"end": 33.44
+},
+{
+"w": "live",
+"start": 33.44,
+"end": 33.72
+},
+{
+"w": "on",
+"start": 33.72,
+"end": 33.94
+},
+{
+"w": "a",
+"start": 33.94,
+"end": 34.02
+},
+{
+"w": "map.",
+"start": 34.02,
+"end": 34.26
+},
+{
+"w": "So",
+"start": 34.7,
+"end": 34.82
+},
+{
+"w": "they",
+"start": 34.82,
+"end": 35.04
+},
+{
+"w": "left",
+"start": 35.04,
+"end": 35.18
+},
+{
+"w": "their",
+"start": 35.18,
+"end": 35.36
+},
+{
+"w": "phone",
+"start": 35.36,
+"end": 35.58
+},
+{
+"w": "at",
+"start": 35.58,
+"end": 35.8
+},
+{
+"w": "a",
+"start": 35.8,
+"end": 35.8
+},
+{
+"w": "friend's",
+"start": 35.8,
+"end": 36.2
+},
+{
+"w": "house",
+"start": 36.2,
+"end": 36.42
+},
+{
+"w": "and",
+"start": 36.42,
+"end": 36.64
+},
+{
+"w": "went",
+"start": 36.64,
+"end": 36.78
+},
+{
+"w": "to",
+"start": 36.78,
+"end": 36.94
+},
+{
+"w": "a",
+"start": 36.94,
+"end": 37.02
+},
+{
+"w": "party.",
+"start": 37.02,
+"end": 37.28
+},
+{
+"w": "Then",
+"start": 37.82,
+"end": 37.9
+},
+{
+"w": "they",
+"start": 37.9,
+"end": 38.1
+},
+{
+"w": "posted",
+"start": 38.1,
+"end": 38.3
+},
+{
+"w": "the",
+"start": 38.3,
+"end": 38.56
+},
+{
+"w": "party",
+"start": 38.56,
+"end": 38.82
+},
+{
+"w": "on",
+"start": 38.82,
+"end": 38.98
+},
+{
+"w": "their",
+"start": 38.98,
+"end": 39.08
+},
+{
+"w": "story.",
+"start": 39.08,
+"end": 39.38
+},
+{
+"w": "Mom",
+"start": 39.98,
+"end": 40.04
+},
+{
+"w": "watched",
+"start": 40.04,
+"end": 40.38
+},
+{
+"w": "it",
+"start": 40.38,
+"end": 40.58
+},
+{
+"w": "live.",
+"start": 40.58,
+"end": 40.82
+},
+{
+"w": "Gen",
+"start": 41.5,
+"end": 41.5
+},
+{
+"w": "Alpha's",
+"start": 41.5,
+"end": 41.98
+},
+{
+"w": "parents",
+"start": 41.98,
+"end": 42.26
+},
+{
+"w": "have",
+"start": 42.26,
+"end": 42.46
+},
+{
+"w": "the",
+"start": 42.46,
+"end": 42.58
+},
+{
+"w": "opposite",
+"start": 42.58,
+"end": 42.84
+},
+{
+"w": "problem:",
+"start": 42.84,
+"end": 43.42
+},
+{
+"w": "they",
+"start": 43.76,
+"end": 43.86
+},
+{
+"w": "can't",
+"start": 43.86,
+"end": 44.12
+},
+{
+"w": "get",
+"start": 44.12,
+"end": 44.24
+},
+{
+"w": "him",
+"start": 44.24,
+"end": 44.38
+},
+{
+"w": "outside.",
+"start": 44.38,
+"end": 44.5
+},
+{
+"w": "Dad",
+"start": 45.38,
+"end": 45.44
+},
+{
+"w": "even",
+"start": 45.44,
+"end": 45.68
+},
+{
+"w": "hid",
+"start": 45.68,
+"end": 45.9
+},
+{
+"w": "an",
+"start": 45.9,
+"end": 46.02
+},
+{
+"w": "AirTag",
+"start": 46.02,
+"end": 46.48
+},
+{
+"w": "in",
+"start": 46.48,
+"end": 46.68
+},
+{
+"w": "his",
+"start": 46.68,
+"end": 46.76
+},
+{
+"w": "backpack.",
+"start": 46.76,
+"end": 47.02
+},
+{
+"w": "It",
+"start": 47.64,
+"end": 47.74
+},
+{
+"w": "hasn't",
+"start": 47.74,
+"end": 48.02
+},
+{
+"w": "moved",
+"start": 48.02,
+"end": 48.2
+},
+{
+"w": "since",
+"start": 48.2,
+"end": 48.44
+},
+{
+"w": "Christmas.",
+"start": 48.44,
+"end": 48.76
+}
+]
+}

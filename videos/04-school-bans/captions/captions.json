@@ -1,0 +1,337 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What did",
+   "f0": 0,
+   "f1": 9
+  },
+  {
+   "text": "schools ban",
+   "f0": 9,
+   "f1": 34
+  },
+  {
+   "text": "for every generation?",
+   "f0": 34,
+   "f1": 74
+  },
+  {
+   "text": "For Gen Alpha,",
+   "f0": 88,
+   "f1": 118
+  },
+  {
+   "text": "it's the one",
+   "f0": 118,
+   "f1": 135
+  },
+  {
+   "text": "thing they",
+   "f0": 135,
+   "f1": 150
+  },
+  {
+   "text": "never put down",
+   "f0": 150,
+   "f1": 189
+  },
+  {
+   "text": "Boomers got",
+   "f0": 189,
+   "f1": 208
+  },
+  {
+   "text": "sent home",
+   "f0": 208,
+   "f1": 222
+  },
+  {
+   "text": "for their hair",
+   "f0": 222,
+   "f1": 254
+  },
+  {
+   "text": "Grow it like",
+   "f0": 254,
+   "f1": 266
+  },
+  {
+   "text": "the Beatles,",
+   "f0": 266,
+   "f1": 289
+  },
+  {
+   "text": "and you couldn't",
+   "f0": 289,
+   "f1": 303
+  },
+  {
+   "text": "come back until",
+   "f0": 303,
+   "f1": 323
+  },
+  {
+   "text": "you cut it",
+   "f0": 323,
+   "f1": 349
+  },
+  {
+   "text": "Some teachers",
+   "f0": 349,
+   "f1": 363
+  },
+  {
+   "text": "even checked it",
+   "f0": 363,
+   "f1": 393
+  },
+  {
+   "text": "with a ruler",
+   "f0": 393,
+   "f1": 410
+  },
+  {
+   "text": "Gen X brought",
+   "f0": 425,
+   "f1": 447
+  },
+  {
+   "text": "Garbage Pail Kids,",
+   "f0": 447,
+   "f1": 488
+  },
+  {
+   "text": "the grossest stickers",
+   "f0": 488,
+   "f1": 519
+  },
+  {
+   "text": "ever made",
+   "f0": 519,
+   "f1": 548
+  },
+  {
+   "text": "Teachers took",
+   "f0": 562,
+   "f1": 570
+  },
+  {
+   "text": "them away",
+   "f0": 570,
+   "f1": 581
+  },
+  {
+   "text": "by the handful",
+   "f0": 581,
+   "f1": 603
+  },
+  {
+   "text": "Which only made",
+   "f0": 615,
+   "f1": 639
+  },
+  {
+   "text": "them cooler",
+   "f0": 639,
+   "f1": 653
+  },
+  {
+   "text": "Millennials had",
+   "f0": 679,
+   "f1": 688
+  },
+  {
+   "text": "Pokémon cards,",
+   "f0": 688,
+   "f1": 712
+  },
+  {
+   "text": "until schools banned",
+   "f0": 712,
+   "f1": 748
+  },
+  {
+   "text": "those too",
+   "f0": 748,
+   "f1": 768
+  },
+  {
+   "text": "So the trading moved",
+   "f0": 780,
+   "f1": 807
+  },
+  {
+   "text": "to the bathroom",
+   "f0": 807,
+   "f1": 820
+  },
+  {
+   "text": "A tiny",
+   "f0": 820,
+   "f1": 851
+  },
+  {
+   "text": "Wall Street,",
+   "f0": 851,
+   "f1": 871
+  },
+  {
+   "text": "right next",
+   "f0": 871,
+   "f1": 891
+  },
+  {
+   "text": "to the sinks",
+   "f0": 891,
+   "f1": 906
+  },
+  {
+   "text": "Gen Z rolled",
+   "f0": 919,
+   "f1": 944
+  },
+  {
+   "text": "down the halls",
+   "f0": 944,
+   "f1": 964
+  },
+  {
+   "text": "on shoes",
+   "f0": 964,
+   "f1": 980
+  },
+  {
+   "text": "with wheels,",
+   "f0": 980,
+   "f1": 998
+  },
+  {
+   "text": "until schools",
+   "f0": 998,
+   "f1": 1026
+  },
+  {
+   "text": "banned those",
+   "f0": 1026,
+   "f1": 1046
+  },
+  {
+   "text": "Then came",
+   "f0": 1066,
+   "f1": 1073
+  },
+  {
+   "text": "fidget spinners,",
+   "f0": 1073,
+   "f1": 1105
+  },
+  {
+   "text": "made to help",
+   "f0": 1105,
+   "f1": 1118
+  },
+  {
+   "text": "kids focus",
+   "f0": 1118,
+   "f1": 1138
+  },
+  {
+   "text": "They got banned",
+   "f0": 1155,
+   "f1": 1166
+  },
+  {
+   "text": "for being",
+   "f0": 1166,
+   "f1": 1180
+  },
+  {
+   "text": "too distracting",
+   "f0": 1180,
+   "f1": 1202
+  },
+  {
+   "text": "Gen Alpha's school",
+   "f0": 1225,
+   "f1": 1254
+  },
+  {
+   "text": "took their phones",
+   "f0": 1254,
+   "f1": 1277
+  },
+  {
+   "text": "for the entire day",
+   "f0": 1277,
+   "f1": 1315
+  },
+  {
+   "text": "Then their",
+   "f0": 1327,
+   "f1": 1335
+  },
+  {
+   "text": "smartwatches",
+   "f0": 1335,
+   "f1": 1356
+  },
+  {
+   "text": "Then the AI",
+   "f0": 1372,
+   "f1": 1393
+  },
+  {
+   "text": "that did",
+   "f0": 1393,
+   "f1": 1409
+  },
+  {
+   "text": "their homework",
+   "f0": 1409,
+   "f1": 1425
+  },
+  {
+   "text": "Even their",
+   "f0": 1440,
+   "f1": 1449
+  },
+  {
+   "text": "smart glasses,",
+   "f0": 1449,
+   "f1": 1468
+  },
+  {
+   "text": "because they could",
+   "f0": 1468,
+   "f1": 1494
+  },
+  {
+   "text": "film the teacher",
+   "f0": 1494,
+   "f1": 1518
+  },
+  {
+   "text": "So now,",
+   "f0": 1532,
+   "f1": 1543
+  },
+  {
+   "text": "at lunch,",
+   "f0": 1543,
+   "f1": 1574
+  },
+  {
+   "text": "they have to talk",
+   "f0": 1574,
+   "f1": 1590
+  },
+  {
+   "text": "to each other",
+   "f0": 1590,
+   "f1": 1608
+  }
+ ]
+}

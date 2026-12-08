@@ -1,0 +1,14 @@
+{
+ "id": "painted_plaster_wall",
+ "name": "Painted Plaster Wall",
+ "authors": {
+  "Amal Kumar": "All"
+ },
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/painted_plaster_wall",
+ "dimensions": [
+  2000,
+  2000
+ ],
+ "polycount": null
+}

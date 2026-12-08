@@ -1,0 +1,322 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "How did parents",
+   "f0": 0,
+   "f1": 18
+  },
+  {
+   "text": "get every generation",
+   "f0": 18,
+   "f1": 54
+  },
+  {
+   "text": "home before dark?",
+   "f0": 54,
+   "f1": 82
+  },
+  {
+   "text": "For one generation,",
+   "f0": 99,
+   "f1": 127
+  },
+  {
+   "text": "they never",
+   "f0": 140,
+   "f1": 150
+  },
+  {
+   "text": "had to",
+   "f0": 150,
+   "f1": 178
+  },
+  {
+   "text": "Boomers' dad",
+   "f0": 178,
+   "f1": 197
+  },
+  {
+   "text": "just whistled",
+   "f0": 197,
+   "f1": 217
+  },
+  {
+   "text": "with two fingers",
+   "f0": 217,
+   "f1": 252
+  },
+  {
+   "text": "They heard it",
+   "f0": 252,
+   "f1": 264
+  },
+  {
+   "text": "three streets away",
+   "f0": 264,
+   "f1": 297
+  },
+  {
+   "text": "So did",
+   "f0": 319,
+   "f1": 331
+  },
+  {
+   "text": "the neighbor's dog",
+   "f0": 331,
+   "f1": 354
+  },
+  {
+   "text": "Gen X",
+   "f0": 372,
+   "f1": 379
+  },
+  {
+   "text": "had one rule:",
+   "f0": 379,
+   "f1": 418
+  },
+  {
+   "text": "be home when",
+   "f0": 418,
+   "f1": 435
+  },
+  {
+   "text": "the streetlights",
+   "f0": 435,
+   "f1": 450
+  },
+  {
+   "text": "come on",
+   "f0": 450,
+   "f1": 477
+  },
+  {
+   "text": "Until then,",
+   "f0": 477,
+   "f1": 498
+  },
+  {
+   "text": "nobody knew",
+   "f0": 498,
+   "f1": 513
+  },
+  {
+   "text": "where they were",
+   "f0": 513,
+   "f1": 540
+  },
+  {
+   "text": "If they",
+   "f0": 540,
+   "f1": 546
+  },
+  {
+   "text": "were late,",
+   "f0": 546,
+   "f1": 568
+  },
+  {
+   "text": "Mom yelled",
+   "f0": 568,
+   "f1": 578
+  },
+  {
+   "text": "one name",
+   "f0": 578,
+   "f1": 598
+  },
+  {
+   "text": "from the porch",
+   "f0": 598,
+   "f1": 616
+  },
+  {
+   "text": "and five Jennifers",
+   "f0": 628,
+   "f1": 659
+  },
+  {
+   "text": "ran home",
+   "f0": 659,
+   "f1": 677
+  },
+  {
+   "text": "Millennials got",
+   "f0": 695,
+   "f1": 707
+  },
+  {
+   "text": "a Nokia,",
+   "f0": 707,
+   "f1": 729
+  },
+  {
+   "text": "but every text",
+   "f0": 729,
+   "f1": 751
+  },
+  {
+   "text": "cost money,",
+   "f0": 751,
+   "f1": 783
+  },
+  {
+   "text": "so Mom",
+   "f0": 783,
+   "f1": 795
+  },
+  {
+   "text": "just called",
+   "f0": 795,
+   "f1": 810
+  },
+  {
+   "text": "One missed call",
+   "f0": 825,
+   "f1": 841
+  },
+  {
+   "text": "meant come home",
+   "f0": 841,
+   "f1": 868
+  },
+  {
+   "text": "Three missed calls",
+   "f0": 868,
+   "f1": 901
+  },
+  {
+   "text": "meant you're",
+   "f0": 901,
+   "f1": 924
+  },
+  {
+   "text": "already grounded",
+   "f0": 924,
+   "f1": 947
+  },
+  {
+   "text": "Gen Z's mom",
+   "f0": 960,
+   "f1": 983
+  },
+  {
+   "text": "could watch",
+   "f0": 983,
+   "f1": 996
+  },
+  {
+   "text": "them live",
+   "f0": 996,
+   "f1": 1011
+  },
+  {
+   "text": "on a map",
+   "f0": 1011,
+   "f1": 1040
+  },
+  {
+   "text": "So they left",
+   "f0": 1040,
+   "f1": 1054
+  },
+  {
+   "text": "their phone",
+   "f0": 1054,
+   "f1": 1066
+  },
+  {
+   "text": "at a friend's",
+   "f0": 1066,
+   "f1": 1085
+  },
+  {
+   "text": "house and went",
+   "f0": 1085,
+   "f1": 1102
+  },
+  {
+   "text": "to a party",
+   "f0": 1102,
+   "f1": 1119
+  },
+  {
+   "text": "Then they posted",
+   "f0": 1134,
+   "f1": 1148
+  },
+  {
+   "text": "the party",
+   "f0": 1148,
+   "f1": 1164
+  },
+  {
+   "text": "on their story",
+   "f0": 1164,
+   "f1": 1182
+  },
+  {
+   "text": "Mom watched",
+   "f0": 1198,
+   "f1": 1210
+  },
+  {
+   "text": "it live",
+   "f0": 1210,
+   "f1": 1226
+  },
+  {
+   "text": "Gen Alpha's",
+   "f0": 1244,
+   "f1": 1258
+  },
+  {
+   "text": "parents have",
+   "f0": 1258,
+   "f1": 1273
+  },
+  {
+   "text": "the opposite problem:",
+   "f0": 1273,
+   "f1": 1312
+  },
+  {
+   "text": "they can't get",
+   "f0": 1312,
+   "f1": 1326
+  },
+  {
+   "text": "him outside",
+   "f0": 1326,
+   "f1": 1336
+  },
+  {
+   "text": "Dad even hid",
+   "f0": 1360,
+   "f1": 1376
+  },
+  {
+   "text": "an AirTag",
+   "f0": 1376,
+   "f1": 1393
+  },
+  {
+   "text": "in his backpack",
+   "f0": 1393,
+   "f1": 1412
+  },
+  {
+   "text": "It hasn't moved",
+   "f0": 1428,
+   "f1": 1445
+  },
+  {
+   "text": "since Christmas",
+   "f0": 1445,
+   "f1": 1464
+  }
+ ]
+}

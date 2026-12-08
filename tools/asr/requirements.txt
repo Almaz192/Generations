@@ -1,0 +1,4 @@
+# Локальные тайминги слов (align.py). Ставит скилл setup:
+#   python -m venv tools/asr/venv
+#   tools/asr/venv/Scripts/python -m pip install -r tools/asr/requirements.txt
+faster-whisper==1.2.1

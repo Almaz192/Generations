@@ -1,0 +1,362 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What did",
+   "f0": 0,
+   "f1": 10
+  },
+  {
+   "text": "every generation",
+   "f0": 10,
+   "f1": 30
+  },
+  {
+   "text": "ask Santa for?",
+   "f0": 30,
+   "f1": 70
+  },
+  {
+   "text": "In 1962,",
+   "f0": 82,
+   "f1": 106
+  },
+  {
+   "text": "Boomers wanted",
+   "f0": 122,
+   "f1": 143
+  },
+  {
+   "text": "Mr Potato Head,",
+   "f0": 143,
+   "f1": 187
+  },
+  {
+   "text": "one of",
+   "f0": 187,
+   "f1": 193
+  },
+  {
+   "text": "the first toys",
+   "f0": 193,
+   "f1": 214
+  },
+  {
+   "text": "ever sold",
+   "f0": 214,
+   "f1": 238
+  },
+  {
+   "text": "on TV",
+   "f0": 238,
+   "f1": 252
+  },
+  {
+   "text": "You got",
+   "f0": 266,
+   "f1": 273
+  },
+  {
+   "text": "plastic eyes,",
+   "f0": 273,
+   "f1": 306
+  },
+  {
+   "text": "a nose,",
+   "f0": 306,
+   "f1": 324
+  },
+  {
+   "text": "and a mouth",
+   "f0": 324,
+   "f1": 346
+  },
+  {
+   "text": "The potato?",
+   "f0": 346,
+   "f1": 374
+  },
+  {
+   "text": "You took it",
+   "f0": 374,
+   "f1": 388
+  },
+  {
+   "text": "from Mom's kitchen",
+   "f0": 388,
+   "f1": 410
+  },
+  {
+   "text": "In 1981,",
+   "f0": 426,
+   "f1": 444
+  },
+  {
+   "text": "Gen X wanted",
+   "f0": 464,
+   "f1": 484
+  },
+  {
+   "text": "a Rubik's Cube,",
+   "f0": 484,
+   "f1": 519
+  },
+  {
+   "text": "a colorful puzzle",
+   "f0": 519,
+   "f1": 541
+  },
+  {
+   "text": "every kid had,",
+   "f0": 541,
+   "f1": 573
+  },
+  {
+   "text": "and nobody",
+   "f0": 573,
+   "f1": 595
+  },
+  {
+   "text": "could solve",
+   "f0": 595,
+   "f1": 614
+  },
+  {
+   "text": "So they peeled",
+   "f0": 628,
+   "f1": 648
+  },
+  {
+   "text": "off the stickers",
+   "f0": 648,
+   "f1": 669
+  },
+  {
+   "text": "In 1998,",
+   "f0": 687,
+   "f1": 707
+  },
+  {
+   "text": "Millennials begged",
+   "f0": 721,
+   "f1": 746
+  },
+  {
+   "text": "for a Furby,",
+   "f0": 746,
+   "f1": 780
+  },
+  {
+   "text": "a furry robot",
+   "f0": 780,
+   "f1": 802
+  },
+  {
+   "text": "that talked,",
+   "f0": 802,
+   "f1": 820
+  },
+  {
+   "text": "blinked,",
+   "f0": 820,
+   "f1": 827
+  },
+  {
+   "text": "and learned",
+   "f0": 827,
+   "f1": 855
+  },
+  {
+   "text": "new words",
+   "f0": 855,
+   "f1": 872
+  },
+  {
+   "text": "And for some reason,",
+   "f0": 886,
+   "f1": 912
+  },
+  {
+   "text": "it had",
+   "f0": 925,
+   "f1": 932
+  },
+  {
+   "text": "no off switch",
+   "f0": 932,
+   "f1": 958
+  },
+  {
+   "text": "To shut it up,",
+   "f0": 972,
+   "f1": 999
+  },
+  {
+   "text": "you needed",
+   "f0": 999,
+   "f1": 1009
+  },
+  {
+   "text": "a screwdriver",
+   "f0": 1009,
+   "f1": 1034
+  },
+  {
+   "text": "In 2015,",
+   "f0": 1051,
+   "f1": 1069
+  },
+  {
+   "text": "Gen Z wanted",
+   "f0": 1085,
+   "f1": 1107
+  },
+  {
+   "text": "a hoverboard,",
+   "f0": 1107,
+   "f1": 1135
+  },
+  {
+   "text": "a board",
+   "f0": 1135,
+   "f1": 1146
+  },
+  {
+   "text": "on two wheels",
+   "f0": 1146,
+   "f1": 1168
+  },
+  {
+   "text": "that rode",
+   "f0": 1168,
+   "f1": 1181
+  },
+  {
+   "text": "by itself",
+   "f0": 1181,
+   "f1": 1200
+  },
+  {
+   "text": "Then the news",
+   "f0": 1213,
+   "f1": 1231
+  },
+  {
+   "text": "said it could",
+   "f0": 1231,
+   "f1": 1246
+  },
+  {
+   "text": "catch fire",
+   "f0": 1246,
+   "f1": 1266
+  },
+  {
+   "text": "So Dad",
+   "f0": 1278,
+   "f1": 1291
+  },
+  {
+   "text": "kept it",
+   "f0": 1291,
+   "f1": 1303
+  },
+  {
+   "text": "in the garage",
+   "f0": 1303,
+   "f1": 1329
+  },
+  {
+   "text": "Next to",
+   "f0": 1329,
+   "f1": 1342
+  },
+  {
+   "text": "the fire extinguisher",
+   "f0": 1342,
+   "f1": 1383
+  },
+  {
+   "text": "And Gen Alpha",
+   "f0": 1383,
+   "f1": 1398
+  },
+  {
+   "text": "wrote Santa",
+   "f0": 1398,
+   "f1": 1424
+  },
+  {
+   "text": "a letter",
+   "f0": 1424,
+   "f1": 1443
+  },
+  {
+   "text": "A PlayStation 5,",
+   "f0": 1455,
+   "f1": 1482
+  },
+  {
+   "text": "and GTA 6,",
+   "f0": 1482,
+   "f1": 1528
+  },
+  {
+   "text": "the game",
+   "f0": 1528,
+   "f1": 1536
+  },
+  {
+   "text": "fans waited",
+   "f0": 1536,
+   "f1": 1554
+  },
+  {
+   "text": "thirteen years for",
+   "f0": 1554,
+   "f1": 1604
+  },
+  {
+   "text": "Total:",
+   "f0": 1604,
+   "f1": 1612
+  },
+  {
+   "text": "over six hundred",
+   "f0": 1612,
+   "f1": 1637
+  },
+  {
+   "text": "dollars",
+   "f0": 1637,
+   "f1": 1644
+  },
+  {
+   "text": "Grandpa read",
+   "f0": 1678,
+   "f1": 1689
+  },
+  {
+   "text": "the total twice",
+   "f0": 1689,
+   "f1": 1708
+  },
+  {
+   "text": "So Grandpa",
+   "f0": 1708,
+   "f1": 1750
+  },
+  {
+   "text": "gave him",
+   "f0": 1750,
+   "f1": 1761
+  },
+  {
+   "text": "a potato",
+   "f0": 1761,
+   "f1": 1773
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "How did",
+   "f0": 0,
+   "f1": 12
+  },
+  {
+   "text": "every generation",
+   "f0": 12,
+   "f1": 35
+  },
+  {
+   "text": "do its homework?",
+   "f0": 35,
+   "f1": 73
+  },
+  {
+   "text": "For one generation,",
+   "f0": 73,
+   "f1": 112
+  },
+  {
+   "text": "nobody does it,",
+   "f0": 112,
+   "f1": 140
+  },
+  {
+   "text": "and nobody",
+   "f0": 140,
+   "f1": 159
+  },
+  {
+   "text": "checks it",
+   "f0": 159,
+   "f1": 185
+  },
+  {
+   "text": "Boomers copied",
+   "f0": 185,
+   "f1": 204
+  },
+  {
+   "text": "answers by hand",
+   "f0": 204,
+   "f1": 234
+  },
+  {
+   "text": "from the family",
+   "f0": 234,
+   "f1": 252
+  },
+  {
+   "text": "encyclopedia",
+   "f0": 252,
+   "f1": 273
+  },
+  {
+   "text": "If the answer",
+   "f0": 286,
+   "f1": 300
+  },
+  {
+   "text": "wasn't in there,",
+   "f0": 300,
+   "f1": 330
+  },
+  {
+   "text": "they were toast",
+   "f0": 330,
+   "f1": 351
+  },
+  {
+   "text": "And to multiply",
+   "f0": 367,
+   "f1": 390
+  },
+  {
+   "text": "or divide?",
+   "f0": 390,
+   "f1": 421
+  },
+  {
+   "text": "Pencil and paper",
+   "f0": 421,
+   "f1": 453
+  },
+  {
+   "text": "Pocket calculators",
+   "f0": 453,
+   "f1": 477
+  },
+  {
+   "text": "didn't exist yet",
+   "f0": 477,
+   "f1": 517
+  },
+  {
+   "text": "Gen X searched",
+   "f0": 517,
+   "f1": 538
+  },
+  {
+   "text": "the library's wall",
+   "f0": 538,
+   "f1": 569
+  },
+  {
+   "text": "of tiny drawers",
+   "f0": 569,
+   "f1": 604
+  },
+  {
+   "text": "full of",
+   "f0": 604,
+   "f1": 618
+  },
+  {
+   "text": "index cards",
+   "f0": 618,
+   "f1": 652
+  },
+  {
+   "text": "And the one book",
+   "f0": 652,
+   "f1": 685
+  },
+  {
+   "text": "they needed?",
+   "f0": 685,
+   "f1": 713
+  },
+  {
+   "text": "Already",
+   "f0": 713,
+   "f1": 722
+  },
+  {
+   "text": "checked out",
+   "f0": 722,
+   "f1": 751
+  },
+  {
+   "text": "Millennials",
+   "f0": 751,
+   "f1": 761
+  },
+  {
+   "text": "had the internet,",
+   "f0": 761,
+   "f1": 793
+  },
+  {
+   "text": "but only in one",
+   "f0": 793,
+   "f1": 823
+  },
+  {
+   "text": "computer lab",
+   "f0": 823,
+   "f1": 843
+  },
+  {
+   "text": "for the whole school",
+   "f0": 843,
+   "f1": 882
+  },
+  {
+   "text": "They copied",
+   "f0": 882,
+   "f1": 894
+  },
+  {
+   "text": "everything",
+   "f0": 894,
+   "f1": 908
+  },
+  {
+   "text": "from Wikipedia,",
+   "f0": 908,
+   "f1": 928
+  },
+  {
+   "text": "and got it back",
+   "f0": 928,
+   "f1": 957
+  },
+  {
+   "text": "with Wikipedia",
+   "f0": 957,
+   "f1": 980
+  },
+  {
+   "text": "is not a source",
+   "f0": 980,
+   "f1": 1015
+  },
+  {
+   "text": "in red pen",
+   "f0": 1015,
+   "f1": 1043
+  },
+  {
+   "text": "Gen Z pointed",
+   "f0": 1058,
+   "f1": 1081
+  },
+  {
+   "text": "Photomath",
+   "f0": 1081,
+   "f1": 1099
+  },
+  {
+   "text": "at the problem,",
+   "f0": 1099,
+   "f1": 1121
+  },
+  {
+   "text": "and every step",
+   "f0": 1121,
+   "f1": 1147
+  },
+  {
+   "text": "popped up",
+   "f0": 1147,
+   "f1": 1173
+  },
+  {
+   "text": "Or one kid",
+   "f0": 1173,
+   "f1": 1195
+  },
+  {
+   "text": "posted his answers",
+   "f0": 1195,
+   "f1": 1218
+  },
+  {
+   "text": "in the group chat,",
+   "f0": 1218,
+   "f1": 1248
+  },
+  {
+   "text": "and the whole class",
+   "f0": 1248,
+   "f1": 1273
+  },
+  {
+   "text": "turned in",
+   "f0": 1273,
+   "f1": 1285
+  },
+  {
+   "text": "the same mistake",
+   "f0": 1285,
+   "f1": 1312
+  },
+  {
+   "text": "Gen Alpha types",
+   "f0": 1328,
+   "f1": 1351
+  },
+  {
+   "text": "one sentence",
+   "f0": 1351,
+   "f1": 1371
+  },
+  {
+   "text": "into ChatGPT",
+   "f0": 1371,
+   "f1": 1401
+  },
+  {
+   "text": "and gets",
+   "f0": 1401,
+   "f1": 1415
+  },
+  {
+   "text": "a whole essay",
+   "f0": 1415,
+   "f1": 1438
+  },
+  {
+   "text": "in five seconds",
+   "f0": 1438,
+   "f1": 1479
+  },
+  {
+   "text": "Then the teacher",
+   "f0": 1479,
+   "f1": 1495
+  },
+  {
+   "text": "checks it",
+   "f0": 1495,
+   "f1": 1513
+  },
+  {
+   "text": "with AI",
+   "f0": 1513,
+   "f1": 1534
+  },
+  {
+   "text": "So now,",
+   "f0": 1551,
+   "f1": 1570
+  },
+  {
+   "text": "some schools",
+   "f0": 1570,
+   "f1": 1587
+  },
+  {
+   "text": "are back to",
+   "f0": 1587,
+   "f1": 1605
+  },
+  {
+   "text": "pen and paper",
+   "f0": 1605,
+   "f1": 1633
+  },
+  {
+   "text": "In class",
+   "f0": 1633,
+   "f1": 1650
+  },
+  {
+   "text": "Like the Boomers",
+   "f0": 1663,
+   "f1": 1682
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "Country Club",
+ "authors": {
+  "Sergej Majboroda": "All"
+ },
+ "polycount": null,
+ "dimensions": null,
+ "categories": [
+  "indoor",
+  "urban",
+  "natural light",
+  "high contrast",
+  "morning-afternoon"
+ ],
+ "tags": [
+  "victorian",
+  "room",
+  "window",
+  "ballroom",
+  "wood floor",
+  "backplates"
+ ],
+ "description": "Free 16K unclipped HDRI. Victorian ballroom with tall windows, warm directional morning sunlight, high-contrast shafts and wooden floor.",
+ "id": "country_club",
+ "url": "https://polyhaven.com/a/country_club",
+ "license": "CC0"
+}

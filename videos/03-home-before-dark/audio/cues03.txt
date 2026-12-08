@@ -1,0 +1,35 @@
+   0.00s  f    0  bed amb_suburb_sunset -39.446113357637614 LUFS -> 12.43s
+   0.27s  f    8  pigeon_coo -38.446113357637614 pigeon on the lamp
+   2.27s  f   68  bed amb_dusk_crickets -44.446113357637614 LUFS -> 5.90s
+   2.33s  f   70  bulb_flicker_on -34.446113357637614 the lamp comes on
+   2.83s  f   85  bmx_skid -37.446113357637614 kid stops
+   3.50s  f  105  whistle -41.446113357637614 distant 1962 whistle
+   3.70s  f  111  mom_yell_porch -44.446113357637614 distant 1984 yell
+   7.97s  f  239  whistle -25.446113357637614 THE whistle (key)
+   8.50s  f  255  whistle -38.446113357637614 the whistle three streets away
+   9.43s  f  283  ball_drop_bounce -32.446113357637614 ball dropped
+   9.70s  f  291  kids_run_sidewalk -38.446113357637614 he runs
+  10.53s  f  316  dog_run_porch -30.446113357637614 the beagle (key)
+  12.23s  f  367  bed amb_dusk_crickets -39.446113357637614 LUFS -> 23.20s
+  13.37s  f  401  bmx_skid -32.446113357637614 BMX stops
+  14.50s  f  435  sodium_lamp_on -30.446113357637614 sodium hum on (key)
+  20.43s  f  613  mom_yell_porch -28.446113357637614 JENNIFER! (key)
+  22.00s  f  660  kids_run_sidewalk -30.446113357637614 five Jennifers run
+  23.13s  f  694  gamepad_mash -36.446113357637614 controllers
+  26.00s  f  780  cordless_dial -34.446113357637614 mom dials
+  27.33s  f  820  phone_vibrate_carpet -28.446113357637614 1 missed call buzz (key)
+  27.53s  f  826  gamepad_mash -40.446113357637614 controllers (soft)
+  28.87s  f  866  phone_vibrate_carpet -27.446113357637614 3 missed calls buzz (key)
+  31.30s  f  939  door_bolt_out -29.446113357637614 he bolts
+  33.50s  f 1005  map ping
+  35.23s  f 1057  pillow rustle
+  36.30s  f 1089  own party beat 118 BPM
+  36.37s  f 1091  bed amb_party_walla -42.446113357637614 LUFS -> 39.87s
+  39.00s  f 1170  story post tap
+  39.33s  f 1180  posted whoosh-pop
+  39.80s  f 1194  story audio from mom's phone
+  40.70s  f 1221  car_keys_grab -28.446113357637614 car keys (key)
+  41.33s  f 1240  bed amb_suburb_sunset -39.446113357637614 LUFS -> 49.30s
+  45.37s  f 1361  tracker ping
+  47.67s  f 1430  chips_chew -32.446113357637614 chips crunch
+  48.33s  f 1450  pigeon_coo -37.446113357637614 pigeon

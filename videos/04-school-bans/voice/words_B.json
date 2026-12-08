@@ -1,0 +1,774 @@
+{
+"words": [
+{
+"w": "What",
+"start": 0.0,
+"end": 0.2
+},
+{
+"w": "did",
+"start": 0.2,
+"end": 0.34
+},
+{
+"w": "schools",
+"start": 0.34,
+"end": 0.84
+},
+{
+"w": "ban",
+"start": 0.84,
+"end": 1.16
+},
+{
+"w": "for",
+"start": 1.16,
+"end": 1.56
+},
+{
+"w": "every",
+"start": 1.56,
+"end": 1.76
+},
+{
+"w": "generation?",
+"start": 1.76,
+"end": 2.48
+},
+{
+"w": "For",
+"start": 2.94,
+"end": 3.04
+},
+{
+"w": "Gen",
+"start": 3.04,
+"end": 3.24
+},
+{
+"w": "Alpha,",
+"start": 3.24,
+"end": 3.54
+},
+{
+"w": "it's",
+"start": 3.96,
+"end": 4.12
+},
+{
+"w": "the",
+"start": 4.12,
+"end": 4.26
+},
+{
+"w": "one",
+"start": 4.26,
+"end": 4.5
+},
+{
+"w": "thing",
+"start": 4.5,
+"end": 4.8
+},
+{
+"w": "they",
+"start": 4.8,
+"end": 5.04
+},
+{
+"w": "never",
+"start": 5.04,
+"end": 5.4
+},
+{
+"w": "put",
+"start": 5.4,
+"end": 5.7
+},
+{
+"w": "down.",
+"start": 5.7,
+"end": 6.0
+},
+{
+"w": "Boomers",
+"start": 6.32,
+"end": 6.76
+},
+{
+"w": "got",
+"start": 6.76,
+"end": 6.96
+},
+{
+"w": "sent",
+"start": 6.96,
+"end": 7.22
+},
+{
+"w": "home",
+"start": 7.22,
+"end": 7.44
+},
+{
+"w": "for",
+"start": 7.44,
+"end": 7.62
+},
+{
+"w": "their",
+"start": 7.62,
+"end": 7.74
+},
+{
+"w": "hair.",
+"start": 7.74,
+"end": 8.06
+},
+{
+"w": "Grow",
+"start": 8.52,
+"end": 8.64
+},
+{
+"w": "it",
+"start": 8.64,
+"end": 8.78
+},
+{
+"w": "like",
+"start": 8.78,
+"end": 8.9
+},
+{
+"w": "the",
+"start": 8.9,
+"end": 9.04
+},
+{
+"w": "Beatles,",
+"start": 9.04,
+"end": 9.26
+},
+{
+"w": "and",
+"start": 9.66,
+"end": 9.74
+},
+{
+"w": "you",
+"start": 9.74,
+"end": 9.86
+},
+{
+"w": "couldn't",
+"start": 9.86,
+"end": 10.14
+},
+{
+"w": "come",
+"start": 10.14,
+"end": 10.28
+},
+{
+"w": "back",
+"start": 10.28,
+"end": 10.54
+},
+{
+"w": "until",
+"start": 10.54,
+"end": 10.78
+},
+{
+"w": "you",
+"start": 10.78,
+"end": 10.94
+},
+{
+"w": "cut",
+"start": 10.94,
+"end": 11.18
+},
+{
+"w": "it.",
+"start": 11.18,
+"end": 11.34
+},
+{
+"w": "Some",
+"start": 11.68,
+"end": 11.86
+},
+{
+"w": "teachers",
+"start": 11.86,
+"end": 12.16
+},
+{
+"w": "even",
+"start": 12.16,
+"end": 12.62
+},
+{
+"w": "checked",
+"start": 12.62,
+"end": 12.94
+},
+{
+"w": "it",
+"start": 12.94,
+"end": 13.14
+},
+{
+"w": "with",
+"start": 13.14,
+"end": 13.26
+},
+{
+"w": "a",
+"start": 13.26,
+"end": 13.36
+},
+{
+"w": "ruler.",
+"start": 13.36,
+"end": 13.6
+},
+{
+"w": "Gen",
+"start": 14.2,
+"end": 14.38
+},
+{
+"w": "X",
+"start": 14.38,
+"end": 14.64
+},
+{
+"w": "brought",
+"start": 14.64,
+"end": 14.92
+},
+{
+"w": "Garbage",
+"start": 14.92,
+"end": 15.28
+},
+{
+"w": "Pail",
+"start": 15.28,
+"end": 15.76
+},
+{
+"w": "Kids,",
+"start": 15.76,
+"end": 16.02
+},
+{
+"w": "the",
+"start": 16.3,
+"end": 16.42
+},
+{
+"w": "grossest",
+"start": 16.42,
+"end": 17.06
+},
+{
+"w": "stickers",
+"start": 17.06,
+"end": 17.34
+},
+{
+"w": "ever",
+"start": 17.34,
+"end": 17.86
+},
+{
+"w": "made.",
+"start": 17.86,
+"end": 18.22
+},
+{
+"w": "Teachers",
+"start": 18.78,
+"end": 18.78
+},
+{
+"w": "took",
+"start": 18.78,
+"end": 19.04
+},
+{
+"w": "them",
+"start": 19.04,
+"end": 19.2
+},
+{
+"w": "away",
+"start": 19.2,
+"end": 19.4
+},
+{
+"w": "by",
+"start": 19.4,
+"end": 19.6
+},
+{
+"w": "the",
+"start": 19.6,
+"end": 19.74
+},
+{
+"w": "handful.",
+"start": 19.74,
+"end": 20.04
+},
+{
+"w": "Which",
+"start": 20.56,
+"end": 20.78
+},
+{
+"w": "only",
+"start": 20.78,
+"end": 21.0
+},
+{
+"w": "made",
+"start": 21.0,
+"end": 21.32
+},
+{
+"w": "them",
+"start": 21.32,
+"end": 21.48
+},
+{
+"w": "cooler.",
+"start": 21.48,
+"end": 21.72
+},
+{
+"w": "Millennials",
+"start": 22.68,
+"end": 22.68
+},
+{
+"w": "had",
+"start": 22.68,
+"end": 22.96
+},
+{
+"w": "Pokémon",
+"start": 22.96,
+"end": 23.22
+},
+{
+"w": "cards,",
+"start": 23.22,
+"end": 23.8
+},
+{
+"w": "until",
+"start": 23.8,
+"end": 24.22
+},
+{
+"w": "schools",
+"start": 24.22,
+"end": 24.64
+},
+{
+"w": "banned",
+"start": 24.64,
+"end": 24.96
+},
+{
+"w": "those",
+"start": 24.96,
+"end": 25.24
+},
+{
+"w": "too.",
+"start": 25.24,
+"end": 25.58
+},
+{
+"w": "So",
+"start": 26.02,
+"end": 26.16
+},
+{
+"w": "the",
+"start": 26.16,
+"end": 26.38
+},
+{
+"w": "trading",
+"start": 26.38,
+"end": 26.62
+},
+{
+"w": "moved",
+"start": 26.62,
+"end": 26.9
+},
+{
+"w": "to",
+"start": 26.9,
+"end": 27.12
+},
+{
+"w": "the",
+"start": 27.12,
+"end": 27.2
+},
+{
+"w": "bathroom.",
+"start": 27.2,
+"end": 27.36
+},
+{
+"w": "A",
+"start": 28.14,
+"end": 28.19
+},
+{
+"w": "tiny",
+"start": 28.14,
+"end": 28.4
+},
+{
+"w": "Wall",
+"start": 28.4,
+"end": 28.74
+},
+{
+"w": "Street,",
+"start": 28.74,
+"end": 29.06
+},
+{
+"w": "right",
+"start": 29.28,
+"end": 29.44
+},
+{
+"w": "next",
+"start": 29.44,
+"end": 29.72
+},
+{
+"w": "to",
+"start": 29.72,
+"end": 29.84
+},
+{
+"w": "the",
+"start": 29.84,
+"end": 29.94
+},
+{
+"w": "sinks.",
+"start": 29.94,
+"end": 30.14
+},
+{
+"w": "Gen",
+"start": 30.68,
+"end": 30.88
+},
+{
+"w": "Z",
+"start": 30.88,
+"end": 31.14
+},
+{
+"w": "rolled",
+"start": 31.14,
+"end": 31.5
+},
+{
+"w": "down",
+"start": 31.5,
+"end": 31.82
+},
+{
+"w": "the",
+"start": 31.82,
+"end": 31.92
+},
+{
+"w": "halls",
+"start": 31.92,
+"end": 32.16
+},
+{
+"w": "on",
+"start": 32.16,
+"end": 32.4
+},
+{
+"w": "shoes",
+"start": 32.4,
+"end": 32.7
+},
+{
+"w": "with",
+"start": 32.7,
+"end": 32.96
+},
+{
+"w": "wheels,",
+"start": 32.96,
+"end": 33.28
+},
+{
+"w": "until",
+"start": 33.56,
+"end": 33.82
+},
+{
+"w": "schools",
+"start": 33.82,
+"end": 34.22
+},
+{
+"w": "banned",
+"start": 34.22,
+"end": 34.52
+},
+{
+"w": "those.",
+"start": 34.52,
+"end": 34.82
+},
+{
+"w": "Then",
+"start": 35.6,
+"end": 35.6
+},
+{
+"w": "came",
+"start": 35.6,
+"end": 35.8
+},
+{
+"w": "fidget",
+"start": 35.8,
+"end": 36.12
+},
+{
+"w": "spinners,",
+"start": 36.12,
+"end": 36.62
+},
+{
+"w": "made",
+"start": 36.62,
+"end": 36.98
+},
+{
+"w": "to",
+"start": 36.98,
+"end": 37.14
+},
+{
+"w": "help",
+"start": 37.14,
+"end": 37.3
+},
+{
+"w": "kids",
+"start": 37.3,
+"end": 37.5
+},
+{
+"w": "focus.",
+"start": 37.5,
+"end": 37.9
+},
+{
+"w": "They",
+"start": 38.52,
+"end": 38.52
+},
+{
+"w": "got",
+"start": 38.52,
+"end": 38.68
+},
+{
+"w": "banned",
+"start": 38.68,
+"end": 38.9
+},
+{
+"w": "for",
+"start": 38.9,
+"end": 39.2
+},
+{
+"w": "being",
+"start": 39.2,
+"end": 39.38
+},
+{
+"w": "too",
+"start": 39.38,
+"end": 39.56
+},
+{
+"w": "distracting.",
+"start": 39.56,
+"end": 40.04
+},
+{
+"w": "Gen",
+"start": 40.76,
+"end": 40.78
+},
+{
+"w": "Alpha's",
+"start": 40.78,
+"end": 41.22
+},
+{
+"w": "school",
+"start": 41.22,
+"end": 41.44
+},
+{
+"w": "took",
+"start": 41.44,
+"end": 41.7
+},
+{
+"w": "their",
+"start": 41.7,
+"end": 41.86
+},
+{
+"w": "phones",
+"start": 41.86,
+"end": 42.18
+},
+{
+"w": "for",
+"start": 42.18,
+"end": 42.44
+},
+{
+"w": "the",
+"start": 42.44,
+"end": 42.54
+},
+{
+"w": "entire",
+"start": 42.54,
+"end": 42.7
+},
+{
+"w": "day.",
+"start": 42.7,
+"end": 43.36
+},
+{
+"w": "Then",
+"start": 44.1,
+"end": 44.1
+},
+{
+"w": "it",
+"start": 44.1,
+"end": 44.26
+},
+{
+"w": "took",
+"start": 44.26,
+"end": 44.38
+},
+{
+"w": "their",
+"start": 44.38,
+"end": 44.54
+},
+{
+"w": "smartwatches",
+"start": 44.54,
+"end": 45.18
+},
+{
+"w": "too.",
+"start": 45.18,
+"end": 45.5
+},
+{
+"w": "So",
+"start": 46.04,
+"end": 46.12
+},
+{
+"w": "now,",
+"start": 46.12,
+"end": 46.36
+},
+{
+"w": "at",
+"start": 46.36,
+"end": 46.7
+},
+{
+"w": "lunch,",
+"start": 46.7,
+"end": 46.92
+},
+{
+"w": "they",
+"start": 47.32,
+"end": 47.36
+},
+{
+"w": "have",
+"start": 47.36,
+"end": 47.44
+},
+{
+"w": "to",
+"start": 47.44,
+"end": 47.54
+},
+{
+"w": "talk",
+"start": 47.54,
+"end": 47.8
+},
+{
+"w": "to",
+"start": 47.8,
+"end": 47.98
+},
+{
+"w": "each",
+"start": 47.98,
+"end": 48.1
+},
+{
+"w": "other.",
+"start": 48.1,
+"end": 48.36
+},
+{
+"w": "Out",
+"start": 48.36,
+"end": 48.84
+},
+{
+"w": "loud.",
+"start": 48.84,
+"end": 49.16
+}
+]
+}
