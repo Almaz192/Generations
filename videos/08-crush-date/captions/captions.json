@@ -1,0 +1,272 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "In 1962,",
+   "f0": 81,
+   "f1": 104
+  },
+  {
+   "text": "Boomers called",
+   "f0": 121,
+   "f1": 141
+  },
+  {
+   "text": "her house,",
+   "f0": 141,
+   "f1": 157
+  },
+  {
+   "text": "on the one phone",
+   "f0": 157,
+   "f1": 189
+  },
+  {
+   "text": "the whole family",
+   "f0": 189,
+   "f1": 213
+  },
+  {
+   "text": "shared",
+   "f0": 213,
+   "f1": 238
+  },
+  {
+   "text": "Her dad",
+   "f0": 238,
+   "f1": 246
+  },
+  {
+   "text": "picked up",
+   "f0": 246,
+   "f1": 268
+  },
+  {
+   "text": "So most of them",
+   "f0": 268,
+   "f1": 295
+  },
+  {
+   "text": "just hung up",
+   "f0": 295,
+   "f1": 327
+  },
+  {
+   "text": "Gen X",
+   "f0": 327,
+   "f1": 337
+  },
+  {
+   "text": "made a mixtape:",
+   "f0": 337,
+   "f1": 362
+  },
+  {
+   "text": "love songs",
+   "f0": 381,
+   "f1": 388
+  },
+  {
+   "text": "taped off the radio,",
+   "f0": 388,
+   "f1": 423
+  },
+  {
+   "text": "one at a time,",
+   "f0": 423,
+   "f1": 456
+  },
+  {
+   "text": "all night",
+   "f0": 456,
+   "f1": 479
+  },
+  {
+   "text": "And the DJ",
+   "f0": 508,
+   "f1": 517
+  },
+  {
+   "text": "talked over",
+   "f0": 517,
+   "f1": 541
+  },
+  {
+   "text": "every single intro",
+   "f0": 541,
+   "f1": 584
+  },
+  {
+   "text": "Millennials",
+   "f0": 603,
+   "f1": 603
+  },
+  {
+   "text": "typed it on AIM,",
+   "f0": 603,
+   "f1": 646
+  },
+  {
+   "text": "a chat app on",
+   "f0": 646,
+   "f1": 670
+  },
+  {
+   "text": "the family computer",
+   "f0": 670,
+   "f1": 692
+  },
+  {
+   "text": "Back then,",
+   "f0": 705,
+   "f1": 723
+  },
+  {
+   "text": "the internet",
+   "f0": 723,
+   "f1": 731
+  },
+  {
+   "text": "ran on the phone line",
+   "f0": 731,
+   "f1": 765
+  },
+  {
+   "text": "Then Mom",
+   "f0": 777,
+   "f1": 792
+  },
+  {
+   "text": "picked up the phone",
+   "f0": 792,
+   "f1": 816
+  },
+  {
+   "text": "and the internet",
+   "f0": 816,
+   "f1": 847
+  },
+  {
+   "text": "died",
+   "f0": 847,
+   "f1": 861
+  },
+  {
+   "text": "Gen Z",
+   "f0": 873,
+   "f1": 890
+  },
+  {
+   "text": "did a promposal:",
+   "f0": 890,
+   "f1": 926
+  },
+  {
+   "text": "she asked him",
+   "f0": 938,
+   "f1": 952
+  },
+  {
+   "text": "to prom",
+   "f0": 952,
+   "f1": 963
+  },
+  {
+   "text": "with a giant sign,",
+   "f0": 963,
+   "f1": 996
+  },
+  {
+   "text": "while the whole",
+   "f0": 996,
+   "f1": 1015
+  },
+  {
+   "text": "school filmed",
+   "f0": 1015,
+   "f1": 1040
+  },
+  {
+   "text": "She posted it",
+   "f0": 1054,
+   "f1": 1072
+  },
+  {
+   "text": "And the first comment",
+   "f0": 1072,
+   "f1": 1105
+  },
+  {
+   "text": "was from her mom",
+   "f0": 1105,
+   "f1": 1130
+  },
+  {
+   "text": "Gen Alpha",
+   "f0": 1142,
+   "f1": 1156
+  },
+  {
+   "text": "doesn't have",
+   "f0": 1156,
+   "f1": 1176
+  },
+  {
+   "text": "a phone yet",
+   "f0": 1176,
+   "f1": 1203
+  },
+  {
+   "text": "So he video-called her",
+   "f0": 1203,
+   "f1": 1236
+  },
+  {
+   "text": "on Mom's iPad,",
+   "f0": 1236,
+   "f1": 1256
+  },
+  {
+   "text": "with a speech",
+   "f0": 1256,
+   "f1": 1282
+  },
+  {
+   "text": "written by AI",
+   "f0": 1282,
+   "f1": 1308
+  },
+  {
+   "text": "Sixty years",
+   "f0": 1323,
+   "f1": 1344
+  },
+  {
+   "text": "of new technology",
+   "f0": 1344,
+   "f1": 1373
+  },
+  {
+   "text": "and her dad",
+   "f0": 1391,
+   "f1": 1402
+  },
+  {
+   "text": "still picked up",
+   "f0": 1402,
+   "f1": 1428
+  },
+  {
+   "text": "So he hung up",
+   "f0": 1449,
+   "f1": 1476
+  },
+  {
+   "text": "Just like Grandpa",
+   "f0": 1476,
+   "f1": 1509
+  }
+ ]
+}
