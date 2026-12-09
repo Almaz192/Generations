@@ -35,13 +35,13 @@ mean", lost — the last frame matches the first frame (loop).
 ## Reuse map (read-only sources: import them, or COPY into your own folder and edit the copy — never edit other videos' files)
 - Living room × 5 eras: `gen06/locations/living/` (`LivingRoom era tod`, `LIVING_MARKS`, era sofas/TVs/armchairs, people
   helpers) — it is a Christmas room: agent A makes a **non-Christmas copy** in `gen08/locations/living/`.
-- 1962 kitchen: `gen05/locations/kitchen62/` (`Kitchen62`), `gen06/locations/b/` (kitchen dressing).
 - Bedrooms: `gen06/locations/c98/` (1998 bedroom: shell, draw, props), `gen03/locations/rooms/bedroom17.tsx`.
 - 2002 rooms: `gen03/locations/rooms/` (`living02`, `kitchen02`, `crt.tsx` beige CRT, furniture, `RoomShell`).
 - School classroom: `gen04/locations/school/` (`classroom.tsx`, `desks.tsx`, layout, people, eras) — re-dress to 1986;
   teacher `teacher1985` (extras.js), classmates = video 04's era kids.
-- 1962 street + porches: `gen03/locations/Street.tsx` + `street/*` (era e62, hero house porch, `frontDoor`), 1962 kitchen
-  wall phone `gen05/locations/kitchen62/props.tsx` (`WallPhone62`).
+- 1962 street + porches: `gen03/locations/Street.tsx` + `street/*` (era e62, hero house porch, `frontDoor`).
+- 2026 Alpha bedroom: `gen05/locations/alpha26/` (`Bedroom26`, `Living26`, gadgets); 2002 phone for Mom:
+  `gen03/locations/rooms/kitchen02` (`PhoneDock`).
 - Phones/screens: `gen03/locations/screens/` (`SmartPhone`, apps, LCD, glow), `gen05/locations/z17/` (2017 phone art),
   `gen05/locations/alpha26/` (2026 living room, gadgets, invented AI-chat screen art), `gen06/locations/e26/`.
 - Crowds: `engine/crowd.tsx` (`<Crowd>`, `phoneUp`, `phoneUpBack`, `cycleFrame`), 2017 teens `teenA–F` (`teen17party`),
@@ -130,8 +130,7 @@ teacher1985 + `laughPoint`, teenMill, mom02, teenZ, Alpha, millennial `armchairT
   speed ≤ 8 px per frame on textured walls. Faces front-on or from the side, never from behind. No flash transitions,
   no whips, no fast orbits. Only the hook (first ~2 s) may move fast and close. Never attach the camera to a shaking
   object. Focus changes as slowly as the camera.
-- **Show it at the word:** what the voice names is on screen when it is said (phone, dial, family, dad, hung up, mixtape,
-  walked, house, knocked, dad, door, baseball, an hour (clock), never saw her, note, class, "Do you like me?", check (YES box), teacher, caught, read out loud, whole class,
+- **Show it at the word:** what the voice names is on screen when it is said (walked, house, knocked, dad, door, baseball, an hour (clock), never saw her, note, class, "Do you like me?", check (YES box), teacher, caught, read out loud, whole class,
   chat app, computer, phone line/modem, Mom, died, DMs, hey, Seen, three days, lol, gifted, rare pet, typed, each line of
   the chat, sigma, worked, her dad, what it means). Every person has a readable
   emotion matching the moment (no smiling for no reason).
