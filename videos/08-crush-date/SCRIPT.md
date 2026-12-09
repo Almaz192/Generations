@@ -1,4 +1,8 @@
-# 08 — «How did every generation ask their crush out?» — сценарий v3 (2026-12-10, озвучен: голос v3 49.1 с)
+# 08 — «How did every generation ask their crush out?» — сценарий v4 (2026-12-10, озвучен: голос v3 + Gen Z v4, 50.0 с)
+
+v4: владелец — DMs пишет парень, Gen X остаётся девушкой (записка). Спрашивают: бумер — парень, Gen X — девушка,
+миллениал — парень, Gen Z — парень, Alpha — парень. Gen Z переозвучен отдельно (117 кредитов) и вклеен в паузы дубля v3:
+"Gen Z slid into her DMs: hey. She left him on read for three days. Then she replied: lol."
 
 v3: владельцу не нравится Gen X (шнур в чулан) — нужен самый стереотипный способ поколения. Новый Gen X: записка в классе
 «Do you like me? Check yes or no», учитель перехватывает и читает вслух. Владелец одобрил («I like the Gen X… proceed»); озвучено одним дублем (957 кредитов).

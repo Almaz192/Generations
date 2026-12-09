@@ -1,5 +1,5 @@
-// Video 08 "How did every generation ask their crush out?" timeline (script v3, 2026-12-10): every beat is anchored to a
-// word of the voiceover (videos/08-crush-date/voice/words.json: Dan v3, 49.1 s, 155 words), so a new take re-times the whole edit. Frames are absolute at 30 fps. Anchor grammar:
+// Video 08 "How did every generation ask their crush out?" timeline (script v4, 2026-12-10): every beat is anchored to a
+// word of the voiceover (videos/08-crush-date/voice/words.json: Dan v3 + the Gen Z lines re-voiced as v4 (boy asks), 50.0 s, 155 words), so a new take re-times the whole edit. Frames are absolute at 30 fps. Anchor grammar:
 // engine/words.ts ("word#n" = n-th occurrence, "word>" = its end, "+6"/"-4"). Shot ids follow
 // videos/08-crush-date/shotlist.md. The B.sNN beats are the shot boundaries (director's, fixed). Need another word beat?
 // use T.at("word#n") in your own act file.
@@ -60,15 +60,15 @@ export const B = {
   mom2: at("mom"),
   died: at("died"),
   // ---------------- gen z 2017
-  s10: at("gen#2") - 6,           // 2017 bedroom, night: the Gen Z teen in bed sends "hey" (our DM app)
+  s10: at("gen#2") - 6,           // 2017 bedroom, night: the Gen Z teen BOY in bed sends "hey" into her DMs (our DM app)
   genz: at("gen#2"),
   dms: at("dms"),
   hey: at("hey"),
-  s11: at("he#3") - 4,            // "Seen" — three days pass (window day/night x3), she keeps checking
+  s11: at("she") - 4,             // "Seen" — three days pass (window day/night x3), he keeps checking
   read: at("read#2"),
   three: at("three"),
   days: at("days"),
-  s12: at("then#3") - 4,          // ping: "lol"; her stone face
+  s12: at("then#3") - 4,          // ping: her "lol"; his stone face
   replied: at("replied"),
   lol: at("lol"),
   // ---------------- gen alpha 2026

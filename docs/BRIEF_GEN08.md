@@ -1,6 +1,6 @@
-# Brief for agents — video 08 "How did every generation ask their crush out?" (2026-12-10, script v2)
+# Brief for agents — video 08 "How did every generation ask their crush out?" (2026-12-10, script v4: Gen X girl passes a note, Gen Z boy slides into her DMs)
 
-You are building one part of a vertical YouTube Short (1080×1920, 30 fps, 50.5 s = 1514 frames) for the channel
+You are building one part of a vertical YouTube Short (1080×1920, 30 fps, 50.8 s = 1523 frames) for the channel
 "Generations": hand-drawn 2D character cards in a realistic-but-light 3D three.js world rendered with Remotion.
 Videos 03–06 built most of what you need. **Reuse them** (owner's rule: old assets first; re-dress, don't rebuild).
 Each location agent builds its locations AND the final shots of its acts in one go. Quality first.
@@ -11,11 +11,12 @@ dumbest way of all works. Hook: one family living room (video 06's room box with
 1962 in his armchair, pulls back to the nervous Boomer teen with flowers on the sofa, then the room "waves" through
 1986 / 2002 / 2017 / 2026, each with that era's teen and their device; the title sits at the top. 1962: the Boomer teen
 walks to her house down a suburban street with flowers, knocks; her dad opens the door; they talk baseball for an hour in
-her living room while she waves from the stairs, unseen. 1986: the Gen X teen girl dials his house on the kitchen wall
-phone and stretches the coiled cord down the hall into the coat closet; HIS mom picks up; she hangs up in panic. 2002:
+her living room while she waves from the stairs, unseen. 1986: in class the Gen X teen girl writes "Do you like me?
+[] YES [] NO", folds it and it is passed desk to desk to him; he is about to tick YES when the teacher snatches it and
+reads it out loud; the class laughs, she sinks under her desk. 2002:
 the Millennial teen types "do u wanna go out sometime?" in a chat app on the beige family PC; the internet runs on the
-phone line; Mom picks up the kitchen phone and the connection dies. 2017: the Gen Z teen girl in bed at night sends
-"hey" in a DM; "Seen"; three days and nights pass while she keeps checking; he replies "lol"; her stone face. 2026:
+phone line; Mom picks up the kitchen phone and the connection dies. 2017: the Gen Z teen BOY in bed at night sends
+"hey" in her DMs; "Seen"; three days and nights pass while he keeps checking; she replies "lol"; his stone face. 2026:
 Gen Alpha (10) on a tablet gifts his crush's avatar a glowing rare pet in our own blocky game, then types "You're so
 skibidi. Stop fanum taxing my heart. Will you be my sigma?" — and it WORKS ("YES" + hearts, he cheers). Final: HER DAD
 2026 (our Millennial adult, reading glasses) in the same armchair of the same living room, searching "what does skibidi
@@ -37,7 +38,8 @@ mean", lost — the last frame matches the first frame (loop).
 - 1962 kitchen: `gen05/locations/kitchen62/` (`Kitchen62`), `gen06/locations/b/` (kitchen dressing).
 - Bedrooms: `gen06/locations/c98/` (1998 bedroom: shell, draw, props), `gen03/locations/rooms/bedroom17.tsx`.
 - 2002 rooms: `gen03/locations/rooms/` (`living02`, `kitchen02`, `crt.tsx` beige CRT, furniture, `RoomShell`).
-- School hallway: `gen04/locations/school/` (`Hallway07`, lockers, layout, people) — re-dress to 2017.
+- School classroom: `gen04/locations/school/` (`classroom.tsx`, `desks.tsx`, layout, people, eras) — re-dress to 1986;
+  teacher `teacher1985` (extras.js), classmates = video 04's era kids.
 - 1962 street + porches: `gen03/locations/Street.tsx` + `street/*` (era e62, hero house porch, `frontDoor`), 1962 kitchen
   wall phone `gen05/locations/kitchen62/props.tsx` (`WallPhone62`).
 - Phones/screens: `gen03/locations/screens/` (`SmartPhone`, apps, LCD, glow), `gen05/locations/z17/` (2017 phone art),
@@ -57,11 +59,11 @@ e26, `ERA_GRADE`, `eraGradeIn`, `ERA_XFADE`), `Captions.tsx` (hook title + capti
 | agent | files | act file → shots (frames at 30 fps) |
 |---|---|---|
 | **cast8** (characters) | `characters/styles/extras.js`, `characters/styles/inkcolor.js` (lock both in `docs/LOCKS.md` for your run), `characters/sheet08x.mjs`, `characters/out/sheet08x_*.png`, `videos/08-crush-date/CAST.md`, the new names in `app/src/engine/crowd.tsx` types (lock it while editing) | — |
-| **A** (living room × 5 eras without Christmas: hook, 1962 baseball, final loop) | `app/src/videos/gen08/locations/living/*` | `acts/hook.tsx` → s1 [0,76); `acts/a62l.tsx` → s4 [267,365); `acts/fin.tsx` → s16 [1412,1514) |
-| **B** (1962 street + her porch) | `app/src/videos/gen08/locations/street62/*` | `acts/a62.tsx` → s2 [76,171) s3 [171,267) |
-| **C** (Gen X 1986: her kitchen + hall + coat closet, his kitchen) | `app/src/videos/gen08/locations/x86/*` | `acts/a86.tsx` → s5 [365,406) s5b [406,515) s6 [515,549) s6b [549,598) |
-| **D** (Millennials 2002 family room + Gen Z 2017 bedroom, their screens) | `app/src/videos/gen08/locations/d0217/*` | `acts/a02.tsx` → s7 [598,699) s8 [699,771) s9 [771,875); `acts/a17.tsx` → s10 [875,958) s11 [958,1027) s12 [1027,1095) |
-| **E** (Gen Alpha 2026: his room, the tablet, our blocky game + chat) | `app/src/videos/gen08/locations/e26/*` | `acts/a26.tsx` → s13 [1095,1176) s14 [1176,1300) s14b [1300,1358) s15 [1358,1412) |
+| **A** (living room × 5 eras without Christmas: hook, 1962 baseball, final loop) | `app/src/videos/gen08/locations/living/*` | `acts/hook.tsx` → s1 [0,77); `acts/a62l.tsx` → s4 [267,364); `acts/fin.tsx` → s16 [1424,1523) |
+| **B** (1962 street + her porch) | `app/src/videos/gen08/locations/street62/*` | `acts/a62.tsx` → s2 [77,170) s3 [170,267) |
+| **C** (Gen X 1986 classroom: the note, the teacher, the class) | `app/src/videos/gen08/locations/x86/*` | `acts/a86.tsx` → s5 [364,434) s5b [434,502) s6 [502,543) s6b [543,608) |
+| **D** (Millennials 2002 family room + Gen Z 2017 bedroom, their screens) | `app/src/videos/gen08/locations/d0217/*` | `acts/a02.tsx` → s7 [608,724) s8 [724,796) s9 [796,886); `acts/a17.tsx` → s10 [886,978) s11 [978,1057) s12 [1057,1132) |
+| **E** (Gen Alpha 2026: his room, the tablet, our blocky game + chat) | `app/src/videos/gen08/locations/e26/*` | `acts/a26.tsx` → s13 [1132,1208) s14 [1208,1332) s14b [1332,1369) s15 [1369,1424) |
 
 Your act file holds a placeholder: replace it, keeping the export name and EXACTLY the frames above (use the `B.sNN`
 beats, never literal numbers). Test compositions only if really needed (`gen08/tests/<Tag>Test.tsx` + ONE
@@ -84,25 +86,30 @@ drawing must stay bit-identical (hash-compare before/after).
 ## cast8: what to draw (brush kit only; every existing drawing stays bit-identical — hash-compare before/after)
 The askers are **teenage** versions of our cast (same faces as the kid versions, older body: longer legs/neck, teen
 proportions, era clothes). New ids: `teenBoomer` (~16, 1.72 m, 1962: short side-part, pressed shirt + slacks, Sunday
-best), `teenX` (~15, 1.62 m, 1986: big permed/side-pony hair, oversized sweater, jeans), `teenMill` (~14, 1.62 m, 2002:
-frosted spikes, baggy jeans, graphic tee — `kidMill` grown up), `teenZ` (~17, 1.66 m, 2017: middle part, oversized
-hoodie / pyjama tee for bed). Plus `crush62` (1962 teen girl: ponytail, sweater + skirt) and the era adults below.
-Hand-held props are drawn on the card: a small **bouquet** (fresh / wilted variant), a phone **receiver with a coiled
-cord**, **smartphones** (screen side toward the holder), a **tablet** (kid case), a **newspaper**, **reading glasses**.
+best), `teenX` (girl ~14, 1.60 m, 1986: big permed/side-pony hair, oversized sweater, jeans), `teenMill` (~14, 1.62 m, 2002:
+frosted spikes, baggy jeans, graphic tee — `kidMill` grown up), `teenZ` (BOY ~17, 1.76 m, 2017: middle-part
+curtains / fluffy hair, oversized hoodie, pyjama tee for bed). Plus `crush62` (1962 teen girl: ponytail, sweater + skirt),
+`crushX` (1986 teen boy at the next desk: mullet-ish hair, denim jacket) and the era adults below.
+Hand-held props are drawn on the card: a small **bouquet** (fresh / wilted variant), a **folded note** (triangle) and
+an **open note** ("Do you like me? [] YES [] NO", a heart; text faces the reader), a **pencil**, **smartphones** (screen side toward the holder), a **tablet** (kid case), a **newspaper**, **reading glasses**.
 - **teenBoomer**: `walkFlowers` (4-frame walk cycle facing right + `flip`, flowers held in front; nervous), `knock`
   (2 frames: knuckles at the door; flowers in the other hand), `freeze` (startled, flowers raised; gulp), `sofaFlowers`
   (seated stiffly on a sofa/armchair edge, flowers on the knees; polite nod / glazed).
 - **dad62** (her dad): `doorOpen` (standing in a doorway, one hand on the door, newspaper under the arm; stern, one
   brow), `armchairTalk` (2 frames: seated, gesturing animatedly about baseball; delighted).
 - **crush62**: `stairsWave` (standing, waving shyly; hopeful → sad).
-- **teenX**: `wallDial` (standing at a wall phone, receiver at the ear, finger dialing; nervous), `closetSit` (sitting on a
-  closet floor among coats, knees up, receiver at the ear, cord coming in; whispering/hopeful → terror), `hangUp` (2
-  frames: slamming the receiver onto a phone base on her knees; panic → relief).
-- **mom84** (his mom): `wallPhoneHello` (standing at a kitchen wall phone, receiver at the ear; warm smile).
+- **teenX** (girl): `deskWrite` (seated at a school desk, writing a note, glancing sideways; nervous), `deskPass` (2 frames:
+  passing the folded note to the side/back; hopeful), `deskHope` (seated, watching him across the row; hopeful), `sink`
+  (2 frames: sliding down under her desk, face red; mortified).
+- **crushX** (boy): `deskRead` (seated, the open note in his hands, pencil hovering over YES; surprised → shy smile),
+  `deskBlush` (seated, red face, hands over it; embarrassed).
+- **teacher1985**: `snatch` (2 frames: hand swooping the note away; stern), `readNote` (standing at the front, the note held
+  up, glasses on the nose, reading aloud; deadpan). Classmates: existing video 04 kids with a `laughPoint` pose (seated,
+  laughing, pointing) — add it if missing.
 - **teenMill**: `typeCRT` (seated at a computer desk, hands on keyboard; hopeful), `despairCRT` (hands on head; despair).
 - **mom02**: `phoneEarChat` (standing, cordless phone at the ear, chatting happily, oblivious).
-- **teenZ**: `bedPhone` (sitting up in bed against pillows, phone in both hands near the face, thumbs typing; hopeful
-  glow), `bedCheck` (3 variants: lying on her side checking the phone / phone on the chest / sitting cross-legged; tired →
+- **teenZ** (boy): `bedPhone` (sitting up in bed against pillows, phone in both hands near the face, thumbs typing; hopeful
+  glow), `bedCheck` (3 variants: lying on his side checking the phone / phone on the chest / sitting cross-legged; tired →
   gloomy), expression `stone` (dead-eyed deadpan) for "lol".
 - **Alpha** (main cast, inkcolor.js, his usual chibi scale): `tabletHold` (seated, tablet in both hands, screen toward his
   face; proud/smug), `tabletType` (2 frames: thumbs typing; smug), `sendSquint` (eyes squeezed shut, tapping SEND;
@@ -110,9 +117,8 @@ cord**, **smartphones** (screen side toward the holder), a **tablet** (kid case)
 - **millennial** (main cast adult as HER DAD 2026): `armchairTablet` (seated in an armchair, holding a tablet close,
   reading glasses on the nose; `confused` / squint, 2 variants).
 - **teens for the hook** use the poses above (seated variants on the same sofa/floor).
-Order: teenBoomer (`walkFlowers`, `knock`, `freeze`, `sofaFlowers`), dad62 (`doorOpen`, `armchairTalk`), teenX
-(`wallDial`, `closetSit`, `hangUp`), teenMill, mom02, teenZ, Alpha, millennial `armchairTablet`, crush62, mom84; mark
-READY as each works.
+Order: teenBoomer (`walkFlowers`, `knock`, `freeze`, `sofaFlowers`), dad62 (`doorOpen`, `armchairTalk`), teenX + crushX +
+teacher1985 + `laughPoint`, teenMill, mom02, teenZ, Alpha, millennial `armchairTablet`, crush62; mark READY as each works.
 
 ## Shot contract (owner's rules, hard)
 - **Era changes** — the first shots of s2 (the hook ends in 2026 → e62), s5 (e62 → e86), s7 (e86 → e02), s10
@@ -125,7 +131,7 @@ READY as each works.
   no whips, no fast orbits. Only the hook (first ~2 s) may move fast and close. Never attach the camera to a shaking
   object. Focus changes as slowly as the camera.
 - **Show it at the word:** what the voice names is on screen when it is said (phone, dial, family, dad, hung up, mixtape,
-  walked, house, knocked, dad, door, baseball, an hour (clock), never saw her, called, cord, closet, his mom, hung up,
+  walked, house, knocked, dad, door, baseball, an hour (clock), never saw her, note, class, "Do you like me?", check (YES box), teacher, caught, read out loud, whole class,
   chat app, computer, phone line/modem, Mom, died, DMs, hey, Seen, three days, lol, gifted, rare pet, typed, each line of
   the chat, sigma, worked, her dad, what it means). Every person has a readable
   emotion matching the moment (no smiling for no reason).
@@ -159,7 +165,7 @@ READY as each works.
   then one contact sheet `<tag>_sheet.png` in the same folder. Run long commands in the background.
 - Final report ≤ 15 lines: shots with frames and what each shows, weak spots, render time per frame, **frames of the
   key sound events** in your shots (footsteps, knocks, door creak, baseball on TV + crowd, clock ticks/whirr, dial
-  clicks, ring, cord rustle, closet door, "Hello?" pick-up, receiver slam, keyboard typing, modem screech, phone pick-up
+  clicks, pencil writing, note fold / pass / unfold, snatch, class laugh, keyboard typing, modem screech, phone pick-up
   beep, "disconnected" sound, message send whoosh, "Seen", notification ping, crickets/morning birds of the day/night
   cycle, game sparkle + pet chime, typing taps, SEND, hearts/success jingle, cheer, tablet taps, whooshes on era
   waves), and any shared-file problems. Do not

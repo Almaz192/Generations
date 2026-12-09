@@ -18,11 +18,11 @@
 {
 "w": "generation",
 "start": 0.68,
-"end": 1.04
+"end": 1.02
 },
 {
 "w": "ask",
-"start": 1.04,
+"start": 1.02,
 "end": 1.56
 },
 {
@@ -48,46 +48,46 @@
 {
 "w": "1962,",
 "start": 2.84,
-"end": 3.48
+"end": 3.5
 },
 {
 "w": "Boomers",
-"start": 4.08,
-"end": 4.44
+"start": 4.06,
+"end": 4.5
 },
 {
 "w": "asked",
-"start": 4.44,
-"end": 4.92
+"start": 4.5,
+"end": 4.88
 },
 {
 "w": "in",
-"start": 4.92,
-"end": 5.12
+"start": 4.88,
+"end": 5.1
 },
 {
 "w": "person.",
-"start": 5.12,
+"start": 5.1,
 "end": 5.36
 },
 {
 "w": "He",
 "start": 5.88,
-"end": 5.92
+"end": 5.94
 },
 {
 "w": "walked",
-"start": 5.92,
+"start": 5.94,
 "end": 6.1
 },
 {
 "w": "to",
 "start": 6.1,
-"end": 6.32
+"end": 6.3
 },
 {
 "w": "her",
-"start": 6.32,
+"start": 6.3,
 "end": 6.4
 },
 {
@@ -98,11 +98,11 @@
 {
 "w": "and",
 "start": 6.72,
-"end": 7.04
+"end": 7.02
 },
 {
 "w": "knocked.",
-"start": 7.04,
+"start": 7.02,
 "end": 7.26
 },
 {
@@ -132,7 +132,7 @@
 },
 {
 "w": "They",
-"start": 9.06,
+"start": 9.04,
 "end": 9.1
 },
 {
@@ -193,11 +193,11 @@
 {
 "w": "X",
 "start": 12.46,
-"end": 12.72
+"end": 12.74
 },
 {
 "w": "passed",
-"start": 12.72,
+"start": 12.74,
 "end": 13.02
 },
 {
@@ -263,7 +263,7 @@
 {
 "w": "no.",
 "start": 16.28,
-"end": 16.52
+"end": 16.54
 },
 {
 "w": "The",
@@ -273,21 +273,21 @@
 {
 "w": "teacher",
 "start": 16.92,
-"end": 17.16
+"end": 17.18
 },
 {
 "w": "caught",
-"start": 17.16,
+"start": 17.18,
 "end": 17.52
 },
 {
 "w": "it...",
 "start": 17.52,
-"end": 17.72
+"end": 17.74
 },
 {
 "w": "and",
-"start": 17.72,
+"start": 17.74,
 "end": 18.16
 },
 {
@@ -332,7 +332,7 @@
 },
 {
 "w": "Millennials",
-"start": 20.46,
+"start": 20.48,
 "end": 20.86
 },
 {
@@ -357,7 +357,7 @@
 },
 {
 "w": "a",
-"start": 22.36,
+"start": 22.34,
 "end": 22.46
 },
 {
@@ -383,11 +383,11 @@
 {
 "w": "family",
 "start": 23.18,
-"end": 23.38
+"end": 23.36
 },
 {
 "w": "computer.",
-"start": 23.38,
+"start": 23.36,
 "end": 23.76
 },
 {
@@ -423,11 +423,11 @@
 {
 "w": "the",
 "start": 25.66,
-"end": 25.78
+"end": 25.76
 },
 {
 "w": "phone",
-"start": 25.78,
+"start": 25.76,
 "end": 26.0
 },
 {
@@ -483,297 +483,297 @@
 {
 "w": "died.",
 "start": 28.72,
-"end": 29.26
+"end": 29.24
 },
 {
 "w": "Gen",
-"start": 29.68,
-"end": 29.94
+"start": 29.72,
+"end": 29.98
 },
 {
 "w": "Z",
-"start": 29.94,
-"end": 30.26
+"start": 29.98,
+"end": 30.32
 },
 {
 "w": "slid",
-"start": 30.26,
-"end": 30.66
+"start": 30.32,
+"end": 30.78
 },
 {
 "w": "into",
-"start": 30.66,
-"end": 30.92
-},
-{
-"w": "his",
-"start": 30.92,
+"start": 30.78,
 "end": 31.1
 },
 {
-"w": "DMs:",
+"w": "her",
 "start": 31.1,
-"end": 31.46
+"end": 31.3
+},
+{
+"w": "DMs:",
+"start": 31.3,
+"end": 31.7
 },
 {
 "w": "hey.",
-"start": 32.06,
-"end": 32.14
+"start": 32.3,
+"end": 32.44
 },
 {
-"w": "He",
-"start": 32.4,
-"end": 32.56
+"w": "She",
+"start": 32.74,
+"end": 33.0
 },
 {
 "w": "left",
-"start": 32.56,
-"end": 32.72
+"start": 33.0,
+"end": 33.18
 },
 {
-"w": "her",
-"start": 32.72,
-"end": 32.9
+"w": "him",
+"start": 33.18,
+"end": 33.38
 },
 {
 "w": "on",
-"start": 32.9,
-"end": 33.02
+"start": 33.38,
+"end": 33.48
 },
 {
 "w": "read",
-"start": 33.02,
-"end": 33.3
+"start": 33.48,
+"end": 33.76
 },
 {
 "w": "for",
-"start": 33.3,
-"end": 33.56
+"start": 33.76,
+"end": 34.02
 },
 {
 "w": "three",
-"start": 33.56,
-"end": 33.84
+"start": 34.02,
+"end": 34.34
 },
 {
 "w": "days.",
-"start": 33.84,
-"end": 34.3
+"start": 34.34,
+"end": 34.82
 },
 {
 "w": "Then",
-"start": 34.78,
-"end": 34.9
+"start": 35.36,
+"end": 35.56
 },
 {
-"w": "he",
-"start": 34.9,
-"end": 35.02
+"w": "she",
+"start": 35.56,
+"end": 35.76
 },
 {
 "w": "replied:",
-"start": 35.02,
-"end": 35.22
+"start": 35.76,
+"end": 35.98
 },
 {
 "w": "lol.",
-"start": 36.02,
-"end": 36.12
+"start": 36.82,
+"end": 36.96
 },
 {
 "w": "Gen",
-"start": 36.96,
-"end": 37.02
+"start": 37.94,
+"end": 37.98
 },
 {
 "w": "Alpha",
-"start": 37.02,
-"end": 37.36
+"start": 37.98,
+"end": 38.24
 },
 {
 "w": "gifted",
-"start": 37.36,
-"end": 37.72
+"start": 38.24,
+"end": 38.68
 },
 {
 "w": "her",
-"start": 37.72,
-"end": 38.06
+"start": 38.68,
+"end": 39.0
 },
 {
 "w": "a",
-"start": 38.06,
-"end": 38.2
+"start": 39.0,
+"end": 39.16
 },
 {
 "w": "rare",
-"start": 38.2,
-"end": 38.44
+"start": 39.16,
+"end": 39.4
 },
 {
 "w": "pet",
-"start": 38.44,
-"end": 38.8
+"start": 39.4,
+"end": 39.74
 },
 {
 "w": "in",
-"start": 38.8,
-"end": 38.98
+"start": 39.74,
+"end": 39.94
 },
 {
 "w": "Roblox,",
-"start": 38.98,
-"end": 39.44
+"start": 39.94,
+"end": 40.4
 },
 {
 "w": "and",
-"start": 39.44,
-"end": 39.84
+"start": 40.4,
+"end": 40.78
 },
 {
 "w": "typed:",
-"start": 39.84,
-"end": 40.02
+"start": 40.78,
+"end": 40.98
 },
 {
 "w": "You're",
-"start": 40.5,
-"end": 40.58
+"start": 41.46,
+"end": 41.54
 },
 {
 "w": "so",
-"start": 40.58,
-"end": 40.84
+"start": 41.54,
+"end": 41.78
 },
 {
 "w": "skibidi.",
-"start": 40.84,
-"end": 41.5
+"start": 41.78,
+"end": 42.42
 },
 {
 "w": "Stop",
-"start": 41.74,
-"end": 41.9
+"start": 42.74,
+"end": 42.84
 },
 {
 "w": "fanum",
-"start": 41.9,
-"end": 42.3
+"start": 42.84,
+"end": 43.24
 },
 {
 "w": "taxing",
-"start": 42.3,
-"end": 42.62
+"start": 43.24,
+"end": 43.58
 },
 {
 "w": "my",
-"start": 42.62,
-"end": 42.88
+"start": 43.58,
+"end": 43.84
 },
 {
 "w": "heart.",
-"start": 42.88,
-"end": 43.18
+"start": 43.84,
+"end": 44.14
 },
 {
 "w": "Will",
-"start": 43.56,
-"end": 43.62
+"start": 44.54,
+"end": 44.58
 },
 {
 "w": "you",
-"start": 43.62,
-"end": 43.72
+"start": 44.58,
+"end": 44.68
 },
 {
 "w": "be",
-"start": 43.72,
-"end": 43.86
+"start": 44.68,
+"end": 44.82
 },
 {
 "w": "my",
-"start": 43.86,
-"end": 43.98
+"start": 44.82,
+"end": 44.96
 },
 {
 "w": "sigma?",
-"start": 43.98,
-"end": 44.26
+"start": 44.96,
+"end": 45.2
 },
 {
 "w": "And",
-"start": 44.84,
-"end": 44.88
+"start": 45.78,
+"end": 45.82
 },
 {
 "w": "somehow...",
-"start": 44.88,
-"end": 45.14
+"start": 45.82,
+"end": 46.12
 },
 {
 "w": "it",
-"start": 45.78,
-"end": 45.98
+"start": 46.12,
+"end": 46.94
 },
 {
 "w": "worked.",
-"start": 45.98,
-"end": 46.26
+"start": 46.94,
+"end": 47.22
 },
 {
 "w": "Her",
-"start": 46.72,
-"end": 46.8
+"start": 47.68,
+"end": 47.76
 },
 {
 "w": "dad",
-"start": 46.8,
-"end": 47.0
+"start": 47.76,
+"end": 47.96
 },
 {
 "w": "is",
-"start": 47.0,
-"end": 47.2
+"start": 47.96,
+"end": 48.14
 },
 {
 "w": "still",
-"start": 47.2,
-"end": 47.42
+"start": 48.14,
+"end": 48.4
 },
 {
 "w": "trying",
-"start": 47.42,
-"end": 47.7
+"start": 48.4,
+"end": 48.66
 },
 {
 "w": "to",
-"start": 47.7,
-"end": 47.82
+"start": 48.66,
+"end": 48.78
 },
 {
 "w": "figure",
-"start": 47.82,
-"end": 48.0
+"start": 48.78,
+"end": 48.94
 },
 {
 "w": "out",
-"start": 48.0,
-"end": 48.2
+"start": 48.94,
+"end": 49.16
 },
 {
 "w": "what",
-"start": 48.2,
-"end": 48.34
+"start": 49.16,
+"end": 49.3
 },
 {
 "w": "it",
-"start": 48.34,
-"end": 48.42
+"start": 49.3,
+"end": 49.38
 },
 {
 "w": "means.",
-"start": 48.42,
-"end": 48.62
+"start": 49.38,
+"end": 49.58
 }
 ]
 }
