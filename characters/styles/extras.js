@@ -909,6 +909,7 @@ function rig(P, S) {
   if (S.v4) rig4(P, S, J); // video 04 poses: seat / desk, desk targets, prop anchors
   if (S.v5) rig5(P, S, J); // video 05 poses: writing props, head on the desk, prop anchors
   if (S.v6) rig6(P, S, J); // video 06 poses: kneeling, toys in the hands, hoverboard, prop anchors
+  if (S.v7) rig7(P, S, J); // video 07 poses: bed / thermometer / dryer / phone holds, prop anchors
   // ground the pose: the lowest contact goes to the sole line
   let low = -1e9;
   for (const L of J.legs) if (!L.def.air) low = Math.max(low, L.sole);
@@ -1258,6 +1259,7 @@ function eyes(g, X, ex, s, blink) {
         amt0 = 0.5; lid = { w: 3, tilt: 0 };
         break;
       case "awe6": case "excited6": case "dream6": case "squint6": { const r6 = eyes6(g, X, e, kind, ss, rx, ry, px, upk); if (r6 === "skip") continue; if (r6) { box = r6.box; amt0 = r6.amt0 || 0; lid = r6.lid || {}; } break; } // video 06
+      case "aiEye7": eyes7(g, X, e, kind, ss, rx, ry); continue; // video 07
       default: // dot
         dab(g, px, e.y + (upk ? -1.2 : 0), rx, ry, INK, ss, e.side * 0.1);
         if (X.fem && DET) brush(g, [[e.x + e.side * rx * 0.9, e.y - ry * 0.4], [e.x + e.side * (rx + 3.5), e.y - ry * 0.9]], 1.6, ss + 5, [0.1, 0.6]);
@@ -1422,6 +1424,7 @@ function mouth(g, X, ex, s) {
       openMouth(g, X, s, blob(mx + d * 1.5, my + k * 0.3, k * 0.2, k * 0.22, { wob: 0.08, seed: s + 1, n: 30 }), {});
       break;
     case "o6": case "grinOpen6": case "snarl6": case "squig6": case "sly6": case "oSmall6": case "dream6": mouth6(g, X, ex, s); break; // video 06
+    case "aiSmile7": case "talk7a": case "talk7b": mouth7(g, X, ex, s); break; // video 07
     default: // flat, a little lift at one corner
       brush(g, [[mx - k * 0.45, my + 1.2], [mx - k * 0.05, my + 1.8], [mx + k * 0.42, my - 0.6]], 2.8, s, [0.3, 0.35]);
   }
@@ -1529,6 +1532,7 @@ function drawHead(g, P, O, J, S, ex, s, o) {
     fill(g, Sd, TEAR); ink(g, Sd, { w: 1.5, seed: s + 191, pieces: 1, k: 0.5 });
   }
   if (ex.fx6) fx6(g, X, ex, P, s + 195); // video 06: anger vein, sparkle
+  if (ex.fx7 || S.blown7) fx7(g, X, ex, P, s + 196); // video 07: AI glitch ticks, hair blown by the dryer
   if (hat === "peakCap") peakCap(g, H, O, X, s + 300);
   else if (hat === "ballcap") ballCap(g, H, O, X, s + 300);
   else if (hat === "beanie") beanie(g, H, O, X, s + 300);
@@ -4021,6 +4025,405 @@ Object.assign(POSE_FOOTPRINT, { unboxToy: 0.5, bedScared: 0.66, flipToy: 0.66, h
 }
 
 // ==== VIDEO06 END
+// ==== VIDEO07 BEGIN
+// ================================================================ video 07 additions ("How did every generation fake being sick?")
+// New: expressions fakeCough sneaky knowing ouch alarmed fakeSick meh concentrate aiSmile; pajama outfits pj62 pj86 pj01 pj17,
+// coat62 (1962 winter coat + cap), mom2026, secretary2026; people mom26 (Alpha's mom) and secretary26 (school office); poses
+// (flag v7, rig7 + props7): bedCough(Ticks), bedThermo(Empty), coatLunch, readThermo, checkBreath, pointOut, standBowl, writeNote,
+// proudLean, bedDryer, bedDryerHide, bedWeak, doorThermo, feelForehead, bedScroll, bedShrug, doorNo, callTalk, deskMonitor,
+// deskClick. Held things drawn in the card (brush, our own designs, no brands): glass + digital thermometers, lunchbox, cereal
+// box + bowl + spoon, hair dryer, smartphone (back), mouse, mug. Sheets: characters/sheet07x.mjs.
+// Nothing here runs for the older people / outfits / poses / expressions (hash-checked).
+const V7 = { v3: true, v4: true, v6: true, v7: true };
+const BED7 = { ...V7, seat: true, legOrder: ["L", "R"], blanket6: "lap", ...CROSS6 };
+
+// ---------------------------------------------------------------- expressions
+Object.assign(EXPR, {
+  fakeCough: { eyes: "squeeze", brow: [[4, 4], [4, 4]], arch: 1.2, mouth: "pursed", puff: true },       // eyes squeezed shut, cheeks puffed (the fist covers the mouth)
+  sneaky: { eyes: "flat5", brow: [[-1.5, -1.6], [8, 1]], arch: 2.2, mouth: "smirk" },                   // side-eye peek (pass look -1 / 1), half smile
+  knowing: { eyes: "flat5", brow: [[3.2, 0.4], [-4.2, -1.4]], archs: [4.6, 0.2], mouth: "smirk" },     // "I know your tricks": one brow up, a dry half smile
+  ouch: { eyes: "squeeze", brow: [[9, 3.4], [9, 3.4]], arch: 2.4, mouth: "grimaceWide" },              // flinch: eyes squeezed, teeth bared (hot!)
+  alarmed: { eyes: "shock", brow: [[13, 4.6], [12, 4.2]], arch: 1.8, mouth: "grimaceWide", sweat: true },
+  fakeSick: { eyes: "tired5", brow: [[8, 5.2], [8, 5]], arch: 0.6, mouth: "wobble5" },                  // weak: heavy lids, worried brows, a trembling lip
+  meh: { eyes: "half", brow: [[7, 3], [7, 2.6]], arch: 1, mouth: "squig6" },                            // "okay..." (shrug face)
+  concentrate: { eyes: "down", brow: [[-1, -2.4], [1.5, -1.4]], arch: 1.2, mouth: "tongue5" },         // tongue out at a corner, eyes down
+  squintHot: { eyes: "squint6", brow: [[-1, -2.6], [4.5, 1.6]], arch: 1, mouth: "squig6", rosy: true },  // squinting into the hot air, red cheeks
+  aiSmile: { eyes: "aiEye7", brow: [[7, 0.6], [7, 0.6]], arch: 3, mouth: "aiSmile7", fx7: "ai" },     // the "too smooth" AI copy: fixed, even smile, glassy eyes, glitch ticks
+});
+EXTRA_EXPRS.push("fakeCough", "sneaky", "knowing", "ouch", "alarmed", "fakeSick", "meh", "concentrate", "squintHot", "aiSmile");
+/** video 07 eyes: aiEye7 = round, glassy, perfectly level, a ring iris (no lid) */
+function eyes7(g, X, e, kind, ss, rx, ry) {
+  const ey = e.y - 1, erx = 5.4 * e.k, ery = 5.8 * e.k;
+  const Pe = blob(e.x, ey, erx, ery, { seed: ss, wob: 0.02, n: 40 });
+  fill(g, Pe, PAPER); ink(g, Pe, { w: LW * 0.4, seed: ss + 1, pieces: 1, k: 0.4 });
+  dab(g, e.x + X.look * 1.2, ey + 0.4, 3.4 * e.k, 3.4 * e.k, "#3f7fa8", ss + 2, 0, 0.02);
+  dab(g, e.x + X.look * 1.2, ey + 0.4, 1.7 * e.k, 1.7 * e.k, INK, ss + 3, 0, 0.02);
+  return "skip";
+}
+function mouth7(g, X, ex, s) {
+  const { mx, my, k } = X;
+  if (ex.mouth === "aiSmile7") { // a wide, symmetric, closed smile: one smooth curve, two dimples
+    brush(g, [[mx - k * 0.8, my - 2.4], [mx - k * 0.4, my + 2.6], [mx, my + 3.8], [mx + k * 0.4, my + 2.6], [mx + k * 0.8, my - 2.4]], 2.8, s, [0.25, 0.25]);
+    if (DET) for (const sd of [-1, 1]) brush(g, [[mx + sd * k * 0.92, my - 4.6], [mx + sd * k * 0.86, my - 0.6]], 1.4, s + 2 + sd, [0.3, 0.3]);
+  } else if (ex.mouth === "talk7a") openMouth(g, X, s, blob(mx, my + k * 0.3, k * 0.36, k * 0.3, { wob: 0.06, seed: s + 1, nTop: 2, nBot: 2, n: 36 }), { tongue: [0.7, 0.2, 0.1] });
+  else if (ex.mouth === "talk7b") openMouth(g, X, s, blob(mx, my + k * 0.2, k * 0.48, k * 0.16, { wob: 0.06, seed: s + 1, nTop: 2.4, nBot: 2, n: 36 }), {});
+}
+function fx7(g, X, ex, P, s) {
+  const { H } = X;
+  if (ex.fx7 === "ai" && DET) { // a few cyan / magenta "glitch" ticks off the side of the head
+    for (const [i, [v, c]] of [[-0.5, "#3fd0e0"], [-0.1, "#e04ab0"], [0.35, "#3fd0e0"]].entries()) {
+      const y = H.y + v * H.b, x0 = H.x + H.a * (1.02 + i * 0.03);
+      brush(g, [[x0, y], [x0 + 12 + i * 4, y]], 3, s + i, [0.05, 0.05], { color: c, jit: 0.04 });
+      brush(g, [[H.x - H.a * 1.04 - i * 3, y + 7], [H.x - H.a * 1.04 - 12 - i * 5, y + 7]], 3, s + 5 + i, [0.05, 0.05], { color: c === "#3fd0e0" ? "#e04ab0" : "#3fd0e0", jit: 0.04 });
+    }
+  }
+  if (ex.fx7 === "blown" || X.S?.blown7) { // hair blown back by the dryer: three streaming strands off the far side of the head
+    for (let i = 0; i < 3; i++) brush(g, [[H.x - H.a * 0.6 - i * 4, H.y - H.b * (0.9 - i * 0.12)], [H.x - H.a * 1.05 - i * 6, H.y - H.b * (0.98 - i * 0.14)], [H.x - H.a * 1.4 - i * 8, H.y - H.b * (0.86 - i * 0.16)]], 2.2, s + 20 + i, [0.1, 0.6], { color: mix(P.hair, INK, 0.45) });
+  }
+}
+
+// ---------------------------------------------------------------- outfits: era pajamas, 1962 coat, 2026 adults
+OUTFIT_DEF.pj62 = { top: "pj", sleeves: "long", lower: "pj", feet: "slipper", hem: 14, col: { top: "#e6eef6", pants: "#e6eef6", pattern: "#3f6aa5", trim: "#3f6aa5", shoe: "#8a6a4a", sole: "#5a4030" } };
+OUTFIT_DEF.pj86 = { top: "pj", sleeves: "long", lower: "pj", feet: "slipper", hem: 14, col: { top: "#f4b0cf", pants: "#f4b0cf", pattern: "#fff4fa", trim: "#7fd0c0", shoe: "#f4b0cf", sole: "#c27ea0" } };
+OUTFIT_DEF.pj01 = { top: "pj", sleeves: "long", lower: "pj", feet: "slipper", hem: 14, col: { top: "#7fb07f", pants: "#7fb07f", pattern: "#3f7a4a", trim: "#d9b95a", shoe: "#6a8a6a", sole: "#445a44" } };
+OUTFIT_DEF.pj17 = { top: "pj", sleeves: "long", lower: "pj", feet: "slipper", hem: 14, col: { top: "#cfcbdc", pants: "#cfcbdc", pattern: "#e9e6f1", trim: "#8a7fb8", shoe: "#8a7fb8", sole: "#5e5486" } };
+VARIANTS.pj62 = [{}, { top: "#f6efe0", pants: "#f6efe0", pattern: "#b8493e", trim: "#b8493e" }, { top: "#dfeadf", pants: "#dfeadf", pattern: "#4f7f5a", trim: "#4f7f5a" }];
+VARIANTS.pj86 = [{}, { top: "#b9d6f2", pants: "#b9d6f2", pattern: "#fff4fa", trim: "#f08fb4" }, { top: "#d9c3f0", pants: "#d9c3f0", pattern: "#fff4fa", trim: "#7fd0c0" }];
+VARIANTS.pj01 = [{}, { top: "#8fb2dd", pants: "#8fb2dd", pattern: "#3f5f95", trim: "#d9b95a" }, { top: "#e0a36a", pants: "#e0a36a", pattern: "#a8642f", trim: "#6a8a6a" }];
+VARIANTS.pj17 = [{}, { top: "#b7c9c9", pants: "#b7c9c9", pattern: "#e2eded", trim: "#6a8f8f" }, { top: "#e7c6d4", pants: "#e7c6d4", pattern: "#f6e6ee", trim: "#b8728f" }];
+OUTFIT_DEF.coat62 = { top: "coat62", sleeves: "long", lower: "trousers", feet: "boot", hat: "beanie", hem: 20, bulk: 7,
+  col: { top: "#a64b3a", gold: "#d8b45a", scarf: "#e3c26a", pants: "#4a4f5e", hat: "#3d4a66", pom: "#3d4a66", shoe: "#4a3526", sole: "#241810" } };
+VARIANTS.coat62 = [{}, { top: "#3f6a8a", scarf: "#d9534f", hat: "#a64b3a", pom: "#a64b3a" }, { top: "#5f7a4a", scarf: "#e3c26a", hat: "#3a3a44", pom: "#3a3a44" }];
+OUTFIT_DEF.mom2026 = { top: "cardigan", sleeves: "long", lower: "joggers", feet: "sneaker", hem: 14, bulk: 3,
+  col: { top: "#e9dcc6", shirt: "#4f6a7a", pants: "#3a3d46", shoe: "#f4f0e6", sole: "#e0d9c8" } };
+VARIANTS.mom2026 = [{}, { top: "#9fb7c9", shirt: "#f4efe6", pants: "#5a5e6a" }, { top: "#c98a7a", shirt: "#f4efe6", pants: "#2f3440" }];
+OUTFIT_DEF.secretary2026 = { top: "cardigan", sleeves: "long", lower: "trousers", feet: "loafer", hem: 14, bulk: 3, lanyard: true,
+  col: { top: "#b8728f", shirt: "#f4efe6", pants: "#4a4e58", shoe: "#3a2a22", sole: "#151010", lanyard: "#3f6aa5", badge: "#f4efe6" } };
+VARIANTS.secretary2026 = [{}, { top: "#6f8a9a", shirt: "#f2e6c8" }, { top: "#8a7a5a", shirt: "#f4efe6" }];
+OUTFITS.push("pj62", "pj86", "pj01", "pj17", "coat62", "mom2026", "secretary2026");
+for (const o of ["pj62", "pj86", "pj01", "pj17", "coat62", "mom2026", "secretary2026"]) OUTFIT_VARIANTS[o] = VARIANTS[o].length;
+ARM_B3.coat62 = 5;
+Object.assign(TOP3, {
+  coat62(g, { J, s, B, toW, c, fu }) { // a wool car coat: centre seam, two columns of big buttons, a turned-down collar and a wrapped scarf
+    const { SP, nw, ww, hem } = B, k = J.k;
+    const T = garment3(g, shp(toW(B.pts), s, 0.9), c.top, s, () => {
+      brush(g, toW([[fu, SP - 8], [fu + 1, -hem]]), 2, s + 1, [0.05, 0.1], { color: mix(c.top, INK, 0.5) });
+      for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) { const p = toW([[fu + sd * 8 * k, SP - 26 - i * 17 * k]])[0]; dab(g, p[0], p[1], 3.3, 3.3, c.gold, s + 3 + i + sd); dab(g, p[0], p[1], 1, 1, INK, s + 20 + i + sd); }
+      brush(g, toW([[-ww * 1.8, -hem + 8], [ww * 1.8, -hem + 8]]), 1.6, s + 30, [0.02, 0.02], { color: mix(c.top, INK, 0.4), jit: 0.05 });
+    }, { always: true });
+    for (const sd of [-1, 1]) { const C = shp(toW([[fu + sd * (nw - 2), SP + 5], [fu + sd * (nw + 13), SP - 9], [fu + sd * 3, SP - 20]]), s + 6 + sd, 0.3, true); fill(g, C, mix(c.top, INK, 0.12)); ink(g, C, { w: 1.7, seed: s + 8 + sd, pieces: 1, k: 0.3 }); }
+    const sc = shp(toW([[fu - nw - 6, SP + 10], [fu + nw + 6, SP + 10], [fu + nw + 8, SP - 2], [fu, SP - 7], [fu - nw - 8, SP - 2]]), s + 12, 0.5);
+    garment(g, sc, c.scarf, s + 12, { w: LW * 0.7, s: 3 });
+    if (DET) for (let i = 0; i < 3; i++) brush(g, toW([[fu - nw + i * nw * 0.9, SP + 8], [fu - nw + i * nw * 0.9 + 3, SP - 3]]), 1.6, s + 14 + i, [0.1, 0.1], { color: mix(c.scarf, INK, 0.35) });
+    return T;
+  },
+});
+
+// ---------------------------------------------------------------- people
+// mom26: Alpha's mom (~36, low messy bun, small hoops); secretary26: the school office lady (~55, grey-blonde set hair,
+// glasses on a chain, cardigan + lanyard)
+addPerson6("mom26", { sex: "f", age: 36, skin: "#f0c3a0", hair: "#5a3a26", kh: 0.97, sw: 35, ww: 23, hw: 30, belly: 0, head: { a: 40, b: 49, nTop: 2.05, nBot: 2.15 }, hairStyle: "bun", nose: "button", bw: 3.6, earrings: true });
+addPerson6("secretary26", { sex: "f", age: 55, skin: "#f2c9ae", hair: "#cdb894", kh: 0.95, sw: 36, ww: 28, hw: 33, belly: 4, head: { a: 41, b: 49, nTop: 2.05, nBot: 1.95, egg: 0.03 }, hairStyle: "perm", glasses: "square", chain5: true, nose: "hook", bw: 3.6, wrinkles: 1, lips: "#b0505a", earrings: true });
+
+// ---------------------------------------------------------------- props (all our own designs, no brands)
+const GLASS7 = "#eaf4f8", MERC7 = "#8d96a3", PHONE7 = "#2a2b33", CASE7 = "#9a8fd0";
+/** a glass clinical thermometer: bulb end at t = 0, drawn along rot (bulb -> top), centre C, length len; reading 0..1 = how far the silver line climbed */
+function thermo7(g, C, len, rot, s, o = {}) {
+  const u = dirv(rot), n = [-u[1], u[0]], P = (t, v) => [C[0] + u[0] * (t - len / 2) + n[0] * v, C[1] + u[1] * (t - len / 2) + n[1] * v], hw = o.w ?? 5.4, rd = o.reading ?? 0.55;
+  const body = shp([P(8, -hw), P(len * 0.5, -hw - 0.5), P(len - 6, -hw), P(len + 1, -hw * 0.45), P(len + 1, hw * 0.45), P(len - 6, hw), P(len * 0.5, hw + 0.5), P(8, hw)], s, 0.2, true);
+  fill(g, body, GLASS7);
+  const bulb = blob(...P(5, 0), hw * 1.35, hw * 1.25, { seed: s + 1, wob: 0.04, n: 28, rot });
+  fill(g, bulb, GLASS7); ink(g, bulb, { w: 1.5, seed: s + 2, pieces: 1, k: 0.3 });
+  dab(g, ...P(5, 0), hw * 0.8, hw * 0.8, MERC7, s + 3);
+  const col = shp([P(6, -1.5), P(10 + (len - 22) * rd, -1.4), P(10 + (len - 22) * rd, 1.4), P(6, 1.5)], s + 4, 0.1, true);
+  fill(g, col, MERC7); ink(g, col, { w: 0.9, seed: s + 5, pieces: 1, k: 0.2 });
+  for (let i = 0; i <= 14; i++) { const t = 16 + (i * (len - 30)) / 14; brush(g, [P(t, -hw + 0.6), P(t, -hw + (i % 5 === 0 ? 4.6 : 2.4))], 1, s + 8 + i, [0.1, 0.1]); }
+  ink(g, body, { w: 1.5, seed: s + 6, pieces: 1, k: 0.3 });
+}
+/** a 2001 digital thermometer: white plastic stick, a small grey display, a silver tip; tip end at t = 0 along rot */
+function thermoDigital7(g, C, len, rot, s) {
+  const u = dirv(rot), n = [-u[1], u[0]], P = (t, v) => [C[0] + u[0] * (t - len / 2) + n[0] * v, C[1] + u[1] * (t - len / 2) + n[1] * v];
+  const body = shp([P(10, -3.2), P(len * 0.45, -5.5), P(len - 4, -7), P(len + 1, -4), P(len + 1, 4), P(len - 4, 7), P(len * 0.45, 5.5), P(10, 3.2)], s, 0.25, true);
+  fill(g, body, "#f4f3ee"); shade(g, body, { color: "#f4f3ee", s: 2 });
+  const tip = shp([P(0, -1.8), P(11, -2.6), P(11, 2.6), P(0, 1.8)], s + 1, 0.15, true);
+  fill(g, tip, "#c3c8d0"); ink(g, tip, { w: 1.2, seed: s + 2, pieces: 1, k: 0.3 });
+  const scr = shp([P(len * 0.52, -3.4), P(len * 0.8, -4.2), P(len * 0.8, 4.2), P(len * 0.52, 3.4)], s + 3, 0.15, true);
+  fill(g, scr, "#b9c4b0"); ink(g, scr, { w: 1.1, seed: s + 4, pieces: 1, k: 0.3 });
+  dab(g, ...P(len * 0.9, 0), 2.6, 2.6, "#7fb0d9", s + 5);
+  ink(g, body, { w: 1.6, seed: s + 6, pieces: 1, k: 0.3 });
+}
+/** the cough burst: three short ticks fanned out from C along a0 */
+function coughTicks7(g, C, a0, s) {
+  for (const [i, da] of [-0.62, 0, 0.62].entries()) { const u = dirv(a0 + da); brush(g, [add(C, u, 14), add(C, u, 27 - (i === 1 ? 0 : 4))], 2.4, s + i, [0.1, 0.7]); }
+}
+/** a plain metal lunchbox hanging from a grip at C (handle on top, latch, a dented corner) */
+function lunchbox7(g, C, s, o = {}) {
+  const w = o.w ?? 50, h = o.h ?? 35, col = o.color || "#7f9fbd", x0 = C[0] - w / 2, y0 = C[1] + 12;
+  brush(g, [[C[0] - 17, y0 + 1], [C[0] - 13, C[1] - 1], [C[0] + 13, C[1] - 1], [C[0] + 17, y0 + 1]], 4.6, s, [0.1, 0.1]);
+  brush(g, [[C[0] - 17, y0 + 1], [C[0] - 13, C[1] - 1], [C[0] + 13, C[1] - 1], [C[0] + 17, y0 + 1]], 2.2, s + 1, [0.1, 0.1], { color: "#b9bec6" });
+  const B = shp([[x0, y0], [x0 + w, y0 + 1], [x0 + w + 2, y0 + h], [x0 - 1, y0 + h + 1]], s + 2, 0.45);
+  fill(g, B, col); shade(g, B, { color: col, s: 3 });
+  clipTo(g, B, () => { brush(g, [[x0 - 2, y0 + h * 0.5], [x0 + w + 3, y0 + h * 0.5 + 1]], 5, s + 3, [0.02, 0.02], { color: "#d9534f", jit: 0.05 }); });
+  brush(g, [[x0 + 3, y0 + 9], [x0 + w - 3, y0 + 9]], 1.2, s + 4, [0.1, 0.1], { color: mix(col, INK, 0.4) });
+  const L = shp([[C[0] - 5, y0 + 2], [C[0] + 5, y0 + 2], [C[0] + 5, y0 + 12], [C[0] - 5, y0 + 12]], s + 5, 0.2, true); fill(g, L, "#d8b45a"); ink(g, L, { w: 1.3, seed: s + 6, pieces: 1, k: 0.3 });
+  for (const sd of [-1, 1]) dab(g, C[0] + sd * (w / 2 - 6), y0 + h - 7, 1.6, 1.6, mix(col, INK, 0.5), s + 7 + sd);
+  brush(g, [[x0 + w - 12, y0 + h - 3], [x0 + w - 6, y0 + h - 10]], 1.3, s + 9, [0.2, 0.2], { color: mix(col, INK, 0.5) }); // the dent
+  ink(g, B, { w: LW * 0.6, seed: s + 10, pieces: 1, k: 0.4 });
+}
+/** a cereal bowl seen a little from above: centre C of the rim, width w; milk and floating O's (o.full = 0 empty .. 1) */
+function bowl7(g, C, w, s, o = {}) {
+  const rx = w / 2, ry = w * 0.17, col = o.color || "#eef1f4", band = o.band || "#4f7fb0", [cx, cy] = C;
+  const body = shp([[cx - rx, cy], [cx - rx * 0.96, cy + ry * 1.5], [cx - rx * 0.62, cy + ry * 2.55], [cx - rx * 0.3, cy + ry * 2.9], [cx + rx * 0.3, cy + ry * 2.9], [cx + rx * 0.62, cy + ry * 2.55], [cx + rx * 0.96, cy + ry * 1.5], [cx + rx, cy]], s, 0.5);
+  fill(g, body, col); shade(g, body, { color: col, s: 3 });
+  clipTo(g, body, () => { brush(g, [[cx - rx, cy + ry * 1.2], [cx, cy + ry * 1.7], [cx + rx, cy + ry * 1.2]], 6, s + 1, [0.02, 0.02], { color: band, jit: 0.04 }); });
+  ink(g, body, { w: LW * 0.7, seed: s + 2, pieces: 1, k: 0.4 });
+  const rim = blob(cx, cy, rx, ry, { seed: s + 3, wob: 0.03, n: 48 });
+  fill(g, rim, col); ink(g, rim, { w: LW * 0.6, seed: s + 4, pieces: 1, k: 0.4 });
+  const milk = blob(cx, cy + 1.5, rx * 0.9, ry * 0.78, { seed: s + 5, wob: 0.03, n: 44 });
+  fill(g, milk, o.dry ? "#e9d9b6" : "#f7f3e3"); ink(g, milk, { w: 1.3, seed: s + 6, pieces: 1, k: 0.3 });
+  const r = rng(s + 9);
+  for (let i = 0; i < (o.os ?? 16); i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 0.82, x = cx + Math.cos(a) * rx * 0.9 * d, y = cy + 1.5 + Math.sin(a) * ry * 0.74 * d;
+    dab(g, x, y, 6.2 * (w / 150), 3.6 * (w / 150), "#e2ad4a", s + 20 + i); dab(g, x, y, 2.2 * (w / 150), 1.3 * (w / 150), o.dry ? "#e9d9b6" : "#f7f3e3", s + 40 + i);
+  }
+}
+/** our cereal box ("O's": a big ring O on the front, a wavy band), tipped by rot; the open top at -h/2; falling O's when pouring */
+function cerealBox7(g, C, rot, s, o = {}) {
+  const w = o.w ?? 50, h = o.h ?? 70, col = o.color || "#e8b23a";
+  g.save(); g.translate(C[0], C[1]); g.rotate(rot);
+  const B = shp([[-w / 2, -h / 2], [w / 2, -h / 2 - 1], [w / 2 + 1, h / 2], [-w / 2 - 1, h / 2 + 1]], s, 0.4, true);
+  fill(g, B, col); shade(g, B, { color: col, s: 3 });
+  clipTo(g, B, () => {
+    brush(g, [[-w / 2 - 2, h * 0.28], [0, h * 0.22], [w / 2 + 2, h * 0.3]], 9, s + 1, [0.02, 0.02], { color: "#3f6aa5", jit: 0.05 });
+    const Ring = blob(0, -h * 0.08, w * 0.28, w * 0.28, { seed: s + 2, wob: 0.05, n: 36 });
+    fill(g, Ring, "#d9534f"); ink(g, Ring, { w: 1.6, seed: s + 3, pieces: 1, k: 0.4 });
+    const Hole = blob(0, -h * 0.08, w * 0.12, w * 0.12, { seed: s + 4, wob: 0.05, n: 28 });
+    fill(g, Hole, col); ink(g, Hole, { w: 1.4, seed: s + 5, pieces: 1, k: 0.4 });
+  });
+  ink(g, B, { w: LW * 0.6, seed: s + 6, pieces: 1, k: 0.4 });
+  brush(g, [[-w / 2, -h / 2 + 6], [w / 2, -h / 2 + 5]], 1.3, s + 7, [0.1, 0.1], { color: mix(col, INK, 0.5) });
+  g.restore();
+  if (o.pour) { // O's falling from the open top toward o.pour (a point)
+    const u = dirv(rot - D), top = add(C, u, h / 2), r = rng(s + 30);
+    for (let i = 0; i < 6; i++) { const t = (i + 0.5) / 6, x = lerp(top[0], o.pour[0], t) + (r() - 0.5) * 8, y = lerp(top[1], o.pour[1], t); dab(g, x, y, 4.4, 2.8, "#e2ad4a", s + 40 + i); dab(g, x, y, 1.5, 1, "#f7f3e3", s + 50 + i); }
+  }
+}
+function spoon7(g, T, a, s, len = 46) { // a steel spoon: its bowl at T, the handle running along a
+  const u = dirv(a);
+  brush(g, [add(T, u, 8), add(T, u, len)], 3.2, s, [0.2, 0.05], { color: mix("#b9bec6", INK, 0.45) });
+  brush(g, [add(T, u, 8), add(T, u, len)], 1.7, s + 1, [0.2, 0.05], { color: "#d6dae0" });
+  const Bw = blob(T[0], T[1], 9.5, 6.4, { seed: s + 2, wob: 0.04, rot: a, n: 28 }); fill(g, Bw, "#d6dae0"); ink(g, Bw, { w: 1.7, seed: s + 3, pieces: 1, k: 0.4 });
+}
+/** a smartphone seen from its BACK (screen toward the user): a slab in a case, a camera bump, a soft glow at the edges */
+function phoneBack7(g, C, rot, s, o = {}) {
+  const w = o.w ?? 42, h = o.h ?? 78, P = (u, v) => rotPts([[C[0] + u, C[1] + v]], rot, C[0], C[1])[0];
+  if (o.glow !== false) fill(g, shp([P(-w / 2 - 4, -h / 2 - 4), P(w / 2 + 4, -h / 2 - 4), P(w / 2 + 4, h / 2 + 4), P(-w / 2 - 4, h / 2 + 4)], s, 0.8), mix(LIT, "#ffffff", 0.3));
+  const ph = shp([P(-w / 2, -h / 2), P(w / 2, -h / 2), P(w / 2, h / 2), P(-w / 2, h / 2)], s + 1, 0.4, true);
+  fill(g, ph, o.case || CASE7); shade(g, ph, { color: o.case || CASE7, s: 2 }); ink(g, ph, { w: LW * 0.6, seed: s + 2, pieces: 1, k: 0.4 });
+  const cam = blob(...P(-w / 2 + 11, -h / 2 + 11), 7, 7, { seed: s + 3, wob: 0.05, n: 24 }); fill(g, cam, PHONE7); ink(g, cam, { w: 1.4, seed: s + 4, pieces: 1, k: 0.4 });
+  dab(g, ...P(-w / 2 + 11, -h / 2 + 11), 2.6, 2.6, "#555a66", s + 5);
+}
+/** a computer mouse, centre C */
+function mouse7(g, C, rot, s, col = "#3a3d46") {
+  const M = blob(C[0], C[1], 12, 17, { seed: s, wob: 0.04, rot, n: 32, nTop: 2.2, nBot: 1.8 });
+  fill(g, M, col); shade(g, M, { color: col, s: 2 }); ink(g, M, { w: 1.7, seed: s + 1, pieces: 1, k: 0.4 });
+  const u = dirv(rot - Math.PI / 2); brush(g, [add(C, u, -2), add(C, u, 14)], 1.2, s + 2, [0.1, 0.1], { color: mix(col, PAPER, 0.4) });
+}
+/** a ceramic mug from the front: centre C, handle on side hs */
+function mug7(g, C, s, o = {}) {
+  const col = o.color || "#d9654c", hs = o.hs ?? 1, [x, y] = C;
+  const hdl = [[x + hs * 10, y - 7], [x + hs * 18, y - 7], [x + hs * 20, y], [x + hs * 17, y + 6], [x + hs * 10, y + 6]];
+  brush(g, hdl, 7, s, [0.05, 0.05]); brush(g, hdl, 3.2, s + 1, [0.05, 0.05], { color: col, jit: 0.05 });
+  const body = shp([[x - 11, y - 12], [x + 11, y - 12.5], [x + 10.2, y + 12.4], [x - 10.4, y + 12.8]], s + 2, 0.35, true);
+  fill(g, body, col); shade(g, body, { color: col, s: 3 }); ink(g, body, { w: LW * 0.55, seed: s + 3, pieces: 1 });
+  const rim = blob(x, y - 12.2, 10.4, 2.5, { wob: 0.05, seed: s + 4, n: 40 }); fill(g, rim, "#5a3720"); ink(g, rim, { w: 1.4, seed: s + 5, pieces: 1, k: 0.4 });
+}
+/** our 2001 hair dryer (a chunky pistol shape, own design): the nozzle at N pointing along a, the handle down from the body.
+ *  o.on = air lines out of the nozzle; o.len = barrel length */
+function dryer7(g, N, a, s, o = {}) {
+  const len = o.len ?? 62, col = o.color || "#8a6fc0", u = dirv(a), n = [-u[1], u[0]], up = n[1] < 0 ? n : [-n[0], -n[1]];
+  const P = (t, v) => [N[0] - u[0] * t + up[0] * v, N[1] - u[1] * t + up[1] * v]; // t back from the nozzle, v "up"
+  // handle (down from the body, angled back), a switch, the cord
+  const Hd = shp([P(len * 0.55, -8), P(len * 0.78, -8), P(len * 0.9, -46), P(len * 0.68, -48)], s, 0.35);
+  fill(g, Hd, col); shade(g, Hd, { color: col, s: 2.5 }); ink(g, Hd, { w: LW * 0.55, seed: s + 1, pieces: 1, k: 0.4 });
+  const Sw = shp([P(len * 0.6, -16), P(len * 0.66, -16), P(len * 0.68, -24), P(len * 0.62, -24)], s + 2, 0.1, true); fill(g, Sw, "#f2cf3a"); ink(g, Sw, { w: 1.1, seed: s + 3, pieces: 1, k: 0.3 });
+  if (o.cord !== false) brush(g, [P(len * 0.8, -47), P(len * 0.86, -62), P(len * 0.74, -78), P(len * 0.84, -96)], 2.4, s + 4, [0.05, 0.3], { color: "#3a3a44" });
+  // barrel
+  const Bd = shp([P(6, -8), P(len * 0.85, -12), P(len, -13), P(len + 2, 0), P(len, 13), P(len * 0.85, 12), P(6, 8)], s + 5, 0.3);
+  fill(g, Bd, col); shade(g, Bd, { color: col, s: 3 }); ink(g, Bd, { w: LW * 0.62, seed: s + 6, pieces: 1, k: 0.4 });
+  // back vent (a round grille) and the nozzle concentrator
+  const V = blob(...P(len - 1, 0), 7, 12.5, { seed: s + 7, wob: 0.04, n: 30, rot: a }); fill(g, V, mix(col, INK, 0.35)); ink(g, V, { w: 1.5, seed: s + 8, pieces: 1, k: 0.3 });
+  if (DET) for (let i = -1; i <= 1; i++) brush(g, [P(len - 1 - 3, i * 6 - 3), P(len - 1 + 3, i * 6 + 3)], 1.1, s + 9 + i, [0.1, 0.1], { color: "#d9d6e8" });
+  const Nz = shp([P(-2, -6), P(9, -9), P(9, 9), P(-2, 6)], s + 12, 0.2, true); fill(g, Nz, "#3a3a44"); ink(g, Nz, { w: 1.5, seed: s + 13, pieces: 1, k: 0.3 });
+  if (o.on) for (const [i, v] of [-6, 0, 6].entries()) brush(g, [add(add(N, u, 10), up, v), add(add(N, u, 26 + (i % 2) * 6), up, v * 1.6)], 2, s + 20 + i + (o.on === 2 ? 7 : 0), [0.6, 0.1], { color: "#ffffff" });
+}
+
+// ---------------------------------------------------------------- rig7: holds and anchors
+// hold7 = [{ kind, by: "L" | "R" | "both", d, dx, dy, rot, len, pt, torso: [u, v] (position from the pelvis instead of a hand) ... }]
+// kinds drawn: thermo, thermoDigital, ticks, lunchbox, bowl, cereal, spoon, phone, mouse, mug, dryer; "anchor" = point only
+function rig7(P, S, J) {
+  const k = J.k, pts = J.pts || (J.pts = {}), p7 = (J.p7 = { holds: [] }), hs = 12.5 * k * (P.handK ?? 1), w = W(J);
+  const L = J.arms[0], R = J.arms[1], ang = (Ar) => Ar.def.ha ?? Ar.def.f, at = (Ar, d) => add(Ar.wr, dirv(ang(Ar)), d * hs);
+  for (const h of [].concat(S.hold7 || [])) {
+    const dd = h.d ?? 0.6, A0 = h.torso ? w(h.torso[0] * k, h.torso[1] * k) : h.by === "L" ? at(L, dd) : h.by === "R" ? at(R, dd) : lerpP(at(L, dd), at(R, dd), 0.5);
+    const C = [A0[0] + (h.dx ?? 0), A0[1] + (h.dy ?? 0)];
+    p7.holds.push({ ...h, C }); pts[h.pt || h.kind] = C;
+    if (h.len && (h.kind === "thermo" || h.tipPt)) pts[(h.pt || "thermo") + "Tip"] = add(C, dirv(h.rot ?? 0), -h.len / 2); // the bulb end
+  }
+  if (S.v5 && pts.pencil && !pts.pen) pts.pen = [pts.pencil[0], pts.pencil[1]]; // writeNote: the pencil point under the name the shots use
+}
+function props7(g, layer, { P, O, S, J, s }) {
+  const p7 = J.p7 || { holds: [] };
+  if (layer === "top") { for (const [i, h] of p7.holds.entries()) if (h.kind === "ticks") coughTicks7(g, h.C, h.rot ?? -2.4, s + 1500 + i * 40); return; } // over the head
+  const L7 = layer === "hand" ? "hand" : layer === "afterHands" ? "afterHands" : layer === "back" ? "back" : null;
+  if (!L7) return;
+  for (const [i, h] of p7.holds.entries()) {
+    if ((h.layer || "hand") !== L7) continue;
+    const ss = s + 1500 + i * 40;
+    switch (h.kind) {
+      case "thermo": thermo7(g, h.C, h.len ?? 100, h.rot ?? -1, ss, { reading: h.reading }); break;
+      case "thermoDigital": thermoDigital7(g, h.C, h.len ?? 70, h.rot ?? -1, ss); break;
+      case "lunchbox": lunchbox7(g, h.C, ss, { color: O.col.lunch }); break;
+      case "bowl": bowl7(g, h.C, h.w ?? 150, ss, { dry: h.dry, os: h.os }); break;
+      case "cereal": cerealBox7(g, h.C, h.rot ?? 0, ss, { pour: h.pour ? add(h.C, h.pour) : null, w: h.w, h: h.h }); break;
+      case "spoon": spoon7(g, h.C, h.rot ?? -1, ss, h.len); break;
+      case "phone": phoneBack7(g, h.C, h.rot ?? 0, ss, { case: O.col.pcase, w: h.w, h: h.h }); break;
+      case "mouse": mouse7(g, h.C, h.rot ?? 0, ss); break;
+      case "mug": mug7(g, h.C, ss, { color: O.col.mug, hs: h.hs }); break;
+      case "dryer": dryer7(g, h.C, h.rot ?? PI, ss, { on: h.on, len: h.len, color: O.col.dryer, cord: h.cord }); break;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- poses (flag v7)
+// BED poses (sitting up in bed, blanket over the lap, like flipToy): the sole line (y 500) = the mattress surface, the blanket
+//   reaches 26 px under it; extraAnchors(...).pts.seat = the pelvis (seat) height. colors.blanket = the blanket colour.
+// bedCough (2 frames = the cough jerk): a fist at the mouth, shoulders up; bedCoughTicks = the same + three cough ticks. Pair with
+//   fakeCough (eyes squeezed) / sneaky (a peek at the camera, look -1 / 1).
+const COUGH_L = (dy) => A(D + 0.3, U, "fist", { side: 1, at: "mouth", off: [-0.02, 0.2 + dy], ha: U + 0.85, tip: 0.55, hs: 1.5, elb: [-1, 1.3], stretch: true });
+const COUGH_R = (dy) => ARM6R([46, 22 - dy], PI - 0.4, "fist", { tip: 0.4, ha: PI - 0.2 });
+const TICKS7 = { kind: "ticks", by: "L", d: 0.6, dx: -62, dy: -30, rot: -2.6, pt: "ticks" };
+// bedThermo (kidBoomer): the screen-LEFT arm stretched out toward the lamp, the glass thermometer held up in the fist, its bulb end
+//   pointing screen-left (pts.thermoTip = the bulb end: put the lamp's bare bulb there; pts.thermo = the grip). Head turned to the
+//   door (screen-right). frame 0 silver low, frame 1 silver high. bedThermoEmpty = the same hands, nothing drawn (A's 3D thermometer).
+const THERMO_ARM = A(PI + 0.12, PI + 0.3, "grip", { side: 1, at: [-66, 76], ha: PI + 0.12, tip: 0.2, elb: [-1, 0.5], stretch: true });
+const thermoFrames = (draw) => [0.3, 0.92].map((rd, i) => ({ spine: 0.03, shrug: 4, head: { tilt: 0.05, dy: 2 + i * 2, turn: 0.22 }, look: i ? 0.6 : 0.9,
+  hold7: { kind: draw ? "thermo" : "anchor", by: "L", d: 0.5, dx: -24, dy: -2, rot: -0.16, len: 84, reading: rd, pt: "thermo", tipPt: true },
+  armL: THERMO_ARM, armR: ARM6R([40, 22], PI - 0.4, "relax", { tip: 0.4, ha: PI - 0.3 }) }));
+// mom62: readThermo = the glass thermometer held up at eye level (screen-right hand), head turned to it; checkBreath = bent
+//   toward screen-LEFT (the bed), the screen-left hand flat, palm down, under the kid's nose (pts.hand; frame 1 a bit lower);
+//   pointOut = stern, one arm out to screen-right pointing away (pts.point), the other fist on the hip. Mirror for the other side.
+const HIP_L = A(D + 0.5, 0.6, "fist", { side: 1, at: "hip", ha: 0.55, tip: 0.3, elb: [-1, 0.2] });
+const HIP_R = A(D - 0.5, PI - 0.6, "fist", { side: -1, at: "hip", ha: PI - 0.55, tip: 0.3, elb: [1, 0.2] });
+Object.assign(POSE_DEF, {
+  bedCough: { ...BED7, armsOver: true, frames: [
+    { spine: 0.02, shrug: 9, head: { tilt: 0.05, dy: 3 }, look: 0.1, armL: COUGH_L(0), armR: COUGH_R(0) },
+    { spine: 0.07, shrug: 12, head: { tilt: 0.12, dy: 7 }, look: 0.1, armL: COUGH_L(0.1), armR: COUGH_R(2) },
+  ] },
+  bedCoughTicks: { ...BED7, armsOver: true, frames: [
+    { spine: 0.02, shrug: 9, head: { tilt: 0.05, dy: 3 }, look: 0.1, hold7: TICKS7, armL: COUGH_L(0), armR: COUGH_R(0) },
+    { spine: 0.07, shrug: 12, head: { tilt: 0.12, dy: 7 }, look: 0.1, hold7: TICKS7, armL: COUGH_L(0.1), armR: COUGH_R(2) },
+  ] },
+  bedThermo: { ...BED7, frames: thermoFrames(true) },
+  bedThermoEmpty: { ...BED7, frames: thermoFrames(false) },
+  // coatLunch (kidBoomer 1962, outfit coat62): trudging to school, 2 walk frames to screen-right, a lunchbox in the screen-right hand (pts.lunchbox)
+  coatLunch: { ...V7, turn: 0.3, look: 0.35, eyesDown: true, legOrder: ["R", "L"], frames: [0, 2].map((wi, i) => ({ spine: 0.06, shrug: 2, head: { tilt: 0.06, turn: 0.15, dy: 5 + WALK5[wi].bob }, legL: WALK5[wi].legL, legR: WALK5[wi].legR,
+    hold7: { kind: "lunchbox", by: "R", d: 0.3, dy: 4, pt: "lunchbox" },
+    armL: A(D + 0.2, D + 0.3 - i * 0.2, "relax", { side: 1, ha: D }), armR: A(D - 0.1 - i * 0.15, D + 0.1, "grip", { side: -1, ha: D, tip: 0.2 }) })) },
+  readThermo: { ...V7, armsOver: true, frames: [0, 1].map((i) => ({ spine: -0.02, shrug: 3, head: { tilt: 0.06, turn: 0.35, dy: 1 }, look: 0.9,
+    hold7: { kind: "thermo", by: "R", d: 0.5, dy: -2, rot: -1.5 + i * 0.12, len: 100, reading: 0.97, pt: "thermo" },
+    armR: A(D - 0.3, U, "grip", { side: -1, at: [62, 142 - i * 3], ha: U + 0.1, tip: 0.2, elb: [1, 0.6] }), armL: HIP_L, ...LEGS })) },
+  checkBreath: { ...V7, frames: [0, 1].map((i) => ({ spine: -0.16 - i * 0.04, shrug: 3, head: { tilt: -0.22, turn: -0.4, dy: 4 }, look: -0.9,
+    hold7: { kind: "anchor", by: "L", d: 0.7, pt: "hand" },
+    armL: A(D + 0.2, PI - 0.5, "flat", { side: -1, at: [-86, 84 - i * 12], ha: PI + 0.05, tip: 0.2, elb: [-1, 0.6] }), armR: HIP_R, ...LEGS })) },
+  pointOut: { ...V7, frames: [0, 1].map((i) => ({ spine: -0.02, shrug: 4, head: { tilt: -0.04, turn: 0.4 }, look: 0.9,
+    hold7: { kind: "anchor", by: "R", d: 1.5, pt: "point" },
+    armR: A(D - 0.2, 0, "point", { side: -1, at: [112, 112 + i * 4], ha: 0.02 - i * 0.04, tip: 0.2, elb: [1, 0.3], stretch: true }), armL: HIP_L, ...LEGS })) },
+});
+// ---- kidX 1986 (latchkey: the house key on its string is part of kidX). standBowl: standing at the counter, frame 0 = pouring from our
+//   cereal box (screen-right hand) into the bowl held in the other hand (pts.bowl, pts.box); frame 1 = the bowl held at the chest, a
+//   spoon in it. writeNote: seated at the kitchen table (desk contract like writeHand: pts.desk = table top, pts.pen = pencil point),
+//   writing with the screen-left hand, the other flat on the paper; 2 frames = the pencil moving. Pair with concentrate.
+//   proudLean: seated, leaning back, both hands behind the head (smug).
+Object.assign(POSE_DEF, {
+  standBowl: { ...V7, frames: [
+    { armsOver: true, spine: 0.02, shrug: 4, head: { tilt: 0.12, dy: 3, turn: -0.1 }, look: -0.3, eyesDown: true,
+      hold7: [{ kind: "bowl", by: "L", d: 0.6, dx: 18, dy: -4, w: 70, dry: true, os: 7, pt: "bowl" }, { kind: "cereal", by: "R", d: 0.4, dx: -4, dy: -6, rot: -2.1, w: 40, h: 58, pour: [-46, 44], pt: "box" }],
+      armL: A(D + 0.3, -0.2, "grip", { side: 1, at: [-30, 28], ha: -0.1, tip: 0.3, elb: [-1, 0.5] }), armR: A(D - 0.4, -0.5, "grip", { side: -1, at: [74, 70], ha: PI + 0.6, tip: 0.3, elb: [1, 0.8] }), ...LEGS },
+    { spine: 0.0, shrug: 3, head: { tilt: 0.04, dy: 1 }, look: 0,
+      hold7: [{ kind: "bowl", by: "both", d: 0.5, dy: -8, w: 74, os: 12, pt: "bowl" }, { kind: "spoon", torso: [10, 74], rot: -1.2, len: 40, layer: "afterHands", pt: "spoon" }],
+      armL: A(D + 0.3, -0.3, "grip", { side: 1, at: [-28, 50], ha: 0.3, tip: 0.3, elb: [-1, 0.4] }), armR: A(D - 0.3, PI + 0.3, "grip", { side: -1, at: [28, 50], ha: PI - 0.3, tip: 0.3, elb: [1, 0.4] }), ...LEGS },
+  ] },
+  writeNote: { v3: true, v4: true, v5: true, v7: true, sit: true, prop5: "pencil", writer: "L", eyesDown: true, look: -0.3, frames: [
+    { spine: 0.03, shrug: 5, head: { tilt: -0.18, dy: 4, turn: -0.12 }, armL: WRITE_L([-40, -16], 0.15), armR: FLAT_R([44, -1]), ...SIT4 },
+    { spine: 0.03, shrug: 5, head: { tilt: -0.16, dy: 4, turn: -0.1 }, scratch: true, armL: WRITE_L([-33, -15], 0.08), armR: FLAT_R([44, -1]), ...SIT4 },
+  ] },
+  proudLean: { v3: true, v4: true, v7: true, sit: true, spine: -0.06, shrug: 6, head: { tilt: -0.1, dy: -2 }, look: 0.4,
+    armL: A(PI + 0.9, -0.6, "fist", { side: 1, at: "ear", off: [0.1, -0.35], ha: -0.4, tip: 0.1, elb: [-1, 1.1], stretch: true }),
+    armR: A(-0.9, PI + 0.6, "fist", { side: -1, at: "ear", off: [-0.1, -0.35], ha: PI + 0.4, tip: 0.1, elb: [1, 1.1], stretch: true }), ...SIT4 },
+});
+// ---- kidMill 2001 (in bed). bedDryer: our hair dryer held up at the screen-right side, aimed at his forehead (frame 0 = OFF, hair
+//   normal; frames 1-2 = ON, hair blown back, the air lines flicker); pts.dryer = the nozzle. bedDryerHide: both hands shoving the dryer down under the blanket (its back end
+//   and the cord stick out over the edge). bedWeak: slumped back against the pillow, head tipped to one side, hands limp on the
+//   blanket (fakeSick; sly for the peek at the camera).
+const DRY_L = ARM6L([-36, 26], 0.5, "relax", { tip: 0.4, ha: 0.9 });
+const DRY_R = A(D - 0.6, U, "grip", { side: -1, at: [80, 92], ha: U + 0.5, tip: 0.2, elb: [1, 0.9] });
+Object.assign(POSE_DEF, {
+  bedDryer: { ...BED7, armsOver: true, frames: [0, 1, 2].map((i) => ({ blown7: i > 0, spine: -0.05, shrug: 6, head: { tilt: i ? -0.15 - (i % 2) * 0.02 : -0.08, dy: 3, turn: 0.12 }, look: i ? 0.6 : 0.9, eyesUp: i > 0,
+    hold7: { kind: "dryer", by: "R", d: 0.2, dx: -40, dy: -30 - (i % 2), rot: PI + 0.55, len: 56, on: i, layer: "hand", pt: "dryer" },
+    armL: DRY_L, armR: DRY_R })) },
+  bedDryerHide: { ...BED7, frames: [0, 1].map((i) => ({ spine: 0.06, shrug: 9, head: { tilt: 0.1, dy: 6, turn: 0.15 }, look: 0.8,
+    hold7: { kind: "dryer", torso: [34, -12 - i * 8], rot: 2.05, len: 56, layer: "hand", pt: "dryer" },
+    armL: ARM6L([-4, 14 - i * 8], 0.3, "grip", { tip: 0.4, ha: 1.0 }), armR: ARM6R([46, 18 - i * 8], PI - 0.3, "grip", { tip: 0.4, ha: 1.9 }) })) },
+  bedWeak: { ...BED7, spine: -0.1, shrug: -2, head: { tilt: -0.26, dy: 10, turn: 0.1 }, look: 0.2,
+    armL: ARM6L([-40, 26], 0.6, "relax", { tip: 0.5, ha: 1.2 }), armR: ARM6R([44, 24], PI - 0.6, "relax", { tip: 0.5, ha: PI - 1.2 }) },
+});
+// ---- mom02 2001. doorThermo: standing, our digital thermometer held up beside the face (screen-right hand), frame 0 the other fist
+//   on the hip, frame 1 a mug in it (pts.thermo, pts.mug). feelForehead: bent toward screen-LEFT (the bed), the screen-left hand
+//   flat, palm toward the kid, at a sitting kid's forehead (frame 0) / lower, a kid lying back (frame 1); pts.hand = the palm.
+Object.assign(POSE_DEF, {
+  doorThermo: { ...V7, frames: [0, 1].map((i) => ({ spine: 0.02, shrug: 3, head: { tilt: 0.08, turn: 0.15 }, look: 0.1,
+    hold7: [{ kind: "thermoDigital", by: "R", d: 0.4, dy: -26, dx: 2, rot: -1.62, len: 64, pt: "thermo" }, ...(i ? [{ kind: "mug", by: "L", d: 0.55, dx: -6, dy: 2, hs: -1, pt: "mug" }] : [])],
+    armR: A(D - 0.3, U, "grip", { side: -1, at: [60, 132], ha: U + 0.1, tip: 0.2, elb: [1, 0.6] }),
+    armL: i ? A(D + 0.3, -0.3, "grip", { side: 1, at: [-34, 70], ha: 0.2, tip: 0.3, elb: [-1, 0.4] }) : HIP_L, ...LEGS })) },
+  feelForehead: { ...V7, frames: [0, 1].map((i) => ({ spine: -0.14 - i * 0.08, shrug: 3, head: { tilt: -0.14, turn: -0.4, dy: 4 }, look: -0.9,
+    hold7: { kind: "anchor", by: "L", d: 0.7, pt: "hand" },
+    armL: A(D + 0.2, PI - 0.3, "flat", { side: -1, at: [-76, 140 - i * 52], ha: PI - 0.25 + i * 0.25, tip: 0.2, elb: [-1, 0.3], stretch: true }), armR: HIP_R, ...LEGS })) },
+});
+// ---- kidZ 2017 (in bed). bedScroll: slouched back on the pillows, the phone held up in front of the chest in both hands, its BACK to
+//   us (the screen faces her), eyes on it; 2 frames = the thumb flick. bedShrug: the same, the phone in the screen-left hand, the
+//   other hand up, palm open ("eh"), one shoulder up, eyes still on the phone. pts.phone = the phone centre.
+Object.assign(POSE_DEF, {
+  bedScroll: { ...BED7, lit: true, eyesDown: true, frames: [0, 1].map((i) => ({ spine: -0.06, shrug: 2, head: { tilt: -0.14, dy: 7 }, look: 0.1,
+    hold7: { kind: "phone", by: "both", d: 0.4, dy: -10, rot: -0.08, w: 40, h: 72, pt: "phone" },
+    armL: ARM6L([-14, 74], -0.3, "grip", { tip: 0.4, ha: -0.5 }), armR: ARM6R([18, 74 + i * 2], PI + 0.3, "grip", { tip: 0.4, ha: PI + 0.6 - i * 0.3 }) })) },
+  bedShrug: { ...BED7, lit: true, eyesDown: true, spine: -0.08, shrug: 4, head: { tilt: -0.2, dy: 6 }, look: 0.1,
+    hold7: { kind: "phone", by: "L", d: 0.4, dx: 8, dy: -8, rot: 0.1, w: 40, h: 72, pt: "phone" },
+    armL: ARM6L([-12, 70], -0.3, "grip", { tip: 0.4, ha: -0.4 }), armR: A(D - 0.9, U - 0.4, "open", { side: 1, at: [74, 92], ha: U + 0.3, tip: 0.5, elb: [1, 0.2] }) },
+});
+// ---- mom26 2026. doorNo: in the doorway, arms crossed, 2 frames = the head shake (turned left / right); stern. callTalk: standing, arms
+//   down (D crops the head and shoulders for the call screen), 3 frames = talking mouth shapes; with aiSmile = the "too smooth" copy.
+// ---- secretary26 2026: deskMonitor (seated at the office desk: pts.desk = desk top, looking to screen-right at a monitor, hands on the
+//   desk; 2 frames = a nod), deskClick (the screen-right hand on a mouse at screen-right, pts.mouse; 2 frames = the click).
+const CROSS_L = A(D + 0.3, -0.2, "fist", { side: 1, at: [24, 56], ha: -0.25, elb: [-1, 0.25] }), CROSS_R = A(D - 0.3, PI + 0.2, "fist", { side: -1, at: [-26, 52], ha: PI + 0.25, elb: [1, 0.25] });
+Object.assign(POSE_DEF, {
+  doorNo: { ...V7, frames: [0, 1].map((i) => ({ spine: -0.02, shrug: 4, head: { tilt: i ? 0.1 : -0.1, turn: i ? 0.55 : -0.55 }, look: i ? 0.7 : -0.7,
+    armL: CROSS_L, armR: CROSS_R, legL: G(D + 0.09, D + 0.02, { dir: -1 }), legR: G(D - 0.11, D - 0.03) })) },
+  callTalk: { ...V7, frames: ["talk7a", null, "talk7b"].map((m, i) => ({ mouth7: m, // null = the expression's own mouth spine: 0.01, shrug: 2, head: { tilt: i === 2 ? 0.05 : 0.02, dy: 0 }, look: 0,
+    armL: HANG_L, armR: HANG_R, ...LEGS })) },
+  deskMonitor: { v3: true, v4: true, v7: true, sit: true, turn: 0.2, frames: [0, 1].map((i) => ({ spine: 0.02, shrug: 3, head: { tilt: 0.04 + i * 0.1, turn: 0.4, dy: i * 4 }, look: 0.9,
+    armL: FLAT_L([-36, -1]), armR: FLAT_R([30, -1]), ...SIT4 })) },
+  deskClick: { v3: true, v4: true, v7: true, sit: true, turn: 0.2, frames: [0, 1].map((i) => ({ spine: 0.03, shrug: 3, head: { tilt: 0.06, turn: 0.4, dy: 1 }, look: 0.9,
+    hold7: { kind: "mouse", by: "R", d: 0.45, dy: 2 + i, rot: 0.1, layer: "hand", pt: "mouse" },
+    armL: FLAT_L([-36, -1]), armR: A(D - 0.3, PI, "flat", { side: -1, at4: "desk", off: [62, -4 + i], ha: 0.2, tip: 0.5, elb: [1, 0.3] }), ...SIT4 })) },
+});
+const POSES7 = ["bedCough", "bedCoughTicks", "bedThermo", "bedThermoEmpty", "coatLunch", "readThermo", "checkBreath", "pointOut", "standBowl", "writeNote", "proudLean",
+  "bedDryer", "bedDryerHide", "bedWeak", "doorThermo", "feelForehead", "bedScroll", "bedShrug", "doorNo", "callTalk", "deskMonitor", "deskClick"];
+for (const p of POSES7) { EXTRA_POSES.push(p); POSE_FRAMES[p] = POSE_DEF[p].frames ? POSE_DEF[p].frames.length : 1; }
+Object.assign(POSE_FOOTPRINT, { bedCough: 0.66, bedCoughTicks: 0.66, bedThermo: 0.66, bedThermoEmpty: 0.66, coatLunch: 0.42, readThermo: 0.36, checkBreath: 0.5, pointOut: 0.4,
+  standBowl: 0.36, writeNote: 0.42, proudLean: 0.42, bedDryer: 0.66, bedDryerHide: 0.66, bedWeak: 0.66, doorThermo: 0.36, feelForehead: 0.5, bedScroll: 0.66, bedShrug: 0.66,
+  doorNo: 0.34, callTalk: 0.34, deskMonitor: 0.42, deskClick: 0.42 });
+// ==== VIDEO07 END
 
 // ================================================================ contract
 const CUR0 = { DET: 1, LW: LW0, SKIN: "#f0c6a0" };
@@ -4028,7 +4431,7 @@ export function drawExtra(g, opts = {}) {
   const id = PEOPLE[opts.id] ? opts.id : EXTRA_IDS[0], P = PEOPLE[id];
   const outfit = OUTFIT_DEF[opts.outfit] ? opts.outfit : "casual", pose = POSE_DEF[opts.pose] ? opts.pose : "stand";
   const S = poseOf(pose, opts.frame || 0), O = outfitFor(P, outfit, opts.colors);
-  const ex = EXPR[opts.expr] || EXPR.neutral, s = ((opts.seed ?? (P.seedAs ? PEOPLE[P.seedAs].idx : P.idx) + 1) * 10) | 0; // seedAs: video 04 hair variants
+  const ex0 = EXPR[opts.expr] || EXPR.neutral, ex = S.mouth7 ? { ...ex0, mouth: S.mouth7 } : ex0, s = ((opts.seed ?? (P.seedAs ? PEOPLE[P.seedAs].idx : P.idx) + 1) * 10) | 0; // seedAs: video 04 hair variants
   DET = opts.detail === 0 ? 0 : 1; LW = LW0 * (DET ? 1 : 1.18); SKIN = P.skin;
   const J = rig(P, S);
   const arms = J.arms.map((Ar, i) => ({ Ar, s: s + 400 + i * 40 })), back = arms.filter((a) => a.Ar.def.back), front = arms.filter((a) => !a.Ar.def.back);
@@ -4042,9 +4445,11 @@ export function drawExtra(g, opts = {}) {
     const v4 = S.v4 ? (layer) => props4(g, layer, { P, O, S, J, s, ex }) : null; // video 04 props by layer
     const v5 = S.v5 ? (layer) => props5(g, layer, { P, O, S, J, s, ex }) : null; // video 05 props by layer
     const v6 = S.v6 ? (layer) => props6(g, layer, { P, O, S, J, s, ex }) : null; // video 06 props by layer
+    const v7 = S.v7 ? (layer) => props7(g, layer, { P, O, S, J, s, ex }) : null; // video 07 props by layer
     if (v3) v3("back");
     if (v5) v5("back");
     if (v6) v6("back");
+    if (v7) v7("back");
     drawHairBack(g, P, O, J, s + 500);
     for (const a of back) { drawArm(g, a.Ar, P, O, J, a.s); drawHand(g, a.Ar, P, O, J, a.s + 20); }
     for (const L of order) if (L.def.back) drawLeg(g, L, P, O, J, s + 600 + L.side * 30);
@@ -4072,11 +4477,13 @@ export function drawExtra(g, opts = {}) {
     if (v4) v4("hand");
     if (v5) v5("hand");
     if (v6) v6("hand");
+    if (v7) v7("hand");
     for (const a of front) drawHand(g, a.Ar, P, O, J, a.s + 20);
     if (v3) v3("afterHands");
     if (v4) v4("afterHands");
     if (v5) v5("afterHands");
     if (v6) v6("afterHands");
+    if (v7) v7("afterHands");
     if (S.prop === "tablet") { // held from behind: the tablet covers the fingers, the thumbs come over its top edge
       const tx = (J.arms[0].wr[0] + R.wr[0]) / 2, ty = (J.arms[0].wr[1] + R.wr[1]) / 2 + 2;
       tablet(g, tx, ty, s + 830);
@@ -4087,6 +4494,7 @@ export function drawExtra(g, opts = {}) {
     if (v4) v4("top");
     if (v5) v5("top");
     if (v6) v6("top");
+    if (v7) v7("top");
   } finally {
     g.restore();
     DET = CUR0.DET; LW = CUR0.LW; SKIN = CUR0.SKIN;

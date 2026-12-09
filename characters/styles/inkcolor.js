@@ -1124,6 +1124,7 @@ const ALPHA = {
     fill(g, P, COL.alpha.hair); shade(g, P, { color: COL.alpha.hair, s: 6 });
     ink(g, P, { w: LW * 0.7, seed: s + 7 });
     brush(g, [[H.x - 4, H.y - H.b - 4], [H.x + 6, H.y - H.b - 18], [H.x + 16, H.y - H.b - 14]], 4.2, s + 8, [0.2, 0.7]);
+    if (CUR.bedhead) bedhead7(g, H, s); // video 07: opts.bedhead
   },
   over(g, X, s, shock) { // blush, freckles + round cheek lines
     const { H, fx, ey } = X, r = rng(s + 300);
@@ -3123,6 +3124,175 @@ Object.assign(BOOM.poses, {
   },
 });
 
+// ==== VIDEO07 BEGIN
+// ================================================================ video 07 poses ("How did every generation fake being sick?")
+// Alpha (2026, sitting up in bed, a blanket over the lap; pajamas = colors { top, pants }, blanket = colors.blanket; headphones
+//   default "off"; opts.bedhead = true messes the hair up). seatY 500 = the mattress surface (the blanket reaches 26 px under it).
+//   bedCough / bedCoughB   the screen-left fist up at the mouth, a big theatrical cough (B: head dipped, shoulders up, cough ticks)
+//   bedLaptop / bedLaptopB hands on the keys of a laptop on his lap (the laptop is 3D: put its keyboard centre on anchor keys);
+//                          B = the other fingers lifted (swap every 3-4 frames = typing). bedLaptopUp = hands sprung up off the keys
+//   bedWave / bedWaveB     a weak little wave (screen-right hand at shoulder height), the other hand on the keys
+//   anchors: keys, head, handL, handR (cell px). Expressions added: mischievous, sneaky, fakeCough, despair (any person).
+// Gen X (x) as the 2017 mom (home clothes = colors { top: robe, tee, pants, shoe, sole }):
+//   doorMug        standing in a doorway, a coffee mug held at the chest (screen-left hand), the other fist on the hip (deadpan)
+//   shrugMug       a shrug with the mug: shoulders up, the other palm turned up ("okay"; use with meh)
+//   walk / walkB   stepping off toward screen-left (2 frames: stride / passing), the mug in hand, head turned away to screen-left
+//   anchors: mug (the mug's mouth). Expression added: meh.
+// All new: existing drawings are untouched (hash-checked).
+Object.assign(EXPR, {
+  mischievous: { eyes: "half", brow: { near: [12, 1], far: [-1.5, -3.6] }, arch: 3.8, mouth: "grin", jaw: 0.12 },   // an idea: lids low, one brow up, a toothy grin
+  sneaky: { eyes: "side", brow: { near: [8, 0.6], far: [-1, -2.6] }, arch: 2.8, mouth: "smirk" },                   // the side-eye peek at the camera (opts.look)
+  fakeCough: { eyes: "shut", brow: [[3, 4], [3.5, 3.6]], arch: 0.8, mouth: "puff", puff: 0.7 },                     // eyes squeezed shut, cheeks puffed
+  despair: { eyes: "droop", brow: [[8, 8], [9, 7.5]], arch: 0.6, mouth: "pout", welling: true },                     // dead inside: brows up in the middle, lids down, lip out
+  meh: { eyes: "flat", brow: [[6, 2.6], [7, 2.2]], arch: 1.2, mouth: "wavy" },                                       // "okay...": a shrug face
+});
+EXPRS_ALL.push("mischievous", "sneaky", "fakeCough", "despair", "meh");
+EXPRS.alpha.push("mischievous", "sneaky", "fakeCough", "despair"); EXPRS.x.push("meh");
+
+/** bedhead (Alpha, opts.bedhead): flattened on one side, tufts sticking out on the other and on the crown */
+function bedhead7(g, H, s) {
+  const tufts = [[-0.72, -0.78, -2.3, 16], [-0.4, -0.98, -1.9, 19], [0.05, -1.06, -1.5, 15], [0.55, -0.92, -1.1, 17], [0.92, -0.5, -0.5, 13]];
+  for (const [i, [u, v, a, L]] of tufts.entries()) {
+    const x = H.x + u * H.a, y = H.y + v * H.b, d = [Math.cos(a), Math.sin(a)], n = [-d[1], d[0]];
+    const P = shp([[x - n[0] * 7, y - n[1] * 7], [x + d[0] * L * 0.6 - n[0] * 3, y + d[1] * L * 0.6 - n[1] * 3], [x + d[0] * L, y + d[1] * L], [x + d[0] * L * 0.55 + n[0] * 2, y + d[1] * L * 0.55 + n[1] * 2], [x + n[0] * 7, y + n[1] * 7]], s + 70 + i, 0.3);
+    fill(g, P, COL.alpha.hair); ink(g, P, { w: LW * 0.5, seed: s + 80 + i, pieces: 1, k: 0.5 });
+  }
+  brush(g, [[H.x - H.a * 0.3, H.y - H.b * 0.62], [H.x + H.a * 0.1, H.y - H.b * 0.78]], 1.6, s + 90, [0.3, 0.4]);
+}
+
+/** three short straight ticks fanned out from C along a0 (a cough / a jolt) */
+function burst7(g, C, a0, s, r0 = 28) {
+  for (const [i, da] of [-0.5, 0, 0.5].entries()) { const u = [Math.cos(a0 + da), Math.sin(a0 + da)]; brush(g, [[C[0] + u[0] * r0, C[1] + u[1] * r0], [C[0] + u[0] * (r0 + (i === 1 ? 13 : 10)), C[1] + u[1] * (r0 + (i === 1 ? 13 : 10))]], 2.6, s + i, [0.1, 0.7]); }
+}
+// ---- Alpha in bed
+const ALPHA_BED7 = { pivot: [150, 478], tilt: -0.02, shift: [0, 50] }; // the torso dropped onto the mattress (local y 437 = the seat)
+const ALPHA_BLANKET7 = "#6f7fc0";
+/** the blanket over the lap (torso-local coords; its lower edge 26 px under the mattress line) */
+function alphaBlanket7(g, s) {
+  const c = COL.alpha.blanket || ALPHA_BLANKET7;
+  const B = shp([[38, 478], [40, 450], [62, 424], [100, 410], [150, 406], [200, 410], [238, 424], [260, 450], [262, 478]], s, 0.9);
+  garment(g, B, c, s, { wash: true, w: LW * 0.8 });
+  g.save(); trace(g, B); g.clip();
+  for (let i = 0; i < 6; i++) brush(g, [[52 + i * 40, 414], [58 + i * 40, 478]], 5, s + 5 + i, [0.05, 0.05], { color: mix(c, PAPER, 0.28), jit: 0.1 });
+  g.restore();
+  brush(g, [[92, 446], [150, 456], [206, 444]], 1.6, s + 20, [0.3, 0.3], { color: mix(c, INK, 0.5) });
+}
+const A7_KEYS = [150, 412];
+function alphaBed7(kind, k) {
+  const cough = kind === "cough", up = kind === "up", wave = kind === "wave";
+  const H = cough ? (k ? { y: 296, rot: 0.24, turn: 0.18 } : { y: 289, rot: 0.1, turn: 0.2 }) : up ? { y: 285, rot: 0.06 } : wave ? { y: 292, rot: 0.2 } : { y: 293, rot: 0.08 };
+  const [hx, hy, ang] = k ? [222, 352, -0.7] : [218, 342, -Math.PI / 2 + 0.55]; // the weak wave: palm up / flopped over
+  const wcx = hx + Math.cos(ang) * 8, wcy = hy + Math.sin(ang) * 8;
+  const fist = cough ? (k ? [150, 343] : [152, 336]) : null; // the wrist of the cough fist
+  const anchors = { keys: A7_KEYS, head: [158, H.y] };
+  if (cough) Object.assign(anchors, { fist: [fist[0] + 6, fist[1] - 7], handR: [184, 414] });
+  else if (up) Object.assign(anchors, { handL: [96, 366], handR: [206, 364] });
+  else if (wave) Object.assign(anchors, { hand: [wcx, wcy], handL: [127, 404] });
+  else Object.assign(anchors, { handL: [127, 404], handR: [174, 403] });
+  return {
+    pose: ALPHA_BED7, seatY: 500, H, phones: "off", look: cough ? 0.1 : wave ? 0 : 0.05, down: cough || up ? 0 : wave ? 0.2 : 0.55, anchors,
+    legs() {},
+    top(g, s) {
+      const A = COL.alpha.top, sh = cough ? (k ? 11 : 7) : up ? 7 : 3;
+      this.torso(g, s, sh);
+      alphaBlanket7(g, s + 90);
+      if (cough) { // the other arm resting on the blanket
+        limb(g, [[184, 364 - sh], [204, 392], [186, 410]], [22, 20, 18], { color: A, wash: true, seed: s + 18 });
+        hand(g, 184, 413, Math.PI - 0.4, 13, s + 25, { kind: "relax", side: 1 });
+      } else if (up) {
+        limb(g, [[117, 360], [92, 396], [99, 374]], [22, 20, 18], { color: A, wash: true, seed: s + 17 });
+        limb(g, [[184, 358], [210, 394], [203, 372]], [22, 20, 18], { color: A, wash: true, seed: s + 18 });
+        bigHand(g, 99, 375, -Math.PI / 2 - 0.4, 13.5, s + 30, { side: 1 });
+        bigHand(g, 203, 373, -Math.PI / 2 + 0.4, 13.5, s + 40, { side: -1 });
+        speed(g, 95, 378, -Math.PI / 2 - 0.3, s + 50, 3, 9); speed(g, 207, 376, -Math.PI / 2 + 0.3, s + 55, 3, 9);
+      } else {
+        limb(g, [[117, 364], [100, 391], [116, 397]], [22, 20, 18], { color: A, wash: true, seed: s + 17 });
+        flatHand(g, 127, 400, 1, 13.5, s + 30, { lift: k ? [0.35, 0.6, 0.25, 0.55] : [0.55, 0.3, 0.6, 0.4], tilt: 0.08 });
+        if (wave) {
+          limb(g, [[184, 362], [214, 384], [hx, hy]], [22, 20, 18], { color: A, wash: true, seed: s + 18 });
+          bigHand(g, hx, hy + 1, ang, 13, s + 44, { side: -1 });
+        } else {
+          limb(g, [[184, 362], [201, 389], [185, 396]], [22, 20, 18], { color: A, wash: true, seed: s + 18 });
+          flatHand(g, 174, 399, -1, 13.5, s + 40, { lift: k ? [0.55, 0.3, 0.6, 0.4] : [0.35, 0.6, 0.25, 0.55], tilt: 0.08 });
+        }
+      }
+    },
+    after(g, s) {
+      if (cough) { // the fist up at the mouth (over the chin), the elbow down at his side
+        const A = COL.alpha.top, sh = k ? 11 : 7;
+        limb(g, [[117, 366 - sh], [98, 394 - sh * 0.5], [fist[0] - 6, fist[1] + 8]], [22, 20, 18], { color: A, wash: true, seed: s + 17 });
+        hand(g, fist[0], fist[1], -0.85, 21, s + 30, { kind: "fist", side: -1 });
+        if (k) for (const [j, a0] of [-0.35, Math.PI + 0.35].entries()) burst7(g, [fist[0] + 6, fist[1] - 8], a0, s + 40 + j * 5, j ? 24 : 30); // the cough burst
+      }
+      if (wave) { ticks(g, wcx, wcy - 2, 22, ang - 1.1, s + 80, 1, 1.9); }
+    },
+  };
+}
+Object.assign(ALPHA.poses, {
+  bedCough: alphaBed7("cough", 0),
+  bedCoughB: alphaBed7("cough", 1),
+  bedLaptop: alphaBed7("laptop", 0),
+  bedLaptopB: alphaBed7("laptop", 1),
+  bedLaptopUp: alphaBed7("up", 0),
+  bedWave: alphaBed7("wave", 0),
+  bedWaveB: alphaBed7("wave", 1),
+});
+
+// ---- Gen X as the 2017 mom
+const X_COFFEE7 = { color: "#e9e3d6", drink: COFFEE, hs: -1 };
+/** passing position (world): the legs together under her, stepping off toward screen-left, the back heel up */
+function xPassLegs7(g, s) {
+  const bo = { len: 30, h: 15, kind: "boot", color: COL.x.shoe, sole: COL.x.sole };
+  shoe(g, 160, -1, { ...bo, seed: s + 2, tip: -0.25 });
+  shoe(g, 116, -1, { ...bo, seed: s + 1 });
+  pants(g, [[130, 330], [122, 404], [118, 470]], [[168, 323], [166, 404], [160, 462]], [32, 23, 19], [32, 23, 19], { color: COL.x.pants, seed: s + 3, crotchY: 352 });
+}
+Object.assign(GENX.poses, {
+  doorMug: { // in the doorway, the mug at the chest in the screen-left hand, the other fist on the hip
+    anchors: { mug: [134, 262] },
+    top(g, s) {
+      const A = COL.x.top;
+      this.torso(g, s);
+      limb(g, [[192, 246], [220, 290], [186, 326]], [26, 22, 20], { color: A, wash: true, seed: s + 13 });
+      hand(g, 186, 328, Math.PI * 0.82, 13, s + 14, { kind: "fist", side: 1 });
+      limb(g, [[101, 248], [90, 296], [120, 292]], [26, 22, 19], { color: A, wash: true, seed: s + 11 });
+      mug(g, 134, 276, 0.02, s + 30, X_COFFEE7);
+      hand(g, 122, 290, -0.25, 13, s + 12, { kind: "grip", side: -1 });
+    },
+  },
+  shrugMug: { // "okay": shoulders up, the mug held out a little, the other palm turned up
+    H: { y: 172, rot: 0.06 }, anchors: { mug: [118, 264], palm: [246, 282] },
+    top(g, s) {
+      const A = COL.x.top;
+      this.torso(g, s, 9);
+      arm(g, [[192, 238], [226, 280], [246, 282]], [26, 22, 20], A, s + 13, { kind: "open", side: -1, ang: -0.45, s: 14 });
+      limb(g, [[101, 240], [80, 290], [104, 294]], [26, 22, 19], { color: A, wash: true, seed: s + 11 });
+      mug(g, 118, 278, -0.04, s + 30, { ...X_COFFEE7, steam: false });
+      hand(g, 106, 292, -0.25, 13, s + 12, { kind: "grip", side: -1 });
+    },
+  },
+  walk: xWalk7(0),
+  walkB: xWalk7(1),
+});
+/** walking off to screen-left with the mug (k 0 = stride, 1 = passing) */
+function xWalk7(k) {
+  return {
+    pose: X_WALK, H: { turn: -0.7, rot: -0.02 }, look: -0.6, down: 0.25,
+    anchors: { mug: [76, 270] },
+    legs(g, s) { if (k) xPassLegs7(g, s); else xStrideLegs(g, s); },
+    top(g, s) {
+      const A = COL.x.top;
+      this.torso(g, s, 1);
+      limb(g, [[192, 246], [210, 292], k ? [204, 330] : [222, 326]], [26, 22, 20], { color: A, wash: true, seed: s + 13 }); // the free arm swinging back
+      hand(g, k ? 204 : 222, k ? 332 : 328, Math.PI / 2 - (k ? 0.1 : 0.4), 13, s + 14, { kind: "relax", side: 1 });
+      limb(g, [[101, 248], [84, 292], [64, 286]], [26, 22, 19], { color: A, wash: true, seed: s + 11 });
+      mug(g, 76, 284 + k, 0.0, s + 30, { ...X_COFFEE7, steam: false });
+      hand(g, 66, 296, -0.2, 13, s + 12, { kind: "grip", side: -1 });
+    },
+  };
+}
+// ==== VIDEO07 END
+
 const CHAR = { alpha: ALPHA, z: ZED, millennial: MILL, x: GENX, boomer: BOOM };
 
 /** the person for one call: the base person plus the pose overrides (pose frame, head position, legs / top / after) */
@@ -3185,6 +3355,7 @@ export function drawCharacter(g, gen, opts = {}) {
   CUR.phones = String(opts?.headphones ?? C.phones ?? "head");
   CUR.glasses = (opts?.smartGlasses ?? C.glasses) ? 1 : 0; CUR.led = clamp01(Number(opts?.glassesLight ?? 1) || 0);
   CUR.quiver = Number(opts?.quiver) || 0;
+  if (opts?.bedhead) CUR.bedhead = true; // video 07: messy morning hair (Alpha)
   const col0 = COL[id];
   if (colors && typeof colors === "object") COL[id] = { ...col0, ...colors };
   try {
