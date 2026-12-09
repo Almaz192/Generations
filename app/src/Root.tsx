@@ -32,6 +32,8 @@ import { PropsTest, PROPS_TEST_FRAMES } from "./videos/gen04/tests/PropsTest";
 import { Gen04, Gen04Captions, GEN04_FRAMES } from "./videos/gen04/Gen04";
 import { Gen05, Gen05Captions, GEN05_FRAMES } from "./videos/gen05/Gen05";
 import { Gen06, Gen06Captions, GEN06_FRAMES } from "./videos/gen06/Gen06";
+import { Gen07, Gen07Captions, GEN07_FRAMES } from "./videos/gen07/Gen07";
+import { Gen08, Gen08Captions, GEN08_FRAMES } from "./videos/gen08/Gen08";
 
 const SetupCheck: React.FC = () => <AbsoluteFill style={{ backgroundColor: "#f5eddc" }} />;
 
@@ -73,5 +75,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Gen05Captions" component={Gen05Captions} durationInFrames={GEN05_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Gen06" component={Gen06} durationInFrames={GEN06_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ text: true, voice: true }} />
     <Composition id="Gen06Captions" component={Gen06Captions} durationInFrames={GEN06_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Gen07" component={Gen07} durationInFrames={GEN07_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ text: true, voice: true }} />
+    <Composition id="Gen07Captions" component={Gen07Captions} durationInFrames={GEN07_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Gen08" component={Gen08} durationInFrames={GEN08_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ text: true, voice: true }} />
+    <Composition id="Gen08Captions" component={Gen08Captions} durationInFrames={GEN08_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
