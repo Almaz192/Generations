@@ -3,5 +3,5 @@ import type { Shot } from "../../../engine/Stage";
 import { B } from "../timeline";
 import { placeholderShot } from "./common";
 export const actFin = (): Shot[] => [
-  placeholderShot("s16", B.s16, B.end, "s16 Grandpa -> 1962 loop"),
+  placeholderShot("s16", B.s16, B.end, "s16 her dad: what does it mean"),
 ];

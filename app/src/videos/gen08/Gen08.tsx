@@ -8,7 +8,7 @@ import { Shots, Shot } from "../../engine/Stage";
 import { TOTAL } from "./timeline";
 import { actHook } from "./acts/hook";
 import { act62 } from "./acts/a62";
-import { act62k } from "./acts/a62k";
+import { act62l } from "./acts/a62l";
 import { act86 } from "./acts/a86";
 import { act02 } from "./acts/a02";
 import { act17 } from "./acts/a17";
@@ -18,7 +18,7 @@ import { Gen08Text } from "./Captions";
 
 export const GEN08_FRAMES = TOTAL;
 
-export const SHOTS8: Shot[] = [...actHook(), ...act62(), ...act62k(), ...act86(), ...act02(), ...act17(), ...act26(), ...actFin()].sort((a, b) => a.from - b.from);
+export const SHOTS8: Shot[] = [...actHook(), ...act62(), ...act62l(), ...act86(), ...act02(), ...act17(), ...act26(), ...actFin()].sort((a, b) => a.from - b.from);
 
 SHOTS8.forEach((s, i) => {
   const prev = i ? SHOTS8[i - 1].to : 0;

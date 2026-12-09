@@ -2,6 +2,6 @@
 import type { Shot } from "../../../engine/Stage";
 import { B } from "../timeline";
 import { placeholderShot } from "./common";
-export const act62k = (): Shot[] => [
-  placeholderShot("s3", B.s3, B.s4, "s3 her dad picks up"),
+export const act62l = (): Shot[] => [
+  placeholderShot("s4", B.s4, B.s5, "s4 baseball for an hour"),
 ];

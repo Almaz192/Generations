@@ -1,45 +1,48 @@
-# 08 — «How did every generation ask their crush out?» — сценарий v1 (2026-12-10)
+# 08 — «How did every generation ask their crush out?» — сценарий v2 (2026-12-10)
 
-Питч v1 (`PITCH.md`). Владелец (через менеджера, 2026-12-10): не ждать выбора хука, выбрать самому и идти до черновика 1.
-Хук — вариант 1, один вопрос без второй фразы (формат ролика 06). ~150 слов.
+v1 (дозвон бумера / микстейп / AIM / промпоузал / iPad) заменён по выбору владельца из `VARIANTS.md`: **B1 X1 M1 Z3**,
+Gen Alpha — по его идее: подарок-питомец в Roblox + брейнрот-признание; поворот — сработал только самый глупый способ.
+Хук — один вопрос. Сквозная нить: родитель (папа открывает дверь, мама берёт трубку, мама обрывает интернет, папа не
+понимает финальное сообщение). У «спрашивающих» пол как у нашего состава: бумер → her, Gen X → his, миллениал, Gen Z → his,
+Alpha → her. ~160 слов.
 
 ## Текст диктора
 ```
 How did every generation ask their crush out?
-In 1962, Boomers called her house, on the one phone the whole family shared. Her dad picked up. So most of them just hung up.
-Gen X made a mixtape: love songs taped off the radio, one at a time, all night. And the DJ talked over every single intro.
+In 1962, Boomers asked in person. He walked to her house and knocked. Her dad opened the door. They talked about baseball for an hour. He never saw her.
+Gen X called his house, and stretched the phone cord into the closet so nobody could hear. His mom picked up. So they hung up.
 Millennials typed it on AIM, a chat app on the family computer. Back then, the internet ran on the phone line. Then Mom picked up the phone... and the internet died.
-Gen Z did a promposal: she asked him to prom with a giant sign, while the whole school filmed. She posted it. And the first comment was from her mom.
-Gen Alpha doesn't have a phone yet. So he video-called her on Mom's iPad, with a speech written by AI. Sixty years of new technology... and her dad still picked up.
-So he hung up. Just like Grandpa.
+Gen Z slid into his DMs: hey. He left her on read for three days. Then he replied: lol.
+Gen Alpha gifted her a rare pet in Roblox, and typed: You're so skibidi. Stop fanum taxing my heart. Will you be my sigma?
+And somehow... it worked.
+Her dad is still trying to figure out what it means.
 ```
 
 ## SEE (что видно на каждую фразу)
 | # | Фраза | SEE |
 |---|---|---|
-| 1 | How did every generation ask their crush out? | Первый кадр: рука папы 1962 снимает звонящую трубку настенного телефона (петля к финалу). Волна эпох: пятеро подростков с «инструментом» признания (трубка, кассета, клавиатура, плакат, iPad). |
-| 2 | In 1962, Boomers called her house, on the one phone the whole family shared. | 1962: мальчик-бумер в прихожей у настенного дискового телефона на шнуре, крутит диск, потеет; на фоне семья. |
-| 3 | Her dad picked up. | Дом девочки: суровый папа в кресле с газетой снимает трубку. |
-| 4 | So most of them just hung up. | Мальчик в панике бросает трубку на рычаг; облегчение/ужас. |
-| 5 | Gen X made a mixtape: love songs taped off the radio, one at a time, all night. | 1986: девочка Gen X у бумбокса в своей комнате ночью, палец на REC, ждёт песню; гора кассет, будильник 2 AM. |
-| 6 | And the DJ talked over every single intro. | Из динамиков — голос ди-джея (синт-болтовня, без слов), она в отчаянии; дарит кассету мальчику — он слушает в плеере. |
-| 7 | Millennials typed it on AIM, a chat app on the family computer. | 2002: подросток-миллениал за пузатым монитором в гостиной, своя иконка чата (без логотипа), печатает «do u want to go out sometime?». |
-| 8 | Back then, the internet ran on the phone line. | Провод от компьютера к телефонной розетке, модем мигает. |
-| 9 | Then Mom picked up the phone... and the internet died. | Мама на кухне снимает трубку; на экране «Connection lost», сообщение не ушло; парень в отчаянии. |
-| 10 | Gen Z did a promposal: she asked him to prom with a giant sign, while the whole school filmed. | 2017: школьный коридор, девушка Gen Z с огромным плакатом «PROM?» и шариками перед парнем; вокруг толпа с телефонами. |
-| 11 | She posted it. And the first comment was from her mom. | Экран телефона: своя соцсеть, пост с видео, первый комментарий «So proud of you sweetie!! ❤️❤️» от мамы (наша Gen X); Gen Z — кринж. |
-| 12 | Gen Alpha doesn't have a phone yet. | 2026: Alpha на кухне, пустые руки / только смарт-часы, мама с телефоном рядом. |
-| 13 | So he video-called her on Mom's iPad, with a speech written by AI. | Alpha с планшетом мамы, на экране шпаргалка-речь от ИИ; гудки видеозвонка. |
-| 14 | Sixty years of new technology... and her dad still picked up. | На экране планшета вместо девочки — лицо её папы крупно; Alpha в шоке. |
-| 15 | So he hung up. Just like Grandpa. | Alpha захлопывает обложку планшета — тем же жестом, что бумер в 1962; рядом дед-бумер кивает с пониманием. Последний кадр = первый (телефон 1962). |
+| 1 | How did every generation ask their crush out? | Волна эпох у одной входной двери / одного дома: подросток каждого поколения со своим «способом» (букет у двери 1962, телефон с длинным шнуром 1986, бежевый ПК 2002, смартфон 2017, планшет с блочной игрой 2026). Заголовок сверху. |
+| 2 | In 1962, Boomers asked in person. He walked to her house and knocked. | 1962: пригород, бумер-подросток в выглаженной рубашке с букетиком идёт к её крыльцу, стучит; нервничает. |
+| 3 | Her dad opened the door. | Дверь открывает её папа (суровый, газета в руке). Мальчик замирает. |
+| 4 | They talked about baseball for an hour. He never saw her. | Гостиная 1962: папа и мальчик в креслах, по ТВ бейсбол, часы прокручивают час; в окне/на лестнице девочка машет — он её не видит; мальчик уходит с увядшим букетом. |
+| 5 | Gen X called his house, and stretched the phone cord into the closet so nobody could hear. | 1986: кухня, настенный телефон; девочка-подросток Gen X тянет длинный витой шнур через коридор в чулан, сидит в темноте среди пальто. |
+| 6 | His mom picked up. So they hung up. | Его мама (у себя на кухне) снимает трубку; Gen X в ужасе бросает трубку. |
+| 7 | Millennials typed it on AIM, a chat app on the family computer. | 2002: подросток-миллениал за бежевым монитором в гостиной, свой чат, печатает «do u wanna go out sometime?». |
+| 8 | Back then, the internet ran on the phone line. | Провод от компьютера к модему и телефонной розетке, модем мигает. |
+| 9 | Then Mom picked up the phone... and the internet died. | Мама на кухне снимает трубку; экран «Connection lost»; отчаяние. |
+| 10 | Gen Z slid into his DMs: hey. | 2017: Gen Z в кровати с телефоном, своя соцсеть, отправляет «hey». |
+| 11 | He left her on read for three days. | Экран «Seen»; календарь/день-ночь за окном трижды; она проверяет телефон. |
+| 12 | Then he replied: lol. | Пинг: «lol». Её лицо — каменное. |
+| 13 | Gen Alpha gifted her a rare pet in Roblox | 2026: Alpha с планшетом, своя блочная игра (не Roblox по виду, без логотипа): его аватар дарит её аватару светящегося редкого питомца. |
+| 14 | and typed: You're so skibidi. Stop fanum taxing my heart. Will you be my sigma? | Чат игры: строчки появляются по словам; Alpha уверенно печатает. |
+| 15 | And somehow... it worked. | Ответ «YES ❤️» + сердечки; Alpha празднует. |
+| 16 | Her dad is still trying to figure out what it means. | Её папа с её планшетом/телефоном, в очках, ищет в поиске «what does skibidi mean», полная растерянность. Рифма с папой 1962 у двери (первый акт). |
 
 ## Факты и источники
-- AIM (AOL Instant Messenger, 1997–2017) — главный чат подростков начала 2000-х; в 2002 большинство домов США выходили в
-  интернет по dial-up через телефонную линию, и снятая трубка обрывала соединение.
-  https://en.wikipedia.org/wiki/AIM_(software) , https://www.pewresearch.org/internet/2003/04/16/the-ever-shifting-internet-population/
-- Микстейпы 1980-х записывали с радио на кассету; ди-джеи часто говорили поверх вступления песни — классическая жалоба.
-  https://en.wikipedia.org/wiki/Mixtape
-- Промпоузалы — тренд американских старшеклассников 2010-х, обычно с плакатом и съёмкой для соцсетей.
-  https://en.wikipedia.org/wiki/Promposal
-- Средний возраст первого смартфона у детей США ~11–12 лет; в 10 у многих телефона ещё нет (Common Sense Media 2019).
-- Бренды (AIM, iPad) только голосом; на экране свои приложения без логотипов.
+- Знакомство с отцом девушки и «разговор у двери» — норма свиданий 1950–60-х в США.
+- Шнур телефона в чулан ради приватности — общеизвестная деталь 80-х (стационарный телефон на кухне, витой шнур).
+- AIM (1997–2017), dial-up по телефонной линии: снятая трубка обрывала соединение. https://en.wikipedia.org/wiki/AIM_(software)
+- DM, «left on read», «lol» — бытовые реалии Gen Z.
+- Питомцы в Roblox (напр. Adopt Me!) — их дарят друг другу; «skibidi», «fanum tax», «sigma», «rizz» — сленг Gen Alpha 2023–2026.
+- Бренды (AIM, Roblox) только голосом; на экране свои приложения и своя блочная игра без логотипов.
+- Владелец ранее просил не злоупотреблять Robux; здесь — подарок-питомец по прямой идее владельца, без Robux.

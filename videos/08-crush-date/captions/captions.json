@@ -6,267 +6,277 @@
   {
    "text": "In 1962,",
    "f0": 81,
-   "f1": 104
+   "f1": 106
   },
   {
-   "text": "Boomers called",
+   "text": "Boomers asked",
    "f0": 121,
-   "f1": 141
+   "f1": 145
   },
   {
-   "text": "her house,",
-   "f0": 141,
-   "f1": 157
+   "text": "in person",
+   "f0": 145,
+   "f1": 162
   },
   {
-   "text": "on the one phone",
-   "f0": 157,
-   "f1": 189
+   "text": "He walked",
+   "f0": 176,
+   "f1": 183
   },
   {
-   "text": "the whole family",
-   "f0": 189,
-   "f1": 213
+   "text": "to her house",
+   "f0": 183,
+   "f1": 201
   },
   {
-   "text": "shared",
-   "f0": 213,
-   "f1": 238
+   "text": "and knocked",
+   "f0": 201,
+   "f1": 219
   },
   {
    "text": "Her dad",
-   "f0": 238,
-   "f1": 246
+   "f0": 231,
+   "f1": 240
   },
   {
-   "text": "picked up",
-   "f0": 246,
-   "f1": 268
+   "text": "opened the door",
+   "f0": 240,
+   "f1": 270
   },
   {
-   "text": "So most of them",
-   "f0": 268,
-   "f1": 295
+   "text": "They talked",
+   "f0": 270,
+   "f1": 276
   },
   {
-   "text": "just hung up",
-   "f0": 295,
-   "f1": 327
+   "text": "about baseball",
+   "f0": 276,
+   "f1": 292
+  },
+  {
+   "text": "for an hour",
+   "f0": 292,
+   "f1": 334
+  },
+  {
+   "text": "He never saw her",
+   "f0": 334,
+   "f1": 370
   },
   {
    "text": "Gen X",
-   "f0": 327,
-   "f1": 337
+   "f0": 370,
+   "f1": 382
   },
   {
-   "text": "made a mixtape:",
-   "f0": 337,
-   "f1": 362
+   "text": "called his house,",
+   "f0": 382,
+   "f1": 409
   },
   {
-   "text": "love songs",
-   "f0": 381,
-   "f1": 388
+   "text": "and stretched",
+   "f0": 409,
+   "f1": 427
   },
   {
-   "text": "taped off the radio,",
-   "f0": 388,
-   "f1": 423
+   "text": "the phone cord",
+   "f0": 427,
+   "f1": 448
   },
   {
-   "text": "one at a time,",
-   "f0": 423,
-   "f1": 456
+   "text": "into the closet",
+   "f0": 448,
+   "f1": 471
   },
   {
-   "text": "all night",
-   "f0": 456,
-   "f1": 479
+   "text": "so nobody could hear",
+   "f0": 471,
+   "f1": 520
   },
   {
-   "text": "And the DJ",
-   "f0": 508,
-   "f1": 517
+   "text": "His mom picked up",
+   "f0": 520,
+   "f1": 552
   },
   {
-   "text": "talked over",
-   "f0": 517,
-   "f1": 541
-  },
-  {
-   "text": "every single intro",
-   "f0": 541,
-   "f1": 584
+   "text": "So they hung up",
+   "f0": 552,
+   "f1": 586
   },
   {
    "text": "Millennials",
    "f0": 603,
-   "f1": 603
+   "f1": 605
   },
   {
    "text": "typed it on AIM,",
-   "f0": 603,
-   "f1": 646
+   "f0": 605,
+   "f1": 645
   },
   {
    "text": "a chat app on",
-   "f0": 646,
-   "f1": 670
+   "f0": 645,
+   "f1": 668
   },
   {
    "text": "the family computer",
-   "f0": 670,
-   "f1": 692
+   "f0": 668,
+   "f1": 690
   },
   {
    "text": "Back then,",
-   "f0": 705,
-   "f1": 723
+   "f0": 702,
+   "f1": 721
   },
   {
    "text": "the internet",
-   "f0": 723,
-   "f1": 731
+   "f0": 721,
+   "f1": 730
   },
   {
    "text": "ran on the phone line",
-   "f0": 731,
-   "f1": 765
+   "f0": 730,
+   "f1": 774
   },
   {
    "text": "Then Mom",
-   "f0": 777,
-   "f1": 792
+   "f0": 774,
+   "f1": 790
   },
   {
    "text": "picked up the phone",
-   "f0": 792,
-   "f1": 816
+   "f0": 790,
+   "f1": 813
   },
   {
    "text": "and the internet",
-   "f0": 816,
-   "f1": 847
+   "f0": 813,
+   "f1": 841
   },
   {
    "text": "died",
-   "f0": 847,
-   "f1": 861
+   "f0": 841,
+   "f1": 856
   },
   {
    "text": "Gen Z",
-   "f0": 873,
-   "f1": 890
+   "f0": 880,
+   "f1": 895
   },
   {
-   "text": "did a promposal:",
-   "f0": 890,
-   "f1": 926
+   "text": "slid into his DMs:",
+   "f0": 895,
+   "f1": 935
   },
   {
-   "text": "she asked him",
-   "f0": 938,
-   "f1": 952
+   "text": "hey",
+   "f0": 951,
+   "f1": 961
   },
   {
-   "text": "to prom",
-   "f0": 952,
-   "f1": 963
+   "text": "He left her",
+   "f0": 961,
+   "f1": 976
   },
   {
-   "text": "with a giant sign,",
-   "f0": 963,
-   "f1": 996
+   "text": "on read",
+   "f0": 976,
+   "f1": 987
   },
   {
-   "text": "while the whole",
-   "f0": 996,
-   "f1": 1015
+   "text": "for three days",
+   "f0": 987,
+   "f1": 1017
   },
   {
-   "text": "school filmed",
-   "f0": 1015,
-   "f1": 1040
+   "text": "Then he replied:",
+   "f0": 1030,
+   "f1": 1047
   },
   {
-   "text": "She posted it",
-   "f0": 1054,
-   "f1": 1072
-  },
-  {
-   "text": "And the first comment",
-   "f0": 1072,
-   "f1": 1105
-  },
-  {
-   "text": "was from her mom",
-   "f0": 1105,
-   "f1": 1130
+   "text": "lol",
+   "f0": 1064,
+   "f1": 1074
   },
   {
    "text": "Gen Alpha",
-   "f0": 1142,
+   "f0": 1100,
+   "f1": 1113
+  },
+  {
+   "text": "gifted her",
+   "f0": 1113,
+   "f1": 1134
+  },
+  {
+   "text": "a rare pet",
+   "f0": 1134,
    "f1": 1156
   },
   {
-   "text": "doesn't have",
+   "text": "in Roblox,",
    "f0": 1156,
-   "f1": 1176
+   "f1": 1179
   },
   {
-   "text": "a phone yet",
-   "f0": 1176,
-   "f1": 1203
+   "text": "and typed:",
+   "f0": 1179,
+   "f1": 1195
   },
   {
-   "text": "So he video-called her",
-   "f0": 1203,
-   "f1": 1236
+   "text": "You're so skibidi",
+   "f0": 1207,
+   "f1": 1247
   },
   {
-   "text": "on Mom's iPad,",
-   "f0": 1236,
-   "f1": 1256
+   "text": "Stop fanum taxing",
+   "f0": 1247,
+   "f1": 1272
   },
   {
-   "text": "with a speech",
-   "f0": 1256,
-   "f1": 1282
+   "text": "my heart",
+   "f0": 1272,
+   "f1": 1303
   },
   {
-   "text": "written by AI",
-   "f0": 1282,
+   "text": "Will you",
+   "f0": 1303,
    "f1": 1308
   },
   {
-   "text": "Sixty years",
-   "f0": 1323,
-   "f1": 1344
+   "text": "be my sigma?",
+   "f0": 1308,
+   "f1": 1327
   },
   {
-   "text": "of new technology",
-   "f0": 1344,
-   "f1": 1373
+   "text": "And somehow",
+   "f0": 1361,
+   "f1": 1372
   },
   {
-   "text": "and her dad",
-   "f0": 1391,
-   "f1": 1402
+   "text": "it worked",
+   "f0": 1372,
+   "f1": 1404
   },
   {
-   "text": "still picked up",
-   "f0": 1402,
-   "f1": 1428
+   "text": "Her dad",
+   "f0": 1417,
+   "f1": 1426
   },
   {
-   "text": "So he hung up",
+   "text": "is still trying",
+   "f0": 1426,
+   "f1": 1449
+  },
+  {
+   "text": "to figure out",
    "f0": 1449,
-   "f1": 1476
+   "f1": 1464
   },
   {
-   "text": "Just like Grandpa",
-   "f0": 1476,
-   "f1": 1509
+   "text": "what it means",
+   "f0": 1464,
+   "f1": 1479
   }
  ]
 }

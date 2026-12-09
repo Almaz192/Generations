@@ -13,8 +13,8 @@ export const GEN_LABELS8 = [
   { name: "BOOMERS", year: "1962", color: "#8fc0ec", from: B.s2, to: B.s5 },
   { name: "GEN X", year: "1986", color: "#6f9ee0", from: B.s5, to: B.s7 },
   { name: "MILLENNIALS", year: "2002", color: "#f0b24a", from: B.s7, to: B.s10 },
-  { name: "GEN Z", year: "2017", color: "#c4a8f4", from: B.s10, to: B.s12 },
-  { name: "GEN ALPHA", year: "2026", color: "#ff9440", from: B.s12, to: B.s16 },
+  { name: "GEN Z", year: "2017", color: "#c4a8f4", from: B.s10, to: B.s13 },
+  { name: "GEN ALPHA", year: "2026", color: "#ff9440", from: B.s13, to: B.s16 },
 ];
 
 const STROKE = "#1a120e";
