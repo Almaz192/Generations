@@ -3292,6 +3292,143 @@ function xWalk7(k) {
   };
 }
 // ==== VIDEO07 END
+// ==== VIDEO08 BEGIN
+// ================================================================ video 08 poses ("How did every generation ask their crush out?")
+// Alpha (2026) cross-legged on his bed / a seat (as sillTablet: seatY 498 = the seat surface), the tablet's BACK to us (its screen
+//   faces him and lights his face):
+//   tabletHold        the tablet held up in both hands at the chest, eyes on it (proud / smug)
+//   tabletType / B    the same, the two thumbs over the top edge typing (alternate A / B every 3-4 frames; smug)
+//   sendSquint        eyes squeezed shut, the screen-right index finger jabbing SEND over the top edge (squeezeHope)
+//   cheerTablet       both arms up, the tablet still in the screen-right hand (happy / laugh)
+//   anchors: tablet (the tablet centre), head, tap (cheerTablet: tablet; sendSquint: the fingertip)
+// Millennial as HER DAD 2026 (seated in an armchair: seatY 404 = the cushion; feet on the floor), his glasses pushed down the nose:
+//   armchairTablet / B  A = the tablet held up close to the face, head pushed forward; B = held out at arm's length, head pulled back
+//   (confused / squint). anchors: tablet, head.
+// Expressions added: squeezeHope (eyes squeezed shut, brows up, lips pressed), squint (narrowed eyes, one brow down). Any person.
+// All new: existing drawings are untouched (hash-checked).
+Object.assign(EXPR, {
+  squeezeHope: { eyes: "shut", brow: [[9, 6], [10, 5.5]], arch: 1.2, mouth: "pressed" },
+  squint: { eyes: "narrow", squint: true, brow: { near: [-1, -3.6], far: [5, 1.5] }, arch: 0.8, mouth: "wavy" },
+});
+EXPRS_ALL.push("squeezeHope", "squint");
+EXPRS.alpha.push("squeezeHope", "proud", "smug"); EXPRS.millennial.push("squint");
+
+/** a thumb lying over the tablet's top edge (base at the edge, tip toward the screen centre) */
+function thumb8(g, x, y, ang, s, L = 13) {
+  const T = blob(x + Math.cos(ang) * L / 2, y + Math.sin(ang) * L / 2, L / 2 + 2.4, 4.4, { nTop: 2.3, nBot: 2.3, rot: ang, wob: 0.06, seed: s, n: 40 });
+  fill(g, T, SKIN); ink(g, T, { w: LW * 0.5, seed: s + 1, pieces: 1, k: 0.5 });
+  return [x + Math.cos(ang) * (L + 2), y + Math.sin(ang) * (L + 2)];
+}
+const A8_TAB = [150, 392];
+/** Alpha holding the tablet up (kind: hold | type | send) */
+function alphaTablet8(kind, k) {
+  const type = kind === "type", send = kind === "send";
+  const anchors = { tablet: A8_TAB, head: [158, 289] };
+  if (send) anchors.tap = [176, 356];
+  return {
+    pose: ALPHA_SIT, seatY: 498, down: send ? 0 : 0.75, glow: 0.65, H: { rot: send ? 0.02 : 0.1 },
+    anchors,
+    legs(g, s) { alphaCrossLegs(g, s); },
+    top(g, s) {
+      const A = COL.alpha.top;
+      this.torso(g, s, send ? 5 : 1);
+      limb(g, [[117, 366], [90, 394], [104, 404]], [22, 20, 18], { color: A, wash: true, seed: s + 17 });
+      if (send) limb(g, [[184, 364], [214, 380], [190, 356]], [22, 20, 18], { color: A, wash: true, seed: s + 18 });
+      else limb(g, [[184, 364], [210, 394], [196, 404]], [22, 20, 18], { color: A, wash: true, seed: s + 18 });
+      tabletBack(g, A8_TAB[0], A8_TAB[1], send ? -0.04 : 0.02, s + 40, { w: 96, h: 64 });
+      hand(g, 104, 404, -0.15, 12.5, s + 19, { kind: "fist", side: -1 }); // fingers round the back edge
+      if (!send) hand(g, 196, 404, Math.PI + 0.15, 12.5, s + 20, { kind: "fist", side: 1 });
+      if (type) { // the thumbs over the top edge, one pressed down (k)
+        thumb8(g, 112, 362 + (k ? 0 : 3), -0.35 + (k ? 0 : 0.35), s + 60, k ? 12 : 16);
+        thumb8(g, 188, 362 + (k ? 3 : 0), Math.PI + 0.35 - (k ? 0.35 : 0), s + 62, k ? 16 : 12);
+      }
+    },
+    after(g, s) {
+      if (send) { // the jabbing index finger over the top edge (drawn over the chin line), tap ticks
+        hand(g, 182, 352, Math.PI / 2 + 0.5, 13, s + 30, { kind: "point", side: 1 });
+        ticks(g, 172, 362, 16, -Math.PI / 2, s + 40, 3, 2);
+      }
+      if (type) { ticks(g, k ? 124 : 176, 356, 12, -Math.PI / 2 + (k ? -0.3 : 0.3), s + 50, 2, 1.8); }
+    },
+  };
+}
+Object.assign(ALPHA.poses, {
+  tabletHold: alphaTablet8("hold", 0),
+  tabletType: alphaTablet8("type", 0),
+  tabletTypeB: alphaTablet8("type", 1),
+  sendSquint: alphaTablet8("send", 0),
+  cheerTablet: { // both arms up (as cheer), seated cross-legged, the tablet still in the screen-right hand; hearts are the shot's
+    pose: ALPHA_SIT, seatY: 498, H: { rot: 0.02 }, anchors: { tablet: [244, 300], head: [158, 289] },
+    legs(g, s) { alphaCrossLegs(g, s); },
+    top(g, s) {
+      const A = COL.alpha.top;
+      this.torso(g, s, 4);
+      arm(g, [[124, 362], [92, 350], [74, 318]], [22, 20, 18], A, s + 17, { kind: "wave", side: 1, s: 13, ang: -Math.PI / 2 - 0.35 });
+      limb(g, [[178, 360], [214, 352], [236, 322]], [22, 20, 18], { color: A, wash: true, seed: s + 18 });
+      tabletBack(g, 246, 300, 0.35, s + 40, { w: 70, h: 48 });
+      hand(g, 238, 318, -Math.PI / 2 + 0.4, 13, s + 19, { kind: "fist", side: -1 });
+    },
+    after(g, s) { for (const [x, y, a] of [[56, 300, -2.1], [262, 250, -0.9], [150, 214, -1.57]]) speed(g, x, y, a, s + x, 2, 9); },
+  },
+});
+
+// ---- the millennial dad, seated in the armchair
+const MILL_SIT8 = { pivot: [150, 345], tilt: -0.03, shift: [0, 50] };
+function millLegsSit8(g, s) { // world: buttocks on the cushion at y 404, the thighs coming toward us (foreshortened), knees apart, feet flat
+  const P = COL.millennial.pants, so = { len: 32, h: 14, kind: "sneaker", color: COL.millennial.shoe, sole: COL.millennial.sole };
+  shoe(g, 100, -1, { ...so, seed: s + 1 });
+  shoe(g, 202, 1, { ...so, seed: s + 2 });
+  limb(g, [[104, 420], [102, 452], [104, 484]], [26, 22, 20], { color: P, seed: s + 3 }); // shins
+  limb(g, [[198, 420], [200, 452], [198, 484]], [26, 22, 20], { color: P, seed: s + 4 });
+  garment(g, [[112, 380], [190, 378], [204, 392], [198, 404], [150, 408], [104, 404], [98, 392]], P, s + 5, { w: LW * 0.9 }); // the seat of the trousers
+  for (const [kx, k] of [[104, -1], [198, 1]]) { // the thighs toward us: a short fat shape from the hip to the knee, the knee cap in front
+    const T = shp([[150 + k * 6, 388], [kx + k * 4, 392], [kx + k * 22, 410], [kx + k * 14, 432], [kx - k * 14, 434], [150 + k * 2, 412]], s + 6 + k, 0.6);
+    garment(g, T, P, s + 8 + k, { w: LW * 0.85 });
+    const K = blob(kx, 424, 17, 13, { wob: 0.08, seed: s + 10 + k, nTop: 2.2, nBot: 2.3 });
+    fill(g, K, mix(P, PAPER, 0.12)); shade(g, K, { color: P, s: 3 }); ink(g, K, { w: LW * 0.7, seed: s + 12 + k, pieces: 1 });
+  }
+}
+/** his own glasses, pushed down to the tip of the nose (dy) — drawn instead of the usual frames */
+function millGlassesLow8(g, X, s, shock, dy) {
+  const { H, E } = X;
+  for (const e of E) {
+    if (!shock) brush(g, [[e.x - 6, e.y + 8.5], [e.x, e.y + 11], [e.x + 6, e.y + 9]], 1.8, s + 200 + e.side, [0.3, 0.3]);
+    const rx = H.a * 0.22 * e.k, ry = H.a * 0.15 * e.k;
+    ink(g, blob(e.x, e.y + dy, rx, ry, { seed: s + 210 + e.side, wob: 0.04, nTop: 2.2, nBot: 2.0 }), { w: 3.6, seed: s + 220 + e.side, pieces: 1, k: 0.4 });
+  }
+  const [a, b] = E[0].x < E[1].x ? E : [E[1], E[0]];
+  brush(g, [[a.x + H.a * 0.22 * a.k - 1, a.y + dy - 2], [(a.x + b.x) / 2, a.y + dy - 4], [b.x - H.a * 0.22 * b.k + 1, b.y + dy - 2]], 2.6, s + 230, [0.1, 0.1]);
+  brush(g, [[a.x - H.a * 0.22 * a.k, a.y + dy - 2], [H.x - H.a * 0.97, a.y - 4]], 2.4, s + 231, [0.1, 0.4]);
+}
+function millTablet8(k) {
+  const T = k ? [150, 332] : [150, 270], tw = k ? 84 : 96, th = k ? 54 : 64;
+  return {
+    pose: MILL_SIT8, seatY: 404, down: k ? 0.5 : 0.8, glow: 0.55, H: k ? { y: 170, rot: -0.06 } : { y: 186, rot: 0.14 }, look: 0,
+    anchors: { tablet: T, head: k ? [156, 170] : [156, 186] },
+    over(g, X, s, shock) { millGlassesLow8(g, X, s, shock, k ? 15 : 12); },
+    legs(g, s) { millLegsSit8(g, s); },
+    top(g, s) {
+      const A = COL.millennial.top;
+      this.torso(g, s);
+      const hy = T[1] + 10, hxL = T[0] - tw / 2 + 4, hxR = T[0] + tw / 2 - 4;
+      if (k) { // arms out straight, the tablet at arm's length
+        limb(g, [[106, 254], [104, 300], [hxL, hy]], [26, 23, 20], { color: A, wash: true, seed: s + 12 });
+        limb(g, [[194, 252], [198, 300], [hxR, hy]], [26, 23, 21], { color: A, wash: true, seed: s + 14 });
+      } else { // elbows tucked, the tablet up close under his nose
+        limb(g, [[106, 254], [90, 304], [hxL, hy]], [26, 23, 20], { color: A, wash: true, seed: s + 12 });
+        limb(g, [[194, 252], [212, 304], [hxR, hy]], [26, 23, 21], { color: A, wash: true, seed: s + 14 });
+      }
+      tabletBack(g, T[0], T[1], k ? 0.03 : -0.02, s + 40, { w: tw, h: th });
+      hand(g, hxL, hy, -0.15, 13, s + 19, { kind: "fist", side: -1 });
+      hand(g, hxR, hy, Math.PI + 0.15, 13, s + 20, { kind: "fist", side: 1 });
+    },
+  };
+}
+Object.assign(MILL.poses, {
+  armchairTablet: millTablet8(0),
+  armchairTabletB: millTablet8(1),
+});
+// ==== VIDEO08 END
 
 const CHAR = { alpha: ALPHA, z: ZED, millennial: MILL, x: GENX, boomer: BOOM };
 

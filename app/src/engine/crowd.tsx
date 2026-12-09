@@ -31,13 +31,15 @@ export type ExtraId = "manYoung" | "manDark" | "manGlasses" | "manGrey" | "manOl
   | "principal68" | "barber68" | "teach68" | "teach85" | "teach99" | "teach07" | "teach17" | "teach26"
   | "librarian86" // video 05
   | "mom62" | "dad81" | "dad15" // video 06
-  | "mom26" | "secretary26"; // video 07
+  | "mom26" | "secretary26" // video 07
+  | "teenBoomer" | "teenX" | "teenMill" | "teenZ" | "crush62" | "crushX"; // video 08
 export type Outfit = "general" | "suit" | "fan" | "yoga" | "pajamas" | "winter" | "party" | "dj" | "casual"
   | "kid62" | "kid84" | "kid02" | "kid17" | "teen17party" | "dad1962" | "mom1984" | "mom2002" // video 03 eras
   | "kid68" | "kid99" | "kid07" | "kid26" | "teacher1968" | "barber1968" | "teacher1985" | "teacher1999" | "teacher2007" | "teacher2017" | "teacher2026"
   | "librarian1986" // video 05 (the line above: video 04 school)
   | "kid81" | "dad1981" | "dad2015" | "mom1962" | "xmasPJ" // video 06
-  | "pj62" | "pj86" | "pj01" | "pj17" | "coat62" | "mom2026" | "secretary2026"; // video 07
+  | "pj62" | "pj86" | "pj01" | "pj17" | "coat62" | "mom2026" | "secretary2026" // video 07
+  | "teen62" | "teen62g" | "teen86" | "teen86b" | "teen02" | "teen17z" | "pj17z"; // video 08
 export type ExtraPose = "stand" | "raiseHand" | "glanceL" | "glanceR" | "handOnHeart" | "holdIcedCoffee" | "phoneUp" | "holdTablet" | "djDecks" | "moonwalk" | "yogaTree" | "yogaWarrior" | "yogaDog" | "sitRelax"
   | "phoneUpBack" | "raiseHalf" | "sitSeat" | "sipIcedCoffee"
   // video 03 (frames: run 4; whistle, yellCupped, sitGamepad(Bag), hidePhone, danceSelfie, jumpRope, skate, tapFingers, waveBig, bmx 2)
@@ -52,13 +54,17 @@ export type ExtraPose = "stand" | "raiseHand" | "glanceL" | "glanceR" | "handOnH
   | "unboxToy" | "bedScared" | "flipToy" | "hoverRide" | "holdBoard" | "doorSad" | "sofaSit" | "carryBoard" | "holdChest" | "holdBackEmpty"
   // video 07 (frames: 2 each except standBowl 2, callTalk 3, bedWeak / bedShrug / proudLean 1)
   | "bedCough" | "bedCoughTicks" | "bedThermo" | "bedThermoEmpty" | "coatLunch" | "readThermo" | "checkBreath" | "pointOut" | "standBowl" | "writeNote" | "proudLean"
-  | "bedDryer" | "bedDryerHide" | "bedWeak" | "doorThermo" | "feelForehead" | "bedScroll" | "bedShrug" | "doorNo" | "callTalk" | "deskMonitor" | "deskClick";
+  | "bedDryer" | "bedDryerHide" | "bedWeak" | "doorThermo" | "feelForehead" | "bedScroll" | "bedShrug" | "doorNo" | "callTalk" | "deskMonitor" | "deskClick"
+  // video 08 (frames: walkFlowers 4, bedCheck 3; doorOpen / freeze / deskHope / deskBlush 1; the rest 2)
+  | "walkFlowers" | "knock" | "freeze" | "sofaFlowers" | "doorOpen" | "armchairTalk" | "stairsWave" | "deskWrite" | "deskPass" | "deskHope" | "sink"
+  | "deskRead" | "deskBlush" | "snatchNote" | "readNote" | "laughPoint" | "typeCRT" | "despairCRT" | "phoneEarChat" | "bedPhone" | "bedCheck";
 export type ExtraExpr = "neutral" | "awkward" | "happy" | "bored" | "blank" | "shock" | "cold"
   | "wink" | "yell" | "puff" | "grin" | "uhoh" | "chew" // video 03
   | "ew" | "squeeze" | "smug" | "terrified" | "stern" | "sad" | "plead"
   | "focus" | "despair" | "tired" | "determined" | "gape" | "shush" | "relief" | "smirk" | "eyebrow" | "deadpan" | "deadpanDown" | "asleep" | "worried" // video 05; // video 04
   | "awe" | "excited" | "joy" | "confused" | "mischievous" | "proud" | "judge" | "frustrated" | "angry" | "sly" | "dreamy" | "squint" // video 06
-  | "fakeCough" | "sneaky" | "knowing" | "ouch" | "alarmed" | "fakeSick" | "meh" | "concentrate" | "squintHot" | "aiSmile"; // video 07
+  | "fakeCough" | "sneaky" | "knowing" | "ouch" | "alarmed" | "fakeSick" | "meh" | "concentrate" | "squintHot" | "aiSmile" // video 07
+  | "nervous" | "hopeful" | "mortified" | "embarrassed" | "shySmile" | "glazed" | "stone" | "chatty" | "delighted" | "laugh" | "gulp"; // video 08
 type ExtrasStyle = {
   drawExtra: (g: CanvasRenderingContext2D, o: Record<string, unknown>) => void;
   extraInfo: (id: string, pose?: string, frame?: number) => { crownY: number; head: { cx: number; cy: number; r: number }; contactY: number; footprint: number };

@@ -910,6 +910,7 @@ function rig(P, S) {
   if (S.v5) rig5(P, S, J); // video 05 poses: writing props, head on the desk, prop anchors
   if (S.v6) rig6(P, S, J); // video 06 poses: kneeling, toys in the hands, hoverboard, prop anchors
   if (S.v7) rig7(P, S, J); // video 07 poses: bed / thermometer / dryer / phone holds, prop anchors
+  if (S.v8) rig8(P, S, J); // video 08 poses: bouquet / note / pencil / newspaper holds, slide under the desk, prop anchors
   // ground the pose: the lowest contact goes to the sole line
   let low = -1e9;
   for (const L of J.legs) if (!L.def.air) low = Math.max(low, L.sole);
@@ -1495,7 +1496,7 @@ function drawHead(g, P, O, J, S, ex, s, o) {
   g.translate(H.x, H.y); g.rotate(H.rot); g.translate(-H.x, -H.y);
   ears(g, H, s + 40, P);
   const Hp = headPts(H, s);
-  const lit = S.lit;
+  const lit = S.lit && !P.noLit; // video 08: P.noLit = one fixed skin tone
   fill(g, Hp, lit ? tone(SKIN, 0.32) : SKIN);
   if (lit) { // lit by a screen: the front of the face in a cool light tone, the rest in shade (flat, no gradient)
     const X0 = faceFrame(H, P, S, 0);
@@ -1533,6 +1534,7 @@ function drawHead(g, P, O, J, S, ex, s, o) {
   }
   if (ex.fx6) fx6(g, X, ex, P, s + 195); // video 06: anger vein, sparkle
   if (ex.fx7 || S.blown7) fx7(g, X, ex, P, s + 196); // video 07: AI glitch ticks, hair blown by the dryer
+  if (ex.fx8 || S.fx8) fx8(g, X, ex, P, S, s + 197); // video 08: red face, reading glasses on the nose, gulp
   if (hat === "peakCap") peakCap(g, H, O, X, s + 300);
   else if (hat === "ballcap") ballCap(g, H, O, X, s + 300);
   else if (hat === "beanie") beanie(g, H, O, X, s + 300);
@@ -4424,6 +4426,498 @@ Object.assign(POSE_FOOTPRINT, { bedCough: 0.66, bedCoughTicks: 0.66, bedThermo: 
   standBowl: 0.36, writeNote: 0.42, proudLean: 0.42, bedDryer: 0.66, bedDryerHide: 0.66, bedWeak: 0.66, doorThermo: 0.36, feelForehead: 0.5, bedScroll: 0.66, bedShrug: 0.66,
   doorNo: 0.34, callTalk: 0.34, deskMonitor: 0.42, deskClick: 0.42 });
 // ==== VIDEO07 END
+// ==== VIDEO08 BEGIN
+// ================================================================ video 08 additions ("How did every generation ask their crush out?")
+// People (the askers = teen versions of our cast kids: same face via seedAs, teen build kid 0.5): teenBoomer (1962, ~16),
+// teenX (girl, 1986, ~14), teenMill (2002, ~14, frosted spikes), teenZ (BOY, 2017, ~17, curtains), crush62 (1962 girl),
+// crushX (1986 boy, mullet). Outfits teen62 (Sunday best), teen62g (cardigan + skirt), teen86 (oversized sweater + high
+// jeans), teen86b (denim jacket), teen02 (graphic tee + baggy jeans), teen17z (oversized hoodie), pj17z (bed tee).
+// Expressions nervous hopeful mortified embarrassed shySmile glazed stone chatty delighted laugh gulp. Poses (flag v8,
+// rig8 + props8): walkFlowers knock freeze sofaFlowers doorOpen armchairTalk stairsWave deskWrite deskPass deskHope sink
+// deskRead deskBlush snatchNote readNote laughPoint typeCRT despairCRT phoneEarChat bedPhone bedCheck. Held things drawn in
+// the card (brush, our own designs): bouquet (fresh / wilted), folded note, open note ("DO YOU LIKE ME?" [] YES [] NO + a
+// heart, text toward the viewer; back side for readNote), pencil, newspaper. Sheets: characters/sheet08x.mjs.
+// Nothing here runs for the older people / outfits / poses / expressions (hash-checked).
+const V8 = { ...V7, v8: true };
+const BED8 = { ...BED7, v8: true };
+const NOTE8 = "#fbf8ee", NOTE8_LN = "#9cb8e0", NOTE8_MARGIN = "#e39a96", NOTE8_INK = "#3c3f58", HEART8 = "#d8343e";
+const NEWS8 = "#ece6d6", STEM8 = "#4f8a3a", WRAP8 = "#efe2c4";
+const FLOWER8 = ["#e0453b", "#f28fb2", "#f2cf3a", "#fbf5e6", "#d8343e", "#c86ab0", "#f08a2c"];
+
+// ---------------------------------------------------------------- people
+addPerson6("teenBoomer", { sex: "m", age: 16, kid: 0.5, hgt: 1.72, skin: "#f1bfa2", hair: "#b07f4e", sw: 37, ww: 25, hw: 26, belly: 0, head: { a: 43, b: 49, nTop: 2.2, nBot: 2.15, egg: -0.03 }, hairStyle: "sidePart", nose: "kidBig", bw: 3.6, earK: 1.35, freckles: 1, seedAs: "kidBoomer" });
+addPerson6("teenX", { sex: "f", age: 14, kid: 0.5, hgt: 1.6, skin: "#e2ad86", hair: "#5e2f2a", sw: 31, ww: 21, hw: 26, belly: 0, head: { a: 41, b: 48, nTop: 2.15, nBot: 2.25, egg: -0.03 }, hairStyle: "permPony8", scrunchie: "#ff5fa8", nose: "kid", bw: 3.2, seedAs: "kidX" });
+addPerson6("teenMill", { sex: "m", age: 14, kid: 0.5, hgt: 1.62, skin: "#f0c6a0", hair: "#8a5530", hair2: "#f2dc9a", sw: 34, ww: 24, hw: 25, belly: 0, head: { a: 42, b: 48, nTop: 2.2, nBot: 2.15, egg: -0.02 }, hairStyle: "frost8", glasses: "round", nose: "kid", bw: 3.8, seedAs: "kidMill" });
+addPerson6("teenZ", { sex: "m", age: 17, kid: 0.5, hgt: 1.76, skin: "#c98e68", hair: "#2e1f1c", sw: 38, ww: 25, hw: 26, belly: 0, head: { a: 42, b: 49, nTop: 2.25, nBot: 2.05, egg: -0.01 }, hairStyle: "curtains8", nose: "kid", bw: 4.0, seedAs: "kidZ" });
+addPerson6("crush62", { sex: "f", age: 16, kid: 0.5, hgt: 1.63, skin: "#f6d0b2", hair: "#3a2418", sw: 32, ww: 21, hw: 27, belly: 0, head: { a: 40, b: 48, nTop: 2.1, nBot: 2.2 }, hairStyle: "ponytail", nose: "kid", bw: 3.4 });
+addPerson6("crushX", { sex: "m", age: 14, kid: 0.5, hgt: 1.66, skin: "#eab48a", hair: "#7a4a26", sw: 35, ww: 24, hw: 25, belly: 0, head: { a: 42, b: 49, nTop: 2.3, nBot: 2.0, egg: 0 }, hairStyle: "mullet8", nose: "button", bw: 3.8 });
+// one fixed skin tone in every pose: no screen-light tint on the face for the video 08 people (drawHead checks P.noLit)
+for (const id of ["teenBoomer", "teenX", "teenMill", "teenZ", "crush62", "crushX"]) PEOPLE[id].noLit = true;
+
+// ---------------------------------------------------------------- hair
+Object.assign(HAIR, {
+  permPony8: { // 1986 teen girl: big permed volume on top, a curly side ponytail with the scrunchie (kidX's sidePony, grown up and permed)
+    back(g, H, P, s) {
+      const sd = H.turn < -0.2 ? -1 : 1, tx = H.x + sd * H.a * 0.86, ty = H.y - H.b * 0.62, r = rng(s + 1), Q = [];
+      for (let i = 0; i <= 40; i++) { // a fat curly tail: bumpy outline
+        const t = i / 40, ang = t * PI * 2, cx = tx + sd * 22, cy = ty + 30, rx = 21, ry = 40, bump = 1 + 0.12 * Math.abs(Math.sin(ang * 6 + r() * 0.6));
+        Q.push([cx + Math.cos(ang) * rx * bump, cy + Math.sin(ang) * ry * bump]);
+      }
+      const M = wobble(Q, 0.6, s + 2, true);
+      hairMass(g, M, P.hair, s + 3, 0.66);
+      if (DET) clipTo(g, M, () => { for (let i = 0; i < 7; i++) { const cx = tx + sd * (12 + (i % 3) * 13), cy = ty + 6 + i * 11; brush(g, [[cx - 6, cy], [cx, cy - 5], [cx + 6, cy], [cx + 2, cy + 5]], 1.3, s + 4 + i, [0.3, 0.3], { color: mix(P.hair, INK, 0.45) }); } });
+    },
+    front(g, H, P, s) {
+      const r = rng(s + 5);
+      const outer = capOuter(H, PI * 0.96, PI * 2.04, 13, 30, (t) => 3 + 4 * Math.abs(Math.sin(t * PI * 9 + r() * 0.4)));
+      const fy = H.y - H.b * 0.4;
+      const inner = [[H.x + H.a + 4, H.y + H.b * 0.06], [H.x + H.a * 0.84, H.y - H.b * 0.48], [H.x + H.a * 0.44, H.y - H.b * 0.62], [H.x + H.a * 0.1, fy - 6], [H.x - H.a * 0.3, fy + 1], [H.x - H.a * 0.66, fy + 6], [H.x - H.a * 0.94, H.y - H.b * 0.1], [H.x - H.a - 4, H.y + H.b * 0.12]];
+      const M = shp([...outer, ...inner], s + 6, 0.6);
+      fill(g, M, P.hair); shade(g, M, { color: P.hair, s: 5 });
+      if (DET) clipTo(g, M, () => { for (let i = 0; i < 9; i++) { const cx = H.x - H.a * 0.8 + i * H.a * 0.2, cy = H.y - H.b * (0.78 + 0.1 * Math.sin(i * 1.7)); brush(g, [[cx - 5, cy + 2], [cx, cy - 4], [cx + 5, cy + 1]], 1.3, s + 10 + i, [0.3, 0.3], { color: mix(P.hair, INK, 0.42) }); } });
+      ink(g, M, { w: LW * 0.62, seed: s + 7 });
+      const sd = H.turn < -0.2 ? -1 : 1, tx = H.x + sd * H.a * 0.86, ty = H.y - H.b * 0.62, pts = [];
+      for (let i = 0; i < 44; i++) { const t = (i / 44) * PI * 2, R = 1 + 0.16 * Math.abs(Math.sin(t * 4 + r())); pts.push([tx + Math.cos(t) * 10 * R, ty + Math.sin(t) * 8.5 * R]); }
+      const Sc = wobble(pts, 0.4, s + 8, true);
+      fill(g, Sc, P.scrunchie || "#ff5fa8"); shade(g, Sc, { color: P.scrunchie || "#ff5fa8", s: 2.5 });
+      ink(g, Sc, { w: LW * 0.5, seed: s + 9, pieces: 1 });
+      if (DET) for (let i = 0; i < 3; i++) brush(g, [[tx - 6 + i * 6, ty - 6], [tx - 4 + i * 6, ty + 5]], 1.1, s + 11 + i, [0.3, 0.3]);
+    },
+  },
+  frost8: { // 2002 teen boy: kidMill's gelled spikes, the tips frosted (bleached)
+    front(g, H, P, s, X) {
+      HAIR.spiky.front(g, H, P, s, X);
+      const N = 8;
+      for (let j = 0; j < N; j++) {
+        const t = (j + 0.5) / N - 0.5 / (N * 4) * 0, ang = PI * 0.98 + PI * 1.04 * t, top = Math.max(0, -Math.sin(ang));
+        if (top < 0.35) continue;
+        const L = 4 + 3 + 12 * top * top, tip = [H.x + (H.a + L) * Math.cos(ang), H.y + (H.b + L) * Math.sin(ang)], base = [H.x + (H.a - 4) * Math.cos(ang), H.y + (H.b - 4) * Math.sin(ang)];
+        brush(g, [lerpP(base, tip, 0.25), lerpP(base, tip, 0.86)], 4.6, s + 30 + j, [0.6, 0.2], { color: P.hair2 || "#f2dc9a" });
+      }
+    },
+  },
+  curtains8: { // 2017 teen boy: fluffy middle-part "curtains" over the forehead
+    front(g, H, P, s, X) {
+      const r = rng(s + 5), part = X ? X.fx : H.x;
+      const outer = capOuter(H, PI * 0.95, PI * 2.05, 8, 28, (t) => 2 + 4 * Math.abs(Math.sin(t * PI * 7 + r() * 0.5)));
+      const inner = [[H.x + H.a + 3, H.y + H.b * 0.02], [H.x + H.a * 0.86, H.y - H.b * 0.26], [part + H.a * 0.42, H.y - H.b * 0.4], [part + 7, H.y - H.b * 0.56], [part, H.y - H.b * 0.7],
+        [part - 7, H.y - H.b * 0.56], [part - H.a * 0.42, H.y - H.b * 0.4], [H.x - H.a * 0.86, H.y - H.b * 0.26], [H.x - H.a - 3, H.y + H.b * 0.02]];
+      const M = shp([...outer, ...inner], s + 6, 0.6);
+      fill(g, M, P.hair); shade(g, M, { color: P.hair, s: 5 });
+      if (DET) clipTo(g, M, () => {
+        for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) brush(g, [[part + sd * 3, H.y - H.b * (0.95 - i * 0.04)], [part + sd * (H.a * 0.32 + i * 6), H.y - H.b * (0.66 - i * 0.06)], [part + sd * (H.a * 0.7 + i * 5), H.y - H.b * (0.36 - i * 0.05)]], 1.3, s + 10 + i + sd * 5, [0.3, 0.5], { color: mix(P.hair, PAPER, 0.18) });
+      });
+      ink(g, M, { w: LW * 0.62, seed: s + 7 });
+    },
+  },
+  mullet8: { // 1986 teen boy: short choppy top and fringe, long at the back (down to the shoulders)
+    back(g, H, P, s) {
+      const x = H.x, y = H.y;
+      const M = shp([[x - H.a * 0.9, y - H.b * 0.2], [x + H.a * 0.9, y - H.b * 0.2], [x + H.a * 1.04, y + H.b * 0.45], [x + H.a * 0.74, y + H.b * 1.02], [x + H.a * 0.3, y + H.b * 1.12], [x - H.a * 0.3, y + H.b * 1.12], [x - H.a * 0.74, y + H.b * 1.02], [x - H.a * 1.04, y + H.b * 0.45]], s + 1, 1.1);
+      hairMass(g, M, P.hair, s + 2, 0.7);
+      if (DET) for (let i = 0; i < 4; i++) brush(g, [[x - H.a * 0.6 + i * H.a * 0.4, y + H.b * 0.94], [x - H.a * 0.62 + i * H.a * 0.4 + 2, y + H.b * 1.14]], 3, s + 3 + i, [0.1, 0.8]);
+    },
+    front(g, H, P, s, X) { HAIR.messy.front(g, H, P, s, X); },
+  },
+});
+
+// ---------------------------------------------------------------- outfits
+OUTFIT_DEF.teen62 = { top: "tieShirt", sleeves: "long", lower: "trousers", feet: "loafer", hem: 6, bulk: 1,
+  col: { top: "#f6f3ec", tie: "#7a2f3a", clip: GOLD, pen: "#2f4f7a", pants: "#4a4e58", belt: "#2a1e18", buckle: "#c9c2b0", shoe: "#3a2418", sole: "#151010" } };
+OUTFIT_DEF.teen62g = { top: "cardigan", sleeves: "long", lower: "skirt", socks: "tube", feet: "maryJane", hem: 10, bulk: 2,
+  col: { top: "#e8a0b4", shirt: "#f6f1e6", skirt: "#3f5f9a", sock: "#f6f3ea", sockStripe: "#f6f3ea", sockStripe2: "#f6f3ea", shoe: "#2a2226", mary: "#2a2226", sole: "#151010" } };
+OUTFIT_DEF.teen86 = { top: "sweater8", sleeves: "long", lower: "highJeans", feet: "sneaker", hem: 20, bulk: 6,
+  col: { top: "#f4b0cf", print: "#3fb6d6", print2: "#ffd23a", pants: "#7fa3d6", belt: "#f2efe6", shoe: "#f4f0e6", sole: "#e0d9c8" } };
+OUTFIT_DEF.teen86b = { top: "denim8", sleeves: "long", lower: "trousers", feet: "sneaker", hem: 16, bulk: 5,
+  col: { top: "#5f86b8", tee: "#f4efe6", print: "#d0453b", pants: "#3a4258", shoe: "#f4f0e6", sole: "#e0d9c8" } };
+OUTFIT_DEF.teen02 = { top: "graphic8", sleeves: "short", sleeveLen: 0.52, sleeveW: 3, lower: "baggy", feet: "chunky", hem: 22, bulk: 5,
+  col: { top: "#2f3f6a", print: "#f2cf3a", print2: "#e0643c", pants: "#6f8fb8", shoe: "#4a4f5c", sole: "#e9e2d0", lace: "#c8453b" } };
+OUTFIT_DEF.teen17z = { top: "hoodie", sleeves: "long", lower: "joggers", feet: "sneaker", hem: 24, bulk: 7,
+  col: { top: "#8a8f9a", pants: "#2c2f3a", shoe: "#f4f0e6", sole: "#e0d9c8" } };
+OUTFIT_DEF.pj17z = { top: "tee", sleeves: "short", sleeveLen: 0.48, sleeveW: 2, lower: "joggers", feet: "bare", hem: 18, bulk: 4,
+  col: { top: "#d9d4c8", print: "#7a8a9a", print2: "#b8726a", pants: "#4a5068", blanket: "#6f7f9a" } };
+VARIANTS.teen62 = [{}, { top: "#e9eef6", tie: "#2f4f7a", pants: "#5a5650" }, { top: "#f6efdc", tie: "#3a5a3a", pants: "#3a3a44" }];
+VARIANTS.teen62g = [{}, { top: "#a8c8e8", skirt: "#7a2f3a" }, { top: "#f2e3b0", skirt: "#3a5a3a" }];
+VARIANTS.teen86 = [{}, { top: "#7fd0c0", print: "#f28fb2", print2: "#7a4fd6" }, { top: "#b6a3e8", print: "#ffd23a", print2: "#3fb6d6" }];
+VARIANTS.teen86b = [{}, { top: "#4a6fa0", tee: "#2b2b33", print: "#ffd23a" }, { top: "#7a9cc6", tee: "#d0453b", print: "#f4efe6" }];
+VARIANTS.teen02 = [{}, { top: "#b8433a", print: "#f4efe6", print2: "#2b2b33" }, { top: "#d8d8d2", print: "#2f6fb8", print2: "#d0453b" }];
+VARIANTS.teen17z = [{}, { top: "#2b2b33" }, { top: "#c9b79a" }, { top: "#5f7f6a" }];
+VARIANTS.pj17z = [{}, { top: "#3a3d46", print: "#9aa3b0" }, { top: "#a8b8c8", print: "#f4efe6" }];
+const OUTFITS8 = ["teen62", "teen62g", "teen86", "teen86b", "teen02", "teen17z", "pj17z"];
+OUTFITS.push(...OUTFITS8);
+for (const o of OUTFITS8) OUTFIT_VARIANTS[o] = VARIANTS[o].length;
+Object.assign(ARM_B3, { sweater8: 5, denim8: 3, graphic8: 0 });
+Object.assign(TOP3, {
+  sweater8(g, { J, s, B, toW, c, fu }) { // an 80s oversized sweater: two big colour blocks slanting across the chest, a ribbed hem band, a wide neck
+    const { SP, nw, ww, hem } = B, k = J.k;
+    const T = garment3(g, shp(toW(B.pts), s, 0.9), c.top, s, () => {
+      const blk = (pts, col, ss) => { const Q = shp(toW(pts), ss, 0.4, true); fill(g, Q, col); };
+      blk([[-ww * 2, SP - 18 * k], [ww * 0.2, SP - 18 * k], [-ww * 0.4, SP - 44 * k], [-ww * 2, SP - 44 * k]], c.print, s + 30);
+      blk([[ww * 0.5, SP - 30 * k], [ww * 2, SP - 30 * k], [ww * 2, SP - 52 * k], [ww * 0.0, SP - 52 * k]], c.print2, s + 31);
+      brush(g, toW([[-ww * 1.8, SP - 60 * k], [ww * 1.8, SP - 60 * k]]), 2.2 * k, s + 32, [0.02, 0.02], { color: mix(c.top, INK, 0.3), jit: 0.05 });
+      brush(g, toW([[-ww * 1.8, -hem + 6 * k], [ww * 1.8, -hem + 6 * k]]), 8 * k, s + 33, [0.02, 0.02], { color: mix(c.top, INK, 0.12), jit: 0.04 });
+      if (DET) for (let u = -ww * 1.6; u <= ww * 1.6; u += 6 * k + 2) brush(g, toW([[u, -hem + 1 * k], [u + 0.5, -hem + 10 * k]]), 1, s + 40 + u, [0.1, 0.1], { color: mix(c.top, INK, 0.35) });
+    }, { always: true });
+    brush(g, toW([[fu - nw - 6, SP + 3], [fu, SP - 8], [fu + nw + 6, SP + 3]]), 4.4, s + 3, [0.1, 0.1], { color: mix(c.top, INK, 0.14) });
+    crewNeck(g, toW, fu, nw + 4, SP, s + 4);
+    return T;
+  },
+  denim8(g, { J, s, B, toW, c, fu, body }) { // a denim jacket open over a tee: seams, two chest pocket flaps, copper buttons, a pointed collar
+    const { SP, nw, sw, ww, hw, hem } = B, k = J.k;
+    body(c.tee, { ds: 40, wash: false });
+    crewNeck(g, toW, fu, nw, SP, s + 41);
+    if (DET) { const p = toW([[fu, SP - 30 * k]])[0]; dab(g, p[0], p[1], 5 * k + 1, 5 * k + 1, c.print, s + 42); }
+    for (const side of [-1, 1]) {
+      const pts = [[fu + side * (nw + 1), SP + 3], [side * sw * 0.7, SP + 1], [side * sw, SP - 9], [side * ww, SP * 0.42], [side * hw, 3], [side * hw * 1.03, -hem], [fu + side * 10, -hem - 1], [fu + side * 9, SP * 0.4], [fu + side * (nw + 3), SP - 18]];
+      garment3(g, shp(toW(pts), s + side * 5, 0.6, true), c.top, s + side * 5, () => {
+        const dk = mix(c.top, INK, 0.32), sx = fu + side * (sw * 0.55);
+        brush(g, toW([[sx, SP - 6], [sx - side * 2, -hem]]), 1.4, s + 60 + side, [0.05, 0.05], { color: dk });
+        const fl = shp(toW([[fu + side * 14 * k, SP - 24 * k], [fu + side * 34 * k, SP - 24 * k], [fu + side * 34 * k, SP - 33 * k], [fu + side * 24 * k, SP - 37 * k], [fu + side * 14 * k, SP - 33 * k]]), s + 62 + side, 0.3, true);
+        fill(g, fl, mix(c.top, INK, 0.1)); ink(g, fl, { w: 1.3, seed: s + 63 + side, pieces: 1, k: 0.3 });
+        const bt = toW([[fu + side * 24 * k, SP - 30 * k]])[0]; dab(g, bt[0], bt[1], 2.2, 2.2, "#b8733a", s + 64 + side);
+        brush(g, toW([[-hw * 1.4, -hem + 10 * k], [hw * 1.4, -hem + 10 * k]]), 1.4, s + 66, [0.02, 0.02], { color: dk, jit: 0.05 });
+        for (let i = 0; i < 3; i++) { const p = toW([[fu + side * 13 * k, SP - 58 * k - i * 20 * k]])[0]; dab(g, p[0], p[1], 2.4, 2.4, "#b8733a", s + 70 + i + side * 4); }
+      }, { dbl: 0, w: LW * 0.85 });
+      const C = shp(toW([[fu + side * (nw - 1), SP + 5], [fu + side * (nw + 15), SP - 7], [fu + side * (nw + 6), SP - 22], [fu + side * (nw + 1), SP - 6]]), s + 80 + side, 0.3, true);
+      fill(g, C, mix(c.top, INK, 0.08)); ink(g, C, { w: 1.6, seed: s + 82 + side, pieces: 1, k: 0.3 });
+    }
+    return null;
+  },
+  graphic8(g, { J, s, B, toW, c, fu }) { // a baggy tee with our own big graphic: a star with flames behind it (no brand)
+    const { SP, nw, ww, hem } = B, k = J.k;
+    const T = garment3(g, shp(toW(B.pts), s, 0.9), c.top, s, () => {
+      const C = toW([[fu, SP - 40 * k]])[0], r = 17 * k + 2;
+      for (let i = 0; i < 5; i++) { const a = U + (i - 2) * 0.42, b = add(C, dirv(a), r * 0.6); brush(g, [b, add(b, dirv(a + 0.2), r * 0.7), add(b, dirv(a - 0.1), r * 1.15)], 6 * k, s + 30 + i, [0.1, 0.9], { color: c.print2 }); }
+      star4(g, C[0], C[1], r, c.print, s + 36);
+    }, { always: false });
+    crewNeck(g, toW, fu, nw, SP, s + 3);
+    if (DET) brush(g, toW([[fu - ww * 0.6, -hem + 8 * k], [fu - ww * 0.2, -hem + 14 * k]]), 1.3, s + 4, [0.3, 0.3], { color: mix(c.top, INK, 0.35) });
+    return T;
+  },
+});
+
+// ---------------------------------------------------------------- expressions
+Object.assign(EXPR, {
+  nervous: { eyes: "dot", brow: [[8, 4.4], [7, 4]], arch: 0.8, mouth: "wobble5", sweat: true },          // worried brows, a wobbly mouth, a drop
+  hopeful: { eyes: "awe6", brow: [[10, 3.6], [10, 3.4]], arch: 3, mouth: "soft5", rosy: true },         // big shining eyes, a small hopeful smile
+  mortified: { eyes: "squeeze", brow: [[9, 4.8], [9, 4.6]], arch: 1, mouth: "grimaceWide", fx8: "red" }, // eyes squeezed, teeth bared, the face burning red
+  embarrassed: { eyes: "down", brow: [[8, 4], [8, 3.8]], arch: 1.2, mouth: "wobble5", fx8: "red" },     // eyes down, red face
+  shySmile: { eyes: "smile", brow: [[8, 2.6], [8, 2.4]], arch: 2.4, mouth: "soft5", rosy: true },
+  glazed: { eyes: "blank", brow: [[2, 0.4], [2, 0.2]], arch: 0.6, mouth: "grimace" },                   // a frozen polite smile, eyes glazed over
+  stone: { eyes: "flat5", brow: [[-0.5, -1.2], [-0.5, -1.2]], arch: 0.1, mouth: "line" },                   // dead-eyed deadpan ("lol")
+  chatty: { eyes: "smile", brow: [[8, 1], [8, 0.8]], arch: 3.4, mouth: "talk7a" },                      // happily talking
+  delighted: { eyes: "smile", brow: [[9, 1], [9, 0.8]], arch: 3.6, mouth: "grinOpen6", rosy: true },
+  laugh: { eyes: "squeeze", brow: [[9, 2], [9, 1.8]], arch: 3.4, mouth: "grinOpen6", rosy: true, fx8: "haha" }, // laughing out loud: eyes squeezed, mouth wide, ha-ha ticks
+  gulp: { eyes: "shock", brow: [[12, 4.4], [11, 4]], arch: 1.4, mouth: "pursed", sweat: true },
+});
+EXTRA_EXPRS.push("nervous", "hopeful", "mortified", "embarrassed", "shySmile", "glazed", "stone", "chatty", "delighted", "laugh", "gulp");
+/** video 08 face extras (in the head frame): fx8 "red" = burning cheeks + heat ticks; "haha" = laugh ticks; S.readers8 = reading glasses low on the nose */
+function fx8(g, X, ex, P, S, s) {
+  const { H } = X;
+  if (ex.fx8 === "red" && DET) {
+    for (const sd of [-1, 1]) {
+      const C = [X.fx + sd * H.a * 0.48, X.ey + H.b * 0.3], B = blob(C[0], C[1], 0.26 * H.a, 0.15 * H.a, { wob: 0.08, seed: s + sd, n: 30 });
+      fill(g, B, mix(SKIN, "#e0453b", 0.62));
+      for (let i = 0; i < 3; i++) brush(g, [[C[0] - 8 + i * 6, C[1] + 4], [C[0] - 4 + i * 6, C[1] - 5]], 1.3, s + 3 + i + sd * 5, [0.3, 0.3], { color: mix("#e0453b", INK, 0.3) });
+    }
+    for (let i = 0; i < 3; i++) { const x = H.x + (i - 1) * H.a * 0.5, y = H.y - H.b * 1.22 - (i === 1 ? 6 : 0); brush(g, [[x, y], [x + 3, y - 7], [x - 1, y - 13]], 1.8, s + 12 + i, [0.3, 0.3], { color: "#d8343e" }); }
+  }
+  if (ex.fx8 === "haha" && DET) for (const [i, [dx, dy]] of [[1.12, -0.5], [1.22, -0.15], [1.16, 0.2]].entries()) {
+    const x = H.x + X.d * H.a * dx, y = H.y + H.b * dy; brush(g, [[x, y], [x + X.d * 11, y - 4 + i * 4]], 2.2, s + 20 + i, [0.2, 0.2]);
+  }
+  if (S.readers8) { // half-moon readers perched low on the nose
+    const E = X.E;
+    for (const e of E) {
+      const rx = 9.5 * e.k, y0 = e.y + 4.2 * e.k, y1 = y0 + 9 * e.k;
+      const Gp = shp([[e.x - rx, y0], [e.x + rx, y0], [e.x + rx * 0.82, y1 - 2], [e.x, y1 + 1], [e.x - rx * 0.82, y1 - 2]], s + 30 + e.side, 0.25);
+      ink(g, Gp, { w: 2.4, seed: s + 32 + e.side, pieces: 1, k: 0.35 });
+    }
+    const [a, b] = E[0].x < E[1].x ? E : [E[1], E[0]];
+    brush(g, [[a.x + 9.5 * a.k - 1, a.y + 5 * a.k], [(a.x + b.x) / 2, a.y + 3 * a.k], [b.x - 9.5 * b.k + 1, b.y + 5 * b.k]], 2, s + 36, [0.1, 0.1]);
+    const far = X.t >= 0 ? a : b;
+    brush(g, [[far.x - Math.sign(X.t || 1) * 9.5 * far.k, far.y + 5 * far.k], [H.x - Math.sign(X.t || 1) * H.a * 0.97, far.y - 3]], 1.8, s + 37, [0.1, 0.4]);
+  }
+}
+
+// ---------------------------------------------------------------- props (all our own designs, no brands)
+const FONT8 = { ...FONT5,
+  D: [[[0, 0], [0, 1], [0.3, 1], [0.55, 0.8], [0.6, 0.5], [0.55, 0.2], [0.3, 0], [0, 0]]], Y: [[[0, 0], [0.3, 0.5], [0.6, 0]], [[0.3, 0.5], [0.3, 1]]],
+  L: [[[0, 0], [0, 1], [0.55, 1]]], I: [[[0.3, 0], [0.3, 1]], [[0.1, 0], [0.5, 0]], [[0.1, 1], [0.5, 1]]], K: [[[0, 0], [0, 1]], [[0.6, 0], [0.05, 0.58]], [[0.2, 0.42], [0.6, 1]]],
+  M: [[[0, 1], [0, 0], [0.3, 0.55], [0.6, 0], [0.6, 1]]], "?": [[[0.05, 0.2], [0.15, 0.03], [0.4, 0], [0.58, 0.15], [0.55, 0.35], [0.32, 0.5], [0.3, 0.7]], [[0.3, 0.92], [0.31, 0.98]]],
+};
+function write8(g, text, x, y, h, rot, color, w, seed) { // like write5 with the note letters
+  const c = Math.cos(rot), sn = Math.sin(rot), adv = h * 0.8;
+  let cx = 0;
+  for (const ch of text) {
+    for (const [i, Q] of (FONT8[ch] || []).entries()) {
+      const pts = Q.map(([u, v]) => { const px = cx + u * h, py = (v - 0.5) * h; return [x + px * c - py * sn, y + px * sn + py * c]; });
+      brush(g, pts, w, seed + cx * 3 + i, [0.06, 0.1], { color, jit: 0.1 });
+    }
+    cx += ch === " " ? adv * 0.55 : ch === "?" || ch === "I" ? adv * 0.85 : adv;
+  }
+  return cx;
+}
+const loc8 = (C, rot) => { const c = Math.cos(rot), sn = Math.sin(rot); return (u, v) => [C[0] + u * c - v * sn, C[1] + u * sn + v * c]; };
+function heart8(g, P, cx, cy, r, s, col = HEART8) {
+  const Q = []; for (let i = 0; i <= 32; i++) { const t = (i / 32) * PI * 2, x = 16 * Math.sin(t) ** 3, y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)); Q.push(P(cx + (x * r) / 16, cy + (y * r) / 16)); }
+  const Hs = wobble(Q, 0.25, s, true); fill(g, Hs, col); ink(g, Hs, { w: 1.2, seed: s + 1, pieces: 1, k: 0.3 });
+}
+/** the open note: lined notebook paper (fold creases), "DO YOU / LIKE ME?", [] YES [] NO, a heart. back = the back side (faint mirrored pencil) */
+function noteOpen8(g, C, rot, s, o = {}) {
+  const w = o.w ?? 96, h = o.h ?? 80, P = loc8(C, rot), sc = w / 96;
+  const Q = shp([P(-w / 2, -h / 2), P(w / 2, -h / 2 + 1), P(w / 2 - 1, h / 2), P(-w / 2 + 1, h / 2 - 1)], s, 0.35, true);
+  fill(g, Q, NOTE8);
+  clipTo(g, Q, () => {
+    if (!o.back) { for (let i = 0; i < 6; i++) { const v = -h / 2 + 12 * sc + i * 13 * sc; brush(g, [P(-w / 2, v), P(w / 2, v)], 0.9, s + 1 + i, [0.02, 0.02], { color: NOTE8_LN, jit: 0.04 }); } brush(g, [P(-w / 2 + 11 * sc, -h / 2), P(-w / 2 + 11 * sc, h / 2)], 1, s + 8, [0.02, 0.02], { color: NOTE8_MARGIN, jit: 0.04 }); }
+    brush(g, [P(-w / 2, -h / 2), P(w / 2, h / 2)], 0.8, s + 9, [0.05, 0.05], { color: mix(NOTE8, INK, 0.16), jit: 0.05 }); // fold creases
+    brush(g, [P(w / 2, -h / 2), P(-w / 2, h / 2)], 0.8, s + 10, [0.05, 0.05], { color: mix(NOTE8, INK, 0.16), jit: 0.05 });
+  });
+  ink(g, Q, { w: 1.4, seed: s + 11, pieces: 1, k: 0.3 });
+  const th = 11.5 * sc, lw = 1.9 * sc + 0.3;
+  if (o.back) { // the writing shows through, mirrored and faint
+    const fc = mix(NOTE8, NOTE8_INK, 0.22), Pm = (u, v) => P(-u, v);
+    const mw = (text, u, v, hh) => { const P0 = Pm(u, v); write8(g, text, P0[0], P0[1], hh, rot + PI, fc, lw * 0.8, s + 40); };
+    mw("DO YOU", -w * 0.38, -h * 0.28, th); mw("LIKE ME?", -w * 0.38, -h * 0.06, th);
+    return;
+  }
+  const t0 = P(-w * 0.38, -h * 0.28), t1 = P(-w * 0.38, -h * 0.06);
+  write8(g, "DO YOU", t0[0], t0[1], th, rot, NOTE8_INK, lw, s + 20);
+  write8(g, "LIKE ME?", t1[0], t1[1], th, rot, NOTE8_INK, lw, s + 30);
+  const by = h * 0.25, bs = 8.5 * sc;
+  for (const [u, text, i] of [[-w * 0.4, "YES", 0], [w * 0.06, "NO", 1]]) {
+    const Bx = shp([P(u, by - bs / 2), P(u + bs, by - bs / 2), P(u + bs, by + bs / 2), P(u, by + bs / 2)], s + 40 + i, 0.2, true);
+    ink(g, Bx, { w: 1.5 * sc + 0.2, seed: s + 42 + i, pieces: 1, k: 0.2, color: NOTE8_INK });
+    const tp = P(u + bs + 4 * sc, by); write8(g, text, tp[0], tp[1], th * 0.86, rot, NOTE8_INK, lw, s + 44 + i * 5);
+  }
+  if (o.tick) brush(g, [P(-w * 0.4 + 1, by - 1), P(-w * 0.4 + bs * 0.4, by + bs * 0.4), P(-w * 0.4 + bs * 1.3, by - bs * 0.9)], 2.2 * sc, s + 50, [0.1, 0.3], { color: NOTE8_INK });
+  heart8(g, P, w * 0.33, -h * 0.3, 8 * sc, s + 52);
+}
+/** the note folded into a paper triangle (side ~ size), a little lined paper showing */
+function noteFold8(g, C, rot, s, size = 30) {
+  const P = loc8(C, rot), r = size / 2;
+  const Q = shp([P(-r, r * 0.6), P(r, r * 0.6), P(0, -r * 0.95)], s, 0.2, true);
+  fill(g, Q, NOTE8);
+  clipTo(g, Q, () => { for (let i = 0; i < 3; i++) brush(g, [P(-r, -r * 0.3 + i * r * 0.32), P(r, -r * 0.3 + i * r * 0.32)], 0.8, s + 1 + i, [0.02, 0.02], { color: NOTE8_LN, jit: 0.04 }); });
+  brush(g, [P(-r * 0.5, r * 0.6), P(r * 0.02, -r * 0.2), P(r * 0.5, r * 0.6)], 0.9, s + 5, [0.1, 0.1], { color: mix(NOTE8, INK, 0.3) });
+  ink(g, Q, { w: 1.5, seed: s + 6, pieces: 1, k: 0.3 });
+}
+/** a bouquet held at the grip G, flowers toward angle a: stems, a paper cone, 6 heads, leaves; wilted = heads drooping, faded */
+function bouquet8(g, G, a, s, o = {}) {
+  const u = dirv(a), n = [-u[1], u[0]], P = (t, v) => [G[0] + u[0] * t + n[0] * v, G[1] + u[1] * t + n[1] * v], wl = !!o.wilted, z = o.z ?? 1;
+  const T = (t, v) => P(t * z, v * z);
+  for (let i = -2; i <= 2; i++) brush(g, [T(-17, i * 1.6), T(4, i * 2.2), T(24, i * 4.2)], 2.3, s + i, [0.05, 0.1], { color: wl ? "#6f7a3a" : STEM8 });
+  for (const sd of [-1, 1]) { // leaves
+    const L = shp([T(18, sd * 8), T(28, sd * 20), T(36, sd * 24), T(30, sd * 13)], s + 10 + sd, 0.3);
+    fill(g, L, wl ? "#7a7f3e" : "#5f9a46"); ink(g, L, { w: 1.3, seed: s + 12 + sd, pieces: 1, k: 0.3 });
+  }
+  const heads = [[38, -13], [44, -3], [39, 8], [47, 14], [50, -14], [53, 3]];
+  heads.forEach(([t, v], i) => {
+    const col0 = FLOWER8[(i + (o.mix ?? 0)) % FLOWER8.length], col = wl ? mix(col0, "#8a6a4a", 0.5) : col0;
+    let c = T(t, v); if (wl) c = add(c, [0, 1], (8 + (i % 3) * 4) * z);
+    const R = (wl ? 6 : 7.4) * z, Q = [];
+    for (let j = 0; j <= 30; j++) { const ang = (j / 30) * PI * 2, r = R * (1 + 0.2 * Math.abs(Math.sin(ang * 2.5 + i))); Q.push([c[0] + Math.cos(ang) * r, c[1] + Math.sin(ang) * r * (wl ? 0.75 : 1)]); }
+    const Hd = wobble(Q, 0.3, s + 20 + i, true);
+    fill(g, Hd, col); ink(g, Hd, { w: 1.3, seed: s + 30 + i, pieces: 1, k: 0.3 });
+    dab(g, c[0], c[1] + (wl ? 1 : 0), 2.2 * z, 2.2 * z, col0 === "#f2cf3a" ? "#a8642f" : "#f2cf3a", s + 40 + i);
+  });
+  if (wl && DET) for (let i = 0; i < 3; i++) { const p = add(T(30 + i * 6, -8 + i * 9), [0, 1], 22 + i * 7); const Pt = blob(p[0], p[1], 3, 2, { seed: s + 50 + i, wob: 0.1, rot: i, n: 20 }); fill(g, Pt, mix(FLOWER8[i], "#8a6a4a", 0.5)); ink(g, Pt, { w: 1, seed: s + 54 + i, pieces: 1, k: 0.3 }); }
+  const W2 = shp([T(-14, -6), T(-14, 6), T(29, 18), T(32, 0), T(29, -18)], s + 60, 0.3, true); // the paper cone
+  fill(g, W2, WRAP8); shade(g, W2, { color: WRAP8, s: 2 }); ink(g, W2, { w: 1.6, seed: s + 61, pieces: 1, k: 0.3 });
+  brush(g, [T(-2, -6), T(28, -12)], 1, s + 62, [0.2, 0.2], { color: mix(WRAP8, INK, 0.3) });
+  brush(g, [T(-6, -5.5), T(-6, 5.5)], 3.2, s + 63, [0.05, 0.05], { color: "#d8343e" }); // a ribbon round the cone
+}
+/** a folded newspaper (grey columns, a headline bar; no real title) centred at C, long side along rot */
+function news8(g, C, rot, s, o = {}) {
+  const w = o.w ?? 70, h = o.h ?? 28, P = loc8(C, rot);
+  const Q = shp([P(-w / 2, -h / 2), P(w / 2, -h / 2), P(w / 2, h / 2), P(-w / 2, h / 2)], s, 0.25, true);
+  fill(g, Q, NEWS8); shade(g, Q, { color: NEWS8, s: 2 });
+  brush(g, [P(-w * 0.42, -h * 0.28), P(w * 0.1, -h * 0.28)], 3.4, s + 1, [0.05, 0.05], { color: "#4a4a50" });
+  if (DET) for (let i = 0; i < 3; i++) for (let cI = 0; cI < 3; cI++) brush(g, [P(-w * 0.42 + cI * w * 0.3, h * (-0.02 + i * 0.16)), P(-w * 0.2 + cI * w * 0.3, h * (-0.02 + i * 0.16))], 0.9, s + 3 + i * 3 + cI, [0.1, 0.1], { color: "#8a8a90" });
+  ink(g, Q, { w: 1.6, seed: s + 20, pieces: 1, k: 0.3 });
+  brush(g, [P(-w / 2 + 2, h / 2 - 2), P(w / 2 - 2, h / 2 - 2)], 1, s + 21, [0.1, 0.1], { color: mix(NEWS8, INK, 0.35) }); // the fold edge
+}
+function swoosh8(g, C, a, s) { for (let i = 0; i < 3; i++) { const o = add(C, dirv(a + PI / 2), (i - 1) * 9); brush(g, [add(o, dirv(a), -16 - i * 4), add(o, dirv(a), -40 - i * 6)], 2, s + i, [0.6, 0.1]); } }
+
+// ---------------------------------------------------------------- rig8: holds, anchors, sliding down
+// hold8 = [{ kind, by: "L" | "R" | "both", d, dx, dy, rot, torso: [u, v] (place from the pelvis instead of a hand), pt, layer }]
+// kinds: bouquet (rot = toward the flowers, wilted), noteOpen (w, h, back, tick), noteFold (size), pencil (rot = toward the
+// eraser, len; pts[pt] = the point), news, swoosh, anchor (point only). S.sink8 = slide the upper body down (units x k).
+function rig8(P, S, J) {
+  const k = J.k, pts = J.pts || (J.pts = {}), p8 = (J.p8 = { holds: [] }), hs = 12.5 * k * (P.handK ?? 1), w = W(J);
+  if (S.sink8) {
+    const dy = S.sink8 * k, mv = (p) => { p[1] += dy; };
+    [J.pel, J.chest, J.neckTop].forEach(mv); J.head.y += dy;
+    for (const Ar of J.arms) [Ar.sh, Ar.el, Ar.wr].forEach(mv);
+    for (const L of J.legs) { L.hip[1] += dy; L.kn[1] += dy * 0.35; }
+  }
+  const L = J.arms[0], R = J.arms[1], ang = (Ar) => Ar.def.ha ?? Ar.def.f, at = (Ar, d) => add(Ar.wr, dirv(ang(Ar)), d * hs);
+  for (const h of [].concat(S.hold8 || [])) {
+    const dd = h.d ?? 0.6, A0 = h.torso ? w(h.torso[0] * k, h.torso[1] * k) : h.by === "L" ? at(L, dd) : h.by === "R" ? at(R, dd) : lerpP(at(L, dd), at(R, dd), 0.5);
+    const C = [A0[0] + (h.dx ?? 0), A0[1] + (h.dy ?? 0)];
+    const H8 = { ...h, C };
+    if (h.kind === "pencil") { const len = h.len ?? 44, u = dirv(h.rot ?? -2.3), tk = h.tipK ?? 0.32; H8.T = add(C, u, -len * tk); H8.E = add(C, u, len * (1 - tk)); pts[h.pt || "pencil"] = H8.T; pts[(h.pt || "pencil") + "Top"] = H8.E; }
+    else pts[h.pt || h.kind] = C;
+    p8.holds.push(H8);
+  }
+}
+function props8(g, layer, { P, O, S, J, s }) {
+  const p8 = J.p8 || { holds: [] };
+  for (const [i, h] of p8.holds.entries()) {
+    if ((h.layer || "hand") !== layer) continue;
+    const ss = s + 1700 + i * 40;
+    switch (h.kind) {
+      case "bouquet": bouquet8(g, h.C, h.rot ?? U, ss, { wilted: h.wilted ?? O.col.wilted, z: h.z ?? 1.55, mix: h.mix }); break;
+      case "noteOpen": noteOpen8(g, h.C, h.rot ?? 0, ss, { w: h.w, h: h.h, back: h.back, tick: h.tick }); break;
+      case "noteFold": noteFold8(g, h.C, h.rot ?? 0, ss, h.size); break;
+      case "pencil": stick5(g, h.T, h.E, "pencil", 5.2, ss); break;
+      case "news": news8(g, h.C, h.rot ?? 0, ss, { w: h.w, h: h.h }); break;
+      case "swoosh": swoosh8(g, h.C, h.rot ?? 0, ss); break;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- poses (flag v8)
+// ---- teenBoomer 1962. walkFlowers: 4-frame walk to screen-right (flip the card for screen-left), the bouquet held up in front in
+//   the screen-right hand (pts.flowers = the grip). knock: facing screen-right, the screen-right fist knocking at a door on the right
+//   (pts.knock = the knuckles; frame 0 = on the door, 1 = pulled back), the bouquet in the other hand. freeze: startled, shoulders
+//   up, the bouquet clutched up in front with both hands. sofaFlowers: sitting stiffly on the front edge of a sofa / armchair (seat
+//   contract: pts.seat), the bouquet lying across the knees; 2 frames = the polite nod.
+//   Wilted bouquet: opts.colors = { wilted: true } (or any pose with it), e.g. for the end of the hour.
+const WALK8 = WALK5;
+Object.assign(POSE_DEF, {
+  walkFlowers: { ...V8, turn: 0.3, look: 0.45, legOrder: ["R", "L"], frames: WALK8.map((wk, i) => ({ spine: 0.04, shrug: 7, head: { tilt: 0.03, turn: 0.25, dy: 2 + wk.bob }, legL: wk.legL, legR: wk.legR,
+    hold8: { kind: "bouquet", by: "R", d: 0.25, rot: U + 0.4, pt: "flowers" },
+    armR: A(D - 0.3, U, "grip", { side: -1, at: [38, 62 + wk.bob], ha: -0.5, tip: 0.3, elb: [1, 0.7] }),
+    armL: A(i === 0 ? D + 0.3 : i === 2 ? D - 0.18 : D + 0.06, i === 0 ? D + 0.15 : i === 2 ? D - 0.3 : D + 0.0, "relax", { side: -1 }) })) },
+  knock: { ...V8, turn: 0.45, look: 0.85, frames: [0, 1].map((i) => ({ spine: 0.02 + i * 0.02, shrug: 6, head: { tilt: 0.02, turn: 0.38 },
+    hold8: [{ kind: "bouquet", by: "L", d: 0.25, rot: U - 0.2, pt: "flowers" }, { kind: "anchor", by: "R", d: 0.9, pt: "knock" }],
+    armL: A(D + 0.3, U, "grip", { side: 1, at: [-20, 56], ha: U - 0.45, tip: 0.3, elb: [-1, 0.6] }),
+    armR: A(-0.2, -0.1, "fist", { side: -1, at: [92 - i * 16, 112 - i * 4], ha: -0.15 + i * 0.25, tip: 0.3, elb: [1, 0.7] }), ...LEGS })) },
+  freeze: { ...V8, spine: -0.04, shrug: 13, head: { tilt: -0.05, dy: -3 }, look: 0.5,
+    hold8: { kind: "bouquet", by: "both", d: 0.3, rot: U, pt: "flowers" },
+    armL: A(D + 0.3, U, "grip", { side: 1, at: [-9, 62], ha: 0.1, tip: 0.3, elb: [-1, 0.5] }), armR: A(D - 0.3, U, "grip", { side: -1, at: [9, 58], ha: PI - 0.1, tip: 0.3, elb: [1, 0.5] }),
+    legL: G(D + 0.12, D + 0.04, { dir: -1 }), legR: G(D - 0.12, D - 0.04) },
+  sofaFlowers: { ...V8, sit: true, frames: [0, 1].map((i) => ({ spine: 0.0, shrug: 8, head: { tilt: 0.02, dy: -1 + i * 5 }, look: 0.4,
+    hold8: { kind: "bouquet", by: "L", d: 0.2, rot: -0.1, dy: 2, pt: "flowers" },
+    armL: A(D + 0.3, 0.2, "grip", { side: 1, at: [-44, -6], ha: -0.1, tip: 0.3, elb: [-1, 0.3] }), armR: A(D - 0.3, PI - 0.2, "relax", { side: -1, at: [34, -4], ha: D - 0.2, tip: 0.5, elb: [1, 0.3] }), ...SIT4 })) },
+});
+// ---- dad62 (her dad). doorOpen: in the doorway, the screen-left hand flat on the door edge (pts.door), a folded newspaper in the other
+//   hand (pts.news); stern (eyebrow / judge). armchairTalk: seated in his armchair (pts.seat), 2 frames of animated baseball talk
+//   (a pointing "and then!" / an open hand up); delighted / excited.
+Object.assign(POSE_DEF, {
+  doorOpen: { ...V8, turn: 0.12, spine: 0.0, shrug: 3, head: { tilt: -0.05, turn: 0.22 }, look: 0.35,
+    hold8: [{ kind: "news", by: "R", d: 0.5, rot: D - 0.25, dy: 6, pt: "news" }, { kind: "anchor", by: "L", d: 0.9, pt: "door" }],
+    armL: A(PI, U, "flat", { side: 1, at: [-104, 86], ha: U - 0.1, tip: 0.3, elb: [-0.3, 1] }),
+    armR: A(D - 0.12, D - 0.02, "grip", { side: 1, ha: D - 0.1 }), legL: G(D + 0.08, D + 0.02, { dir: -1 }), legR: G(D - 0.1, D - 0.03) },
+  armchairTalk: { ...V8, sit: true, armsOver: true, frames: [0, 1].map((i) => ({ spine: -0.05, shrug: 4, head: { tilt: i ? 0.1 : -0.06, turn: 0.25, dy: 0 }, look: 0.6,
+    armL: A(D + 0.3, 0.2, "relax", { side: 1, at: [-44, 14], ha: 0.7, tip: 0.4, elb: [-1, 0.2] }),
+    armR: i ? A(-0.6, -1.2, "open", { side: -1, at: [74, 128], ha: -1.1, tip: 0.3, elb: [1, 0.9] }) : A(-0.3, -0.8, "point", { side: -1, at: [80, 108], ha: -0.7, tip: 0.3, elb: [1, 0.9] }), ...SIT4 })) },
+});
+// ---- crush62: stairsWave (standing, knees together, a small shy wave at shoulder height, the other hand at the waist; 2 frames).
+Object.assign(POSE_DEF, {
+  stairsWave: { ...V8, frames: [0, 1].map((i) => ({ spine: 0.03, shrug: 5, head: { tilt: 0.1, turn: 0.15 }, look: 0.5,
+    armL: A(D + 0.3, -0.3, "relax", { side: 1, at: [-4, 44], ha: 0.2, tip: 0.3, elb: [-1, 0.4] }),
+    armR: A(D - 0.2, U, "wave", { side: -1, at: [44, 112 + i * 2], ha: U + 0.3 - i * 0.4, tip: 0.3, elb: [1, 0.6] }),
+    legL: G(D + 0.04, D + 0.02, { dir: -1 }), legR: G(D - 0.03, D + 0.05) })) },
+});
+// ---- the 1986 classroom (school desk contract like writeNote: pts.seat, pts.desk = desk top; the desk is 3D). teenX: deskWrite (pencil
+//   in the screen-left hand, pts.pen = the point; frame 0 eyes on the paper, frame 1 a sideways glance to screen-right), deskPass (2
+//   frames: the folded note handed out to screen-right, pts.note), deskHope (fists under the chin, looking to screen-right), sink (2
+//   frames: sliding down under the desk, hands on the burning cheeks). crushX: deskRead (the open note held up in front, text toward
+//   the viewer, the pencil hovering over YES: pts.note, pts.pencil = the point), deskBlush (both hands over the red face).
+const SEAT8 = { v3: true, v4: true, v6: true, v7: true, v8: true, sit: true };
+Object.assign(POSE_DEF, {
+  deskWrite: { ...SEAT8, v5: true, prop5: "pencil", writer: "L", frames: [
+    { eyesDown: true, look: -0.3, spine: 0.03, shrug: 6, head: { tilt: -0.16, dy: 4, turn: -0.1 }, armL: WRITE_L([-40, -16], 0.15), armR: FLAT_R([44, -1]), ...SIT4 },
+    { look: 1, spine: 0.03, shrug: 6, head: { tilt: 0.04, dy: 3, turn: 0.3 }, armL: WRITE_L([-38, -16], 0.12), armR: FLAT_R([44, -1]), ...SIT4 },
+  ] },
+  deskPass: { ...SEAT8, turn: 0.25, look: 0.9, frames: [0, 1].map((i) => ({ spine: 0.05 + i * 0.05, shrug: 5, head: { tilt: 0.04, turn: 0.32 },
+    hold8: { kind: "noteFold", by: "R", d: 0.9, dy: -6, rot: 0.2, size: 36, pt: "note" },
+    armL: FLAT_L([-30, -1]), armR: A(0.2, -0.1, "grip", { side: -1, at: [70 + i * 30, 58 - i * 4], ha: -0.05, tip: 0.3, elb: [1, 0.3], stretch: true }), ...SIT4 })) },
+  deskHope: { ...SEAT8, armsOver: true, spine: 0.04, shrug: 6, head: { tilt: 0.14, turn: 0.25, dy: 2 }, look: 0.9,
+    armL: A(D + 0.3, U, "fist", { side: 1, at: "mouth", off: [-0.2, 0.78], ha: U + 0.5, tip: 0.3, elb: [-1, 0.8] }),
+    armR: A(D - 0.3, U, "fist", { side: -1, at: "mouth", off: [0.2, 0.78], ha: U - 0.5, tip: 0.3, elb: [1, 0.8] }), ...SIT4 },
+  sink: { ...SEAT8, armsOver: true, frames: [0, 1].map((i) => ({ sink8: 26 + i * 34, spine: 0.06 * (i ? -1 : 1), shrug: 10, head: { tilt: 0.1, dy: 2 }, look: 0,
+    armL: A(D + 0.3, U, "flat", { side: 1, at: "mouth", off: [-0.72, -0.05], ha: U + 0.25, tip: 0.7, elb: [-1, 0.5] }),
+    armR: A(D - 0.3, U, "flat", { side: -1, at: "mouth", off: [0.72, -0.05], ha: U - 0.25, tip: 0.7, elb: [1, 0.5] }), ...SIT4 })) },
+  deskRead: { ...SEAT8, eyesDown: true, frames: [0, 1].map((i) => ({ spine: 0.02, shrug: 5, head: { tilt: 0.06, dy: 4 }, look: -0.1,
+    hold8: [{ kind: "noteOpen", torso: [4, 52], rot: 0.03, w: 96, h: 78, pt: "note" }, { kind: "pencil", by: "L", d: 0.45, rot: PI - 0.95, len: 62, tipK: 0.6, pt: "pencil" }],
+    armR: A(D - 0.3, PI + 0.2, "grip", { side: -1, at: [54, 52], ha: PI - 0.1, tip: 0.25, elb: [1, 0.4] }),
+    armL: A(D + 0.3, -0.2, "grip", { side: 1, at: [-58 + i * 2, 8 + i * 4], ha: -0.95, tip: 0.2, elb: [-1, 0.3] }), ...SIT4 })) },
+  deskBlush: { ...SEAT8, armsOver: true, spine: 0.03, shrug: 8, head: { tilt: 0.12, dy: 3 }, look: 0.4,
+    armL: A(D + 0.3, U, "flat", { side: 1, at: "mouth", off: [-0.42, -0.12], ha: U + 0.2, tip: 0.75, elb: [-1, 0.6] }),
+    armR: A(D - 0.3, U, "flat", { side: -1, at: "mouth", off: [0.42, -0.12], ha: U - 0.2, tip: 0.75, elb: [1, 0.6] }), ...SIT4 },
+});
+// ---- teach85 (outfit teacher1985). snatchNote: frame 0 = the screen-left hand swoops down to a desk at her screen-left and grabs
+//   the open note (pts.note, speed lines), frame 1 = the note pulled up beside her shoulder. readNote: standing, the note held up in
+//   the screen-right hand at chin height (its BACK to us, the writing faintly shows through), reading glasses low on the nose, the
+//   other fist on the hip; 2 frames = mouth shapes (reading aloud); deadpan / judge.
+Object.assign(POSE_DEF, {
+  snatchNote: { ...V8, armsOver: true, frames: [
+    { spine: -0.16, shrug: 4, head: { tilt: -0.12, turn: -0.35, dy: 2 }, look: -0.8, eyesDown: true,
+      hold8: [{ kind: "noteOpen", by: "L", d: 0.6, rot: -0.3, w: 58, h: 47, pt: "note" }, { kind: "swoosh", by: "L", d: 0.4, rot: PI - 0.7, layer: "top" }],
+      armL: A(PI - 0.4, PI - 0.2, "grip", { side: -1, at: [-100, 30], ha: PI - 0.35, tip: 0.3, elb: [-1, -0.3], stretch: true }), armR: HIP_R, ...LEGS },
+    { spine: 0.02, shrug: 4, head: { tilt: 0.0, turn: -0.15 }, look: -0.4,
+      hold8: { kind: "noteOpen", by: "L", d: 0.5, dy: -14, rot: 0.12, w: 58, h: 47, pt: "note" },
+      armL: A(D + 0.4, U, "grip", { side: 1, at: [-48, 116], ha: U - 0.1, tip: 0.3, elb: [-1, 0.6] }), armR: HIP_R, ...LEGS },
+  ] },
+  readNote: { ...V8, fx8: true, readers8: true, frames: [null, "talk7b"].map((m) => ({ mouth7: m, spine: -0.02, shrug: 3, head: { tilt: 0.05, turn: 0.18, dy: 1 }, look: 0.55, eyesDown: true,
+    hold8: { kind: "noteOpen", by: "R", d: 0.55, dx: 24, dy: -24, rot: -0.03, w: 78, h: 64, back: true, pt: "note" },
+    armR: A(D - 0.3, U, "grip", { side: -1, at: [62, 106], ha: U + 0.15, tip: 0.25, elb: [1, 0.7] }), armL: HIP_L, ...LEGS })) },
+});
+// ---- the classmates (any kid / teen id, seated at a desk, pts.seat / pts.desk): laughPoint = leaning back laughing, pointing to
+//   screen-right with the screen-right hand, the other hand on the belly; 2 frames = the laugh bounce (flip the card to point left).
+Object.assign(POSE_DEF, {
+  laughPoint: { ...SEAT8, frames: [0, 1].map((i) => ({ spine: -0.08 + i * 0.05, shrug: 6 + i * 3, head: { tilt: -0.14 + i * 0.12, dy: i * 3, turn: 0.15 }, look: 0.6,
+    armL: A(D + 0.3, 0.3, "flat", { side: 1, at: [-6, 34 - i * 3], ha: 0.1, tip: 0.6, elb: [-1, 0.3] }),
+    armR: A(-0.1, -0.2, "point", { side: -1, at: [96, 98 - i * 6], ha: -0.12, tip: 0.2, elb: [1, 0.3], stretch: true }), ...SIT4 })) },
+});
+// ---- teenMill 2002 at the family PC (desk contract like crtSit: pts.desk = the desk top, pts.keys = the keyboard under the hands, face
+//   in screen light): typeCRT (2 frames, typing, hopeful), despairCRT (hands clutching the head; despair / shock).
+Object.assign(POSE_DEF, {
+  typeCRT: { ...SEAT8, deskK: 0.36, eyesUp: true, frames: [0, 1].map((i) => ({ spine: 0.01, shrug: 3, head: { tilt: 0.02 - i * 0.02, dy: -6 }, look: 0,
+    hold8: { kind: "anchor", by: "both", d: 0.8, pt: "keys" },
+    armL: A(D + 0.3, 0, "flat", { side: 1, at4: "desk", off: [-24, -7 - i * 3], ha: D - 0.6, tip: 0.7, elb: [-1, 0.3] }),
+    armR: A(D - 0.3, PI, "flat", { side: -1, at4: "desk", off: [24, -10 + i * 3], ha: D + 0.6, tip: 0.7, elb: [1, 0.3] }), ...SIT4 })) },
+  despairCRT: { ...SEAT8, deskK: 0.36, armsOver: true, frames: [0, 1].map((i) => ({ spine: 0.02 * (i ? -1 : 1), shrug: 9, head: { tilt: i ? 0.08 : -0.08, dy: 2 }, look: 0,
+    armL: A(PI + 0.6, -0.6, "open", { side: 1, at: "ear", off: [0.05, -0.55], ha: U + 0.6, tip: 0.6, elb: [-1, -0.2], stretch: true }),
+    armR: A(-0.6, PI + 0.6, "open", { side: -1, at: "ear", off: [-0.05, -0.55], ha: U - 0.6, tip: 0.6, elb: [1, -0.2], stretch: true }), ...SIT4 })) },
+});
+// ---- mom02 2002: phoneEarChat (standing, our cordless handset at the ear in the screen-right hand, the other hand gesturing while she
+//   chats happily, oblivious; 2 frames). Pair with chatty.
+Object.assign(POSE_DEF, {
+  phoneEarChat: { ...V8, armsOver: true, prop: "cordless", frames: [0, 1].map((i) => ({ spine: 0.03 - i * 0.03, shrug: 3, head: { tilt: 0.14 - i * 0.04, turn: -0.1 }, look: -0.4,
+    armL: i ? A(D + 0.4, -0.6, "open", { side: 1, at: [-48, 70], ha: U - 0.6, tip: 0.4, elb: [-1, 0.6] }) : A(D + 0.5, 0.6, "fist", { side: 1, at: "hip", ha: 0.55, tip: 0.3, elb: [-1, -0.2] }),
+    armR: A(D - 0.2, U, "grip", { side: -1, at: "ear", off: [0.02, 0.55], ha: U + 0.1, tip: 0.2, elb: [1, 0.9] }),
+    legL: G(D + 0.1, D + 0.02, { dir: -1 }), legR: G(D - 0.04 - i * 0.04, D - 0.02) })) },
+});
+// ---- teenZ 2017 in bed (like bedScroll: soles line = the mattress, blanket over the lap: colors.blanket; pts.seat = the pelvis; the
+//   phone's BACK to us, its screen lighting his face; pts.phone). bedPhone: sitting up against the pillows, the phone up near the face in
+//   both hands, 2 frames = the thumbs typing (hopeful). bedCheck: 3 variants = 0 slumped sideways into the pillow, phone held up in
+//   one hand; 1 head back, the phone face-down on the chest (staring at the ceiling); 2 hunched forward over the phone in the lap.
+Object.assign(POSE_DEF, {
+  bedPhone: { ...BED8, armsOver: true, eyesDown: true, frames: [0, 1].map((i) => ({ spine: -0.08, shrug: 4, head: { tilt: -0.06, dy: 4 }, look: 0,
+    hold7: { kind: "phone", by: "both", d: 0.35, dy: -10, rot: -0.04, w: 40, h: 70, pt: "phone" },
+    armL: ARM6L([-15, 48], -0.3, "grip", { tip: 0.4, ha: -0.5 + i * 0.25 }), armR: ARM6R([17, 48 + (i ? 0 : 3)], PI + 0.3, "grip", { tip: 0.4, ha: PI + 0.5 - i * 0.2 }) })) },
+  bedCheck: { ...BED8, frames: [
+    { spine: -0.3, shrug: 3, head: { rot: -0.58, dy: 10, turn: 0.1 }, look: 0.4,
+      hold7: { kind: "phone", by: "R", d: 0.4, dy: -6, rot: -0.35, w: 40, h: 72, pt: "phone" },
+      armL: ARM6L([-30, 30], 0.6, "relax", { tip: 0.5, ha: 1.2 }), armR: ARM6R([6, 104], PI + 0.3, "grip", { tip: 0.4, ha: -0.4 }) },
+    { spine: -0.06, shrug: -2, head: { tilt: -0.3, dy: 12 }, look: 0, eyesUp: true,
+      hold7: { kind: "phone", torso: [0, 56], rot: 0.05, w: 40, h: 72, glow: false, pt: "phone" },
+      armL: ARM6L([-18, 50], -0.4, "flat", { tip: 0.5, ha: -0.2 }), armR: ARM6R([18, 44], PI + 0.4, "flat", { tip: 0.5, ha: PI + 0.2 }) },
+    { eyesDown: true, spine: 0.1, shrug: 11, head: { tilt: 0.12, dy: 14 }, look: 0,
+      hold7: { kind: "phone", by: "both", d: 0.35, dy: -4, rot: 0.08, w: 40, h: 72, pt: "phone" },
+      armL: ARM6L([-12, 40], -0.4, "grip", { tip: 0.4, ha: -0.5 }), armR: ARM6R([14, 40], PI + 0.4, "grip", { tip: 0.4, ha: PI + 0.5 }) },
+  ] },
+});
+const POSES8 = ["walkFlowers", "knock", "freeze", "sofaFlowers", "doorOpen", "armchairTalk", "stairsWave", "deskWrite", "deskPass", "deskHope", "sink", "deskRead", "deskBlush",
+  "snatchNote", "readNote", "laughPoint", "typeCRT", "despairCRT", "phoneEarChat", "bedPhone", "bedCheck"];
+for (const p of POSES8) { EXTRA_POSES.push(p); POSE_FRAMES[p] = POSE_DEF[p].frames ? POSE_DEF[p].frames.length : 1; }
+Object.assign(POSE_FOOTPRINT, { walkFlowers: 0.42, knock: 0.36, freeze: 0.36, sofaFlowers: 0.44, doorOpen: 0.4, armchairTalk: 0.46, stairsWave: 0.32, deskWrite: 0.42, deskPass: 0.42,
+  deskHope: 0.42, sink: 0.42, deskRead: 0.42, deskBlush: 0.42, snatchNote: 0.46, readNote: 0.36, laughPoint: 0.44, typeCRT: 0.42, despairCRT: 0.42, phoneEarChat: 0.34,
+  bedPhone: 0.66, bedCheck: 0.66 });
+// ==== VIDEO08 END
 
 // ================================================================ contract
 const CUR0 = { DET: 1, LW: LW0, SKIN: "#f0c6a0" };
@@ -4446,10 +4940,12 @@ export function drawExtra(g, opts = {}) {
     const v5 = S.v5 ? (layer) => props5(g, layer, { P, O, S, J, s, ex }) : null; // video 05 props by layer
     const v6 = S.v6 ? (layer) => props6(g, layer, { P, O, S, J, s, ex }) : null; // video 06 props by layer
     const v7 = S.v7 ? (layer) => props7(g, layer, { P, O, S, J, s, ex }) : null; // video 07 props by layer
+    const v8 = S.v8 ? (layer) => props8(g, layer, { P, O, S, J, s, ex }) : null; // video 08 props by layer
     if (v3) v3("back");
     if (v5) v5("back");
     if (v6) v6("back");
     if (v7) v7("back");
+    if (v8) v8("back");
     drawHairBack(g, P, O, J, s + 500);
     for (const a of back) { drawArm(g, a.Ar, P, O, J, a.s); drawHand(g, a.Ar, P, O, J, a.s + 20); }
     for (const L of order) if (L.def.back) drawLeg(g, L, P, O, J, s + 600 + L.side * 30);
@@ -4478,12 +4974,14 @@ export function drawExtra(g, opts = {}) {
     if (v5) v5("hand");
     if (v6) v6("hand");
     if (v7) v7("hand");
+    if (v8) v8("hand");
     for (const a of front) drawHand(g, a.Ar, P, O, J, a.s + 20);
     if (v3) v3("afterHands");
     if (v4) v4("afterHands");
     if (v5) v5("afterHands");
     if (v6) v6("afterHands");
     if (v7) v7("afterHands");
+    if (v8) v8("afterHands");
     if (S.prop === "tablet") { // held from behind: the tablet covers the fingers, the thumbs come over its top edge
       const tx = (J.arms[0].wr[0] + R.wr[0]) / 2, ty = (J.arms[0].wr[1] + R.wr[1]) / 2 + 2;
       tablet(g, tx, ty, s + 830);
@@ -4495,6 +4993,7 @@ export function drawExtra(g, opts = {}) {
     if (v5) v5("top");
     if (v6) v6("top");
     if (v7) v7("top");
+    if (v8) v8("top");
   } finally {
     g.restore();
     DET = CUR0.DET; LW = CUR0.LW; SKIN = CUR0.SKIN;
