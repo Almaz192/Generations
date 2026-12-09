@@ -1,3 +1,19 @@
+# Generations 07 — "How did every generation fake being sick to skip school?" — script v2 (2026-12-10, APPROVED)
+
+User (2026-12-10): hook line 2 "But for one generation, school showed up anyway" and the Gen X/millennials "cereal +
+The Price Is Right" rejected; every generation must use a stereotypical, era-specific trick (relatable, reasonable
+differences). Approved text plan: "Да, озвучивай". Hook = option 1 (one question). Voice text: voice/text_v2.txt.
+
+## VO (157 words)
+HOOK — How did every generation fake being sick to skip school?
+BOOMERS 1962 (strict parents, glass thermometer) — Boomers held the thermometer up to a hot light bulb… just a little too long. A hundred and eight degrees. Mom checked if they were still breathing… and sent them to school.
+GEN X 1986 (latchkey: parents at work) — Gen X didn't need to fool anyone. Mom and Dad were already at work. So they wrote their own sick note… and signed it with Mom's signature. They'd been practicing it for weeks.
+MILLENNIALS 2001 (Mom at home checks the forehead) — Millennials had moms who checked. So right before Mom walked in, they blasted a hair dryer on their forehead. Mom felt it… and let them stay home.
+GEN Z 2017 (soft parents) — Gen Z didn't fake anything. They just told Mom they didn't feel like going. And Mom said… okay.
+GEN ALPHA 2026 (AI) — And Gen Alpha? Mom said no. So they had AI copy her voice and call the school. The school bought it… then sent a link to join class from home. So they're in school anyway. In pajamas.
+
+---
+## v1 (superseded)
 # Generations 07 — "Every generation faked being sick to skip school" — script v1 (2026-12-10)
 
 Approved path: pitch v1 → user: hook 3; Gen X + millennials in one block ("did almost the same thing"); Gen Alpha
