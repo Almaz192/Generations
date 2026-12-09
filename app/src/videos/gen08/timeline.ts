@@ -1,6 +1,5 @@
-// Video 08 "How did every generation ask their crush out?" timeline (script v2, 2026-12-10): every beat is anchored to a
-// word of the voiceover (videos/08-crush-date/voice/words.json: Dan v2, 49.7 s, 151 words; +0.4 s pause inserted after
-// "the internet died"), so a new take re-times the whole edit. Frames are absolute at 30 fps. Anchor grammar:
+// Video 08 "How did every generation ask their crush out?" timeline (script v3, 2026-12-10): every beat is anchored to a
+// word of the voiceover (videos/08-crush-date/voice/words.json: Dan v3, 49.1 s, 155 words), so a new take re-times the whole edit. Frames are absolute at 30 fps. Anchor grammar:
 // engine/words.ts ("word#n" = n-th occurrence, "word>" = its end, "+6"/"-4"). Shot ids follow
 // videos/08-crush-date/shotlist.md. The B.sNN beats are the shot boundaries (director's, fixed). Need another word beat?
 // use T.at("word#n") in your own act file.
@@ -31,18 +30,23 @@ export const B = {
   never: at("never"),
   saw: at("saw"),
   // ---------------- gen x 1986
-  s5: at("gen") - 6,              // 1986 kitchen: the Gen X teen dials the wall phone
+  s5: at("gen") - 6,              // 1986 classroom: the Gen X teen folds her note and it is passed desk to desk to him
   genx: at("gen"),
-  called: at("called"),
-  s5b: at("and#2") - 4,           // she follows the long coiled cord down the hall into the coat closet, sits in the dark
-  stretched: at("stretched"),
-  cord: at("cord"),
-  closet: at("closet"),
-  hear: at("hear"),
-  s6: at("his#2") - 6,            // HIS kitchen: his mom picks up ("Hello?")
-  mom: at("mom"),
-  s6b: at("so#2") - 4,            // the closet: panic, she hangs up
-  hung: at("hung"),
+  passed: at("passed"),
+  note: at("note"),
+  klass: at("class"),
+  s5b: at("do") - 4,              // the note close-up: "Do you like me?  [] YES  [] NO" in her handwriting; he starts to open it
+  like: at("like"),
+  check: at("check"),
+  yes: at("yes"),
+  no: at("no"),
+  s6: at("teacher") - 6,          // the teacher's hand snatches the note
+  teacher: at("teacher"),
+  caught: at("caught"),
+  s6b: at("read") - 2,            // the teacher reads it out loud at the front; the class laughs; she sinks under her desk
+  read1: at("read"),
+  loud: at("loud"),
+  whole: at("whole"),
   // ---------------- millennials 2002
   s7: at("millennials") - 6,      // 2002 family room: the Millennial teen types on the beige family computer (our chat app)
   millennials: at("millennials"),
@@ -53,7 +57,7 @@ export const B = {
   internet: at("internet"),
   line: at("line"),
   s9: at("then#2") - 4,           // one frame: Mom picks up the kitchen phone in the back; the screen dies; his despair
-  mom2: at("mom#2"),
+  mom2: at("mom"),
   died: at("died"),
   // ---------------- gen z 2017
   s10: at("gen#2") - 6,           // 2017 bedroom, night: the Gen Z teen in bed sends "hey" (our DM app)
@@ -61,7 +65,7 @@ export const B = {
   dms: at("dms"),
   hey: at("hey"),
   s11: at("he#3") - 4,            // "Seen" — three days pass (window day/night x3), she keeps checking
-  read: at("read"),
+  read: at("read#2"),
   three: at("three"),
   days: at("days"),
   s12: at("then#3") - 4,          // ping: "lol"; her stone face

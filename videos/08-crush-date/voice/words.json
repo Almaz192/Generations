@@ -3,101 +3,101 @@
 {
 "w": "How",
 "start": 0.0,
-"end": 0.24
+"end": 0.2
 },
 {
 "w": "did",
-"start": 0.24,
+"start": 0.2,
 "end": 0.36
 },
 {
 "w": "every",
 "start": 0.36,
-"end": 0.64
+"end": 0.68
 },
 {
 "w": "generation",
-"start": 0.64,
-"end": 0.98
+"start": 0.68,
+"end": 1.04
 },
 {
 "w": "ask",
-"start": 0.98,
-"end": 1.54
+"start": 1.04,
+"end": 1.56
 },
 {
 "w": "their",
-"start": 1.54,
-"end": 1.78
+"start": 1.56,
+"end": 1.8
 },
 {
 "w": "crush",
-"start": 1.78,
-"end": 2.0
+"start": 1.8,
+"end": 2.02
 },
 {
 "w": "out?",
-"start": 2.0,
-"end": 2.34
+"start": 2.02,
+"end": 2.38
 },
 {
 "w": "In",
-"start": 2.72,
-"end": 2.8
+"start": 2.76,
+"end": 2.84
 },
 {
 "w": "1962,",
-"start": 2.8,
-"end": 3.5
+"start": 2.84,
+"end": 3.48
 },
 {
 "w": "Boomers",
 "start": 4.08,
-"end": 4.56
+"end": 4.44
 },
 {
 "w": "asked",
-"start": 4.56,
-"end": 4.88
+"start": 4.44,
+"end": 4.92
 },
 {
 "w": "in",
-"start": 4.88,
-"end": 5.1
+"start": 4.92,
+"end": 5.12
 },
 {
 "w": "person.",
-"start": 5.1,
-"end": 5.38
+"start": 5.12,
+"end": 5.36
 },
 {
 "w": "He",
-"start": 5.9,
-"end": 5.96
+"start": 5.88,
+"end": 5.92
 },
 {
 "w": "walked",
-"start": 5.96,
-"end": 6.12
+"start": 5.92,
+"end": 6.1
 },
 {
 "w": "to",
-"start": 6.12,
-"end": 6.34
+"start": 6.1,
+"end": 6.32
 },
 {
 "w": "her",
-"start": 6.34,
-"end": 6.42
+"start": 6.32,
+"end": 6.4
 },
 {
 "w": "house",
-"start": 6.42,
-"end": 6.74
+"start": 6.4,
+"end": 6.72
 },
 {
 "w": "and",
-"start": 6.74,
+"start": 6.72,
 "end": 7.04
 },
 {
@@ -107,37 +107,37 @@
 },
 {
 "w": "Her",
-"start": 7.74,
-"end": 7.8
+"start": 7.76,
+"end": 7.82
 },
 {
 "w": "dad",
-"start": 7.8,
-"end": 8.02
+"start": 7.82,
+"end": 8.06
 },
 {
 "w": "opened",
-"start": 8.02,
-"end": 8.22
+"start": 8.06,
+"end": 8.26
 },
 {
 "w": "the",
-"start": 8.22,
-"end": 8.42
+"start": 8.26,
+"end": 8.44
 },
 {
 "w": "door.",
-"start": 8.42,
-"end": 8.64
+"start": 8.44,
+"end": 8.68
 },
 {
 "w": "They",
-"start": 9.02,
-"end": 9.08
+"start": 9.06,
+"end": 9.1
 },
 {
 "w": "talked",
-"start": 9.08,
+"start": 9.1,
 "end": 9.24
 },
 {
@@ -148,257 +148,257 @@
 {
 "w": "baseball",
 "start": 9.52,
-"end": 9.78
+"end": 9.8
 },
 {
 "w": "for",
-"start": 9.78,
+"start": 9.8,
 "end": 10.3
 },
 {
 "w": "an",
 "start": 10.3,
-"end": 10.4
+"end": 10.38
 },
 {
 "w": "hour.",
-"start": 10.4,
-"end": 10.8
+"start": 10.38,
+"end": 10.74
 },
 {
 "w": "He",
-"start": 11.18,
-"end": 11.24
+"start": 11.14,
+"end": 11.2
 },
 {
 "w": "never",
-"start": 11.24,
-"end": 11.4
+"start": 11.2,
+"end": 11.34
 },
 {
 "w": "saw",
-"start": 11.4,
-"end": 11.74
+"start": 11.34,
+"end": 11.72
 },
 {
 "w": "her.",
-"start": 11.74,
-"end": 11.96
+"start": 11.72,
+"end": 11.94
 },
 {
 "w": "Gen",
-"start": 12.36,
-"end": 12.48
+"start": 12.32,
+"end": 12.46
 },
 {
 "w": "X",
-"start": 12.48,
-"end": 12.76
+"start": 12.46,
+"end": 12.72
 },
 {
-"w": "called",
-"start": 12.76,
-"end": 13.14
+"w": "passed",
+"start": 12.72,
+"end": 13.02
 },
 {
-"w": "his",
-"start": 13.14,
-"end": 13.34
-},
-{
-"w": "house,",
-"start": 13.34,
-"end": 13.68
-},
-{
-"w": "and",
-"start": 13.68,
-"end": 14.06
-},
-{
-"w": "stretched",
-"start": 14.06,
-"end": 14.28
-},
-{
-"w": "the",
-"start": 14.28,
-"end": 14.58
-},
-{
-"w": "phone",
-"start": 14.58,
-"end": 14.78
-},
-{
-"w": "cord",
-"start": 14.78,
-"end": 14.98
-},
-{
-"w": "into",
-"start": 14.98,
-"end": 15.26
-},
-{
-"w": "the",
-"start": 15.26,
-"end": 15.38
-},
-{
-"w": "closet",
-"start": 15.38,
-"end": 15.74
-},
-{
-"w": "so",
-"start": 15.74,
-"end": 16.1
-},
-{
-"w": "nobody",
-"start": 16.1,
-"end": 16.42
-},
-{
-"w": "could",
-"start": 16.42,
-"end": 16.76
-},
-{
-"w": "hear.",
-"start": 16.76,
-"end": 16.98
-},
-{
-"w": "His",
-"start": 17.38,
-"end": 17.46
-},
-{
-"w": "mom",
-"start": 17.46,
-"end": 17.68
-},
-{
-"w": "picked",
-"start": 17.68,
-"end": 17.92
-},
-{
-"w": "up.",
-"start": 17.92,
-"end": 18.16
-},
-{
-"w": "So",
-"start": 18.42,
-"end": 18.68
-},
-{
-"w": "they",
-"start": 18.68,
-"end": 19.04
-},
-{
-"w": "hung",
-"start": 19.04,
-"end": 19.22
-},
-{
-"w": "up.",
-"start": 19.22,
-"end": 19.5
-},
-{
-"w": "Millennials",
-"start": 20.12,
-"end": 20.2
-},
-{
-"w": "typed",
-"start": 20.2,
-"end": 20.56
-},
-{
-"w": "it",
-"start": 20.56,
-"end": 20.76
-},
-{
-"w": "on",
-"start": 20.76,
-"end": 20.9
-},
-{
-"w": "AIM,",
-"start": 20.9,
-"end": 21.32
+"w": "him",
+"start": 13.02,
+"end": 13.3
 },
 {
 "w": "a",
-"start": 21.52,
-"end": 21.66
+"start": 13.3,
+"end": 13.36
+},
+{
+"w": "note",
+"start": 13.36,
+"end": 13.6
+},
+{
+"w": "in",
+"start": 13.6,
+"end": 13.76
+},
+{
+"w": "class:",
+"start": 13.76,
+"end": 14.04
+},
+{
+"w": "Do",
+"start": 14.6,
+"end": 14.66
+},
+{
+"w": "you",
+"start": 14.66,
+"end": 14.76
+},
+{
+"w": "like",
+"start": 14.76,
+"end": 14.96
+},
+{
+"w": "me?",
+"start": 14.96,
+"end": 15.16
+},
+{
+"w": "Check",
+"start": 15.54,
+"end": 15.62
+},
+{
+"w": "yes",
+"start": 15.62,
+"end": 15.96
+},
+{
+"w": "or",
+"start": 15.96,
+"end": 16.28
+},
+{
+"w": "no.",
+"start": 16.28,
+"end": 16.52
+},
+{
+"w": "The",
+"start": 16.9,
+"end": 16.92
+},
+{
+"w": "teacher",
+"start": 16.92,
+"end": 17.16
+},
+{
+"w": "caught",
+"start": 17.16,
+"end": 17.52
+},
+{
+"w": "it...",
+"start": 17.52,
+"end": 17.72
+},
+{
+"w": "and",
+"start": 17.72,
+"end": 18.16
+},
+{
+"w": "read",
+"start": 18.16,
+"end": 18.38
+},
+{
+"w": "it",
+"start": 18.38,
+"end": 18.54
+},
+{
+"w": "out",
+"start": 18.54,
+"end": 18.68
+},
+{
+"w": "loud",
+"start": 18.68,
+"end": 18.92
+},
+{
+"w": "to",
+"start": 18.92,
+"end": 19.14
+},
+{
+"w": "the",
+"start": 19.14,
+"end": 19.26
+},
+{
+"w": "whole",
+"start": 19.26,
+"end": 19.52
+},
+{
+"w": "class.",
+"start": 19.52,
+"end": 19.94
+},
+{
+"w": "Millennials",
+"start": 20.46,
+"end": 20.86
+},
+{
+"w": "typed",
+"start": 20.86,
+"end": 21.18
+},
+{
+"w": "it",
+"start": 21.18,
+"end": 21.38
+},
+{
+"w": "on",
+"start": 21.38,
+"end": 21.5
+},
+{
+"w": "AIM,",
+"start": 21.5,
+"end": 22.0
+},
+{
+"w": "a",
+"start": 22.36,
+"end": 22.46
 },
 {
 "w": "chat",
-"start": 21.66,
-"end": 21.82
+"start": 22.46,
+"end": 22.6
 },
 {
 "w": "app",
-"start": 21.82,
-"end": 22.1
+"start": 22.6,
+"end": 22.92
 },
 {
 "w": "on",
-"start": 22.1,
-"end": 22.3
+"start": 22.92,
+"end": 23.1
 },
 {
 "w": "the",
-"start": 22.3,
-"end": 22.38
+"start": 23.1,
+"end": 23.18
 },
 {
 "w": "family",
-"start": 22.38,
-"end": 22.58
+"start": 23.18,
+"end": 23.38
 },
 {
 "w": "computer.",
-"start": 22.58,
-"end": 22.98
+"start": 23.38,
+"end": 23.76
 },
 {
 "w": "Back",
-"start": 23.44,
-"end": 23.58
-},
-{
-"w": "then,",
-"start": 23.58,
-"end": 23.9
-},
-{
-"w": "the",
-"start": 24.08,
-"end": 24.14
-},
-{
-"w": "internet",
-"start": 24.14,
+"start": 24.26,
 "end": 24.36
 },
 {
-"w": "ran",
+"w": "then,",
 "start": 24.36,
-"end": 24.7
-},
-{
-"w": "on",
-"start": 24.7,
-"end": 24.84
+"end": 24.68
 },
 {
 "w": "the",
@@ -406,354 +406,374 @@
 "end": 24.94
 },
 {
-"w": "phone",
-"start": 24.94,
-"end": 25.18
-},
-{
-"w": "line.",
-"start": 25.18,
-"end": 25.42
-},
-{
-"w": "Then",
-"start": 25.84,
-"end": 26.08
-},
-{
-"w": "Mom",
-"start": 26.08,
-"end": 26.36
-},
-{
-"w": "picked",
-"start": 26.36,
-"end": 26.6
-},
-{
-"w": "up",
-"start": 26.6,
-"end": 26.76
-},
-{
-"w": "the",
-"start": 26.76,
-"end": 26.88
-},
-{
-"w": "phone...",
-"start": 26.88,
-"end": 27.14
-},
-{
-"w": "and",
-"start": 27.14,
-"end": 27.74
-},
-{
-"w": "the",
-"start": 27.74,
-"end": 27.9
-},
-{
 "w": "internet",
-"start": 27.9,
-"end": 28.08
+"start": 24.94,
+"end": 25.16
 },
 {
-"w": "died.",
-"start": 28.08,
-"end": 28.5
-},
-{
-"w": "Gen",
-"start": 29.38,
-"end": 29.56
-},
-{
-"w": "Z",
-"start": 29.56,
-"end": 29.88
-},
-{
-"w": "slid",
-"start": 29.88,
-"end": 30.3
-},
-{
-"w": "into",
-"start": 30.3,
-"end": 30.56
-},
-{
-"w": "his",
-"start": 30.56,
-"end": 30.74
-},
-{
-"w": "DMs:",
-"start": 30.74,
-"end": 31.12
-},
-{
-"w": "hey.",
-"start": 31.72,
-"end": 31.8
-},
-{
-"w": "He",
-"start": 32.08,
-"end": 32.24
-},
-{
-"w": "left",
-"start": 32.24,
-"end": 32.38
-},
-{
-"w": "her",
-"start": 32.38,
-"end": 32.56
+"w": "ran",
+"start": 25.16,
+"end": 25.5
 },
 {
 "w": "on",
-"start": 32.56,
-"end": 32.7
+"start": 25.5,
+"end": 25.66
 },
 {
-"w": "read",
-"start": 32.7,
-"end": 32.94
+"w": "the",
+"start": 25.66,
+"end": 25.78
 },
 {
-"w": "for",
-"start": 32.94,
-"end": 33.18
+"w": "phone",
+"start": 25.78,
+"end": 26.0
 },
 {
-"w": "three",
-"start": 33.18,
-"end": 33.42
-},
-{
-"w": "days.",
-"start": 33.42,
-"end": 33.86
+"w": "line.",
+"start": 26.0,
+"end": 26.28
 },
 {
 "w": "Then",
-"start": 34.38,
-"end": 34.54
+"start": 26.66,
+"end": 26.92
 },
 {
-"w": "he",
-"start": 34.54,
-"end": 34.68
+"w": "Mom",
+"start": 26.92,
+"end": 27.12
 },
 {
-"w": "replied:",
-"start": 34.68,
-"end": 34.88
+"w": "picked",
+"start": 27.12,
+"end": 27.36
 },
 {
-"w": "lol.",
-"start": 35.5,
-"end": 35.76
+"w": "up",
+"start": 27.36,
+"end": 27.52
 },
 {
-"w": "Gen",
-"start": 36.7,
-"end": 36.74
+"w": "the",
+"start": 27.52,
+"end": 27.66
 },
 {
-"w": "Alpha",
-"start": 36.74,
-"end": 37.14
-},
-{
-"w": "gifted",
-"start": 37.14,
-"end": 37.48
-},
-{
-"w": "her",
-"start": 37.48,
-"end": 37.82
-},
-{
-"w": "a",
-"start": 37.82,
-"end": 37.96
-},
-{
-"w": "rare",
-"start": 37.96,
-"end": 38.2
-},
-{
-"w": "pet",
-"start": 38.2,
-"end": 38.56
-},
-{
-"w": "in",
-"start": 38.56,
-"end": 38.76
-},
-{
-"w": "Roblox,",
-"start": 38.76,
-"end": 39.34
+"w": "phone...",
+"start": 27.66,
+"end": 27.92
 },
 {
 "w": "and",
-"start": 39.34,
-"end": 39.62
+"start": 27.92,
+"end": 28.42
+},
+{
+"w": "the",
+"start": 28.42,
+"end": 28.52
+},
+{
+"w": "internet",
+"start": 28.52,
+"end": 28.72
+},
+{
+"w": "died.",
+"start": 28.72,
+"end": 29.26
+},
+{
+"w": "Gen",
+"start": 29.68,
+"end": 29.94
+},
+{
+"w": "Z",
+"start": 29.94,
+"end": 30.26
+},
+{
+"w": "slid",
+"start": 30.26,
+"end": 30.66
+},
+{
+"w": "into",
+"start": 30.66,
+"end": 30.92
+},
+{
+"w": "his",
+"start": 30.92,
+"end": 31.1
+},
+{
+"w": "DMs:",
+"start": 31.1,
+"end": 31.46
+},
+{
+"w": "hey.",
+"start": 32.06,
+"end": 32.14
+},
+{
+"w": "He",
+"start": 32.4,
+"end": 32.56
+},
+{
+"w": "left",
+"start": 32.56,
+"end": 32.72
+},
+{
+"w": "her",
+"start": 32.72,
+"end": 32.9
+},
+{
+"w": "on",
+"start": 32.9,
+"end": 33.02
+},
+{
+"w": "read",
+"start": 33.02,
+"end": 33.3
+},
+{
+"w": "for",
+"start": 33.3,
+"end": 33.56
+},
+{
+"w": "three",
+"start": 33.56,
+"end": 33.84
+},
+{
+"w": "days.",
+"start": 33.84,
+"end": 34.3
+},
+{
+"w": "Then",
+"start": 34.78,
+"end": 34.9
+},
+{
+"w": "he",
+"start": 34.9,
+"end": 35.02
+},
+{
+"w": "replied:",
+"start": 35.02,
+"end": 35.22
+},
+{
+"w": "lol.",
+"start": 36.02,
+"end": 36.12
+},
+{
+"w": "Gen",
+"start": 36.96,
+"end": 37.02
+},
+{
+"w": "Alpha",
+"start": 37.02,
+"end": 37.36
+},
+{
+"w": "gifted",
+"start": 37.36,
+"end": 37.72
+},
+{
+"w": "her",
+"start": 37.72,
+"end": 38.06
+},
+{
+"w": "a",
+"start": 38.06,
+"end": 38.2
+},
+{
+"w": "rare",
+"start": 38.2,
+"end": 38.44
+},
+{
+"w": "pet",
+"start": 38.44,
+"end": 38.8
+},
+{
+"w": "in",
+"start": 38.8,
+"end": 38.98
+},
+{
+"w": "Roblox,",
+"start": 38.98,
+"end": 39.44
+},
+{
+"w": "and",
+"start": 39.44,
+"end": 39.84
 },
 {
 "w": "typed:",
-"start": 39.62,
-"end": 39.8
+"start": 39.84,
+"end": 40.02
 },
 {
 "w": "You're",
-"start": 40.28,
-"end": 40.4
+"start": 40.5,
+"end": 40.58
 },
 {
 "w": "so",
-"start": 40.4,
-"end": 40.68
+"start": 40.58,
+"end": 40.84
 },
 {
 "w": "skibidi.",
-"start": 40.68,
-"end": 41.32
+"start": 40.84,
+"end": 41.5
 },
 {
 "w": "Stop",
-"start": 41.6,
-"end": 41.7
+"start": 41.74,
+"end": 41.9
 },
 {
 "w": "fanum",
-"start": 41.7,
-"end": 42.1
+"start": 41.9,
+"end": 42.3
 },
 {
 "w": "taxing",
-"start": 42.1,
-"end": 42.44
+"start": 42.3,
+"end": 42.62
 },
 {
 "w": "my",
-"start": 42.44,
-"end": 42.72
+"start": 42.62,
+"end": 42.88
 },
 {
 "w": "heart.",
-"start": 42.72,
-"end": 43.04
+"start": 42.88,
+"end": 43.18
 },
 {
 "w": "Will",
-"start": 43.48,
-"end": 43.52
+"start": 43.56,
+"end": 43.62
 },
 {
 "w": "you",
-"start": 43.52,
-"end": 43.64
+"start": 43.62,
+"end": 43.72
 },
 {
 "w": "be",
-"start": 43.64,
-"end": 43.78
+"start": 43.72,
+"end": 43.86
 },
 {
 "w": "my",
-"start": 43.78,
-"end": 43.92
+"start": 43.86,
+"end": 43.98
 },
 {
 "w": "sigma?",
-"start": 43.92,
-"end": 44.2
+"start": 43.98,
+"end": 44.26
 },
 {
 "w": "And",
-"start": 45.39,
-"end": 45.48
+"start": 44.84,
+"end": 44.88
 },
 {
 "w": "somehow...",
-"start": 45.48,
-"end": 45.76
+"start": 44.88,
+"end": 45.14
 },
 {
 "w": "it",
-"start": 45.76,
-"end": 46.5
+"start": 45.78,
+"end": 45.98
 },
 {
 "w": "worked.",
-"start": 46.5,
-"end": 46.78
+"start": 45.98,
+"end": 46.26
 },
 {
 "w": "Her",
-"start": 47.28,
-"end": 47.38
+"start": 46.72,
+"end": 46.8
 },
 {
 "w": "dad",
-"start": 47.38,
-"end": 47.58
+"start": 46.8,
+"end": 47.0
 },
 {
 "w": "is",
-"start": 47.58,
-"end": 47.76
+"start": 47.0,
+"end": 47.2
 },
 {
 "w": "still",
-"start": 47.76,
-"end": 48.06
+"start": 47.2,
+"end": 47.42
 },
 {
 "w": "trying",
-"start": 48.06,
-"end": 48.34
+"start": 47.42,
+"end": 47.7
 },
 {
 "w": "to",
-"start": 48.34,
-"end": 48.46
+"start": 47.7,
+"end": 47.82
 },
 {
 "w": "figure",
-"start": 48.46,
-"end": 48.64
+"start": 47.82,
+"end": 48.0
 },
 {
 "w": "out",
-"start": 48.64,
-"end": 48.84
+"start": 48.0,
+"end": 48.2
 },
 {
 "w": "what",
-"start": 48.84,
-"end": 48.98
+"start": 48.2,
+"end": 48.34
 },
 {
 "w": "it",
-"start": 48.98,
-"end": 49.08
+"start": 48.34,
+"end": 48.42
 },
 {
 "w": "means.",
-"start": 49.08,
-"end": 49.28
+"start": 48.42,
+"end": 48.62
 }
 ]
 }

@@ -1,4 +1,10 @@
-# 08 — «How did every generation ask their crush out?» — сценарий v2 (2026-12-10)
+# 08 — «How did every generation ask their crush out?» — сценарий v3 (2026-12-10, озвучен: голос v3 49.1 с)
+
+v3: владельцу не нравится Gen X (шнур в чулан) — нужен самый стереотипный способ поколения. Новый Gen X: записка в классе
+«Do you like me? Check yes or no», учитель перехватывает и читает вслух. Владелец одобрил («I like the Gen X… proceed»); озвучено одним дублем (957 кредитов).
+v3 Gen X: "Gen X passed him a note in class: Do you like me? Check yes or no. The teacher caught it... and read it out loud to the whole class."
+
+## (ниже — v2, озвучен)
 
 v1 (дозвон бумера / микстейп / AIM / промпоузал / iPad) заменён по выбору владельца из `VARIANTS.md`: **B1 X1 M1 Z3**,
 Gen Alpha — по его идее: подарок-питомец в Roblox + брейнрот-признание; поворот — сработал только самый глупый способ.

@@ -1,0 +1,282 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "In 1962,",
+   "f0": 81,
+   "f1": 106
+  },
+  {
+   "text": "Boomers asked",
+   "f0": 121,
+   "f1": 145
+  },
+  {
+   "text": "in person",
+   "f0": 145,
+   "f1": 162
+  },
+  {
+   "text": "He walked",
+   "f0": 176,
+   "f1": 183
+  },
+  {
+   "text": "to her house",
+   "f0": 183,
+   "f1": 201
+  },
+  {
+   "text": "and knocked",
+   "f0": 201,
+   "f1": 219
+  },
+  {
+   "text": "Her dad",
+   "f0": 231,
+   "f1": 240
+  },
+  {
+   "text": "opened the door",
+   "f0": 240,
+   "f1": 270
+  },
+  {
+   "text": "They talked",
+   "f0": 270,
+   "f1": 276
+  },
+  {
+   "text": "about baseball",
+   "f0": 276,
+   "f1": 292
+  },
+  {
+   "text": "for an hour",
+   "f0": 292,
+   "f1": 334
+  },
+  {
+   "text": "He never saw her",
+   "f0": 334,
+   "f1": 370
+  },
+  {
+   "text": "Gen X",
+   "f0": 370,
+   "f1": 382
+  },
+  {
+   "text": "called his house,",
+   "f0": 382,
+   "f1": 409
+  },
+  {
+   "text": "and stretched",
+   "f0": 409,
+   "f1": 427
+  },
+  {
+   "text": "the phone cord",
+   "f0": 427,
+   "f1": 448
+  },
+  {
+   "text": "into the closet",
+   "f0": 448,
+   "f1": 471
+  },
+  {
+   "text": "so nobody could hear",
+   "f0": 471,
+   "f1": 520
+  },
+  {
+   "text": "His mom picked up",
+   "f0": 520,
+   "f1": 552
+  },
+  {
+   "text": "So they hung up",
+   "f0": 552,
+   "f1": 586
+  },
+  {
+   "text": "Millennials",
+   "f0": 603,
+   "f1": 605
+  },
+  {
+   "text": "typed it on AIM,",
+   "f0": 605,
+   "f1": 645
+  },
+  {
+   "text": "a chat app on",
+   "f0": 645,
+   "f1": 668
+  },
+  {
+   "text": "the family computer",
+   "f0": 668,
+   "f1": 690
+  },
+  {
+   "text": "Back then,",
+   "f0": 702,
+   "f1": 721
+  },
+  {
+   "text": "the internet",
+   "f0": 721,
+   "f1": 730
+  },
+  {
+   "text": "ran on the phone line",
+   "f0": 730,
+   "f1": 774
+  },
+  {
+   "text": "Then Mom",
+   "f0": 774,
+   "f1": 790
+  },
+  {
+   "text": "picked up the phone",
+   "f0": 790,
+   "f1": 813
+  },
+  {
+   "text": "and the internet",
+   "f0": 813,
+   "f1": 841
+  },
+  {
+   "text": "died",
+   "f0": 841,
+   "f1": 856
+  },
+  {
+   "text": "Gen Z",
+   "f0": 880,
+   "f1": 895
+  },
+  {
+   "text": "slid into his DMs:",
+   "f0": 895,
+   "f1": 935
+  },
+  {
+   "text": "hey",
+   "f0": 951,
+   "f1": 961
+  },
+  {
+   "text": "He left her",
+   "f0": 961,
+   "f1": 976
+  },
+  {
+   "text": "on read",
+   "f0": 976,
+   "f1": 987
+  },
+  {
+   "text": "for three days",
+   "f0": 987,
+   "f1": 1017
+  },
+  {
+   "text": "Then he replied:",
+   "f0": 1030,
+   "f1": 1047
+  },
+  {
+   "text": "lol",
+   "f0": 1064,
+   "f1": 1074
+  },
+  {
+   "text": "Gen Alpha",
+   "f0": 1100,
+   "f1": 1113
+  },
+  {
+   "text": "gifted her",
+   "f0": 1113,
+   "f1": 1134
+  },
+  {
+   "text": "a rare pet",
+   "f0": 1134,
+   "f1": 1156
+  },
+  {
+   "text": "in Roblox,",
+   "f0": 1156,
+   "f1": 1179
+  },
+  {
+   "text": "and typed:",
+   "f0": 1179,
+   "f1": 1195
+  },
+  {
+   "text": "You're so skibidi",
+   "f0": 1207,
+   "f1": 1247
+  },
+  {
+   "text": "Stop fanum taxing",
+   "f0": 1247,
+   "f1": 1272
+  },
+  {
+   "text": "my heart",
+   "f0": 1272,
+   "f1": 1303
+  },
+  {
+   "text": "Will you",
+   "f0": 1303,
+   "f1": 1308
+  },
+  {
+   "text": "be my sigma?",
+   "f0": 1308,
+   "f1": 1327
+  },
+  {
+   "text": "And somehow",
+   "f0": 1361,
+   "f1": 1372
+  },
+  {
+   "text": "it worked",
+   "f0": 1372,
+   "f1": 1404
+  },
+  {
+   "text": "Her dad",
+   "f0": 1417,
+   "f1": 1426
+  },
+  {
+   "text": "is still trying",
+   "f0": 1426,
+   "f1": 1449
+  },
+  {
+   "text": "to figure out",
+   "f0": 1449,
+   "f1": 1464
+  },
+  {
+   "text": "what it means",
+   "f0": 1464,
+   "f1": 1479
+  }
+ ]
+}

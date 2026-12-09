@@ -4,28 +4,43 @@
  "size": 72,
  "groups": [
   {
+   "text": "How did every",
+   "f0": 0,
+   "f1": 19
+  },
+  {
+   "text": "generation ask",
+   "f0": 19,
+   "f1": 46
+  },
+  {
+   "text": "their crush out?",
+   "f0": 46,
+   "f1": 82
+  },
+  {
    "text": "In 1962,",
-   "f0": 81,
-   "f1": 106
+   "f0": 82,
+   "f1": 105
   },
   {
    "text": "Boomers asked",
    "f0": 121,
-   "f1": 145
+   "f1": 147
   },
   {
    "text": "in person",
-   "f0": 145,
+   "f0": 147,
    "f1": 162
   },
   {
    "text": "He walked",
-   "f0": 176,
-   "f1": 183
+   "f0": 175,
+   "f1": 182
   },
   {
    "text": "to her house",
-   "f0": 183,
+   "f0": 182,
    "f1": 201
   },
   {
@@ -35,248 +50,248 @@
   },
   {
    "text": "Her dad",
-   "f0": 231,
-   "f1": 240
+   "f0": 232,
+   "f1": 241
   },
   {
    "text": "opened the door",
-   "f0": 240,
-   "f1": 270
+   "f0": 241,
+   "f1": 271
   },
   {
    "text": "They talked",
-   "f0": 270,
+   "f0": 271,
    "f1": 276
   },
   {
    "text": "about baseball",
    "f0": 276,
-   "f1": 292
+   "f1": 293
   },
   {
    "text": "for an hour",
-   "f0": 292,
-   "f1": 334
+   "f0": 293,
+   "f1": 333
   },
   {
    "text": "He never saw her",
-   "f0": 334,
-   "f1": 370
+   "f0": 333,
+   "f1": 369
   },
   {
-   "text": "Gen X",
-   "f0": 370,
-   "f1": 382
+   "text": "Gen X passed him",
+   "f0": 369,
+   "f1": 398
   },
   {
-   "text": "called his house,",
-   "f0": 382,
-   "f1": 409
+   "text": "a note in class:",
+   "f0": 398,
+   "f1": 422
   },
   {
-   "text": "and stretched",
-   "f0": 409,
-   "f1": 427
+   "text": "Do you like me?",
+   "f0": 437,
+   "f1": 465
   },
   {
-   "text": "the phone cord",
-   "f0": 427,
-   "f1": 448
+   "text": "Check yes or no",
+   "f0": 465,
+   "f1": 506
   },
   {
-   "text": "into the closet",
-   "f0": 448,
-   "f1": 471
+   "text": "The teacher",
+   "f0": 506,
+   "f1": 514
   },
   {
-   "text": "so nobody could hear",
-   "f0": 471,
-   "f1": 520
+   "text": "caught it",
+   "f0": 514,
+   "f1": 531
   },
   {
-   "text": "His mom picked up",
-   "f0": 520,
-   "f1": 552
+   "text": "and read it out loud",
+   "f0": 531,
+   "f1": 567
   },
   {
-   "text": "So they hung up",
-   "f0": 552,
-   "f1": 586
+   "text": "to the whole class",
+   "f0": 567,
+   "f1": 599
   },
   {
    "text": "Millennials",
-   "f0": 603,
-   "f1": 605
+   "f0": 613,
+   "f1": 625
   },
   {
    "text": "typed it on AIM,",
-   "f0": 605,
-   "f1": 645
+   "f0": 625,
+   "f1": 670
   },
   {
    "text": "a chat app on",
-   "f0": 645,
-   "f1": 668
+   "f0": 670,
+   "f1": 692
   },
   {
    "text": "the family computer",
-   "f0": 668,
-   "f1": 690
+   "f0": 692,
+   "f1": 714
   },
   {
    "text": "Back then,",
-   "f0": 702,
-   "f1": 721
+   "f0": 727,
+   "f1": 744
   },
   {
    "text": "the internet",
-   "f0": 721,
-   "f1": 730
+   "f0": 744,
+   "f1": 754
   },
   {
    "text": "ran on the phone line",
-   "f0": 730,
-   "f1": 774
+   "f0": 754,
+   "f1": 799
   },
   {
    "text": "Then Mom",
-   "f0": 774,
-   "f1": 790
-  },
-  {
-   "text": "picked up the phone",
-   "f0": 790,
+   "f0": 799,
    "f1": 813
   },
   {
-   "text": "and the internet",
+   "text": "picked up the phone",
    "f0": 813,
-   "f1": 841
+   "f1": 837
+  },
+  {
+   "text": "and the internet",
+   "f0": 837,
+   "f1": 861
   },
   {
    "text": "died",
-   "f0": 841,
-   "f1": 856
+   "f0": 861,
+   "f1": 889
   },
   {
    "text": "Gen Z",
-   "f0": 880,
-   "f1": 895
+   "f0": 889,
+   "f1": 907
   },
   {
    "text": "slid into his DMs:",
-   "f0": 895,
-   "f1": 935
+   "f0": 907,
+   "f1": 945
   },
   {
    "text": "hey",
-   "f0": 951,
-   "f1": 961
+   "f0": 961,
+   "f1": 971
   },
   {
    "text": "He left her",
-   "f0": 961,
-   "f1": 976
+   "f0": 971,
+   "f1": 986
   },
   {
    "text": "on read",
-   "f0": 976,
-   "f1": 987
+   "f0": 986,
+   "f1": 998
   },
   {
    "text": "for three days",
-   "f0": 987,
-   "f1": 1017
+   "f0": 998,
+   "f1": 1030
   },
   {
    "text": "Then he replied:",
-   "f0": 1030,
-   "f1": 1047
+   "f0": 1042,
+   "f1": 1058
   },
   {
    "text": "lol",
-   "f0": 1064,
-   "f1": 1074
+   "f0": 1080,
+   "f1": 1086
   },
   {
    "text": "Gen Alpha",
-   "f0": 1100,
-   "f1": 1113
+   "f0": 1108,
+   "f1": 1120
   },
   {
    "text": "gifted her",
-   "f0": 1113,
-   "f1": 1134
+   "f0": 1120,
+   "f1": 1141
   },
   {
    "text": "a rare pet",
-   "f0": 1134,
-   "f1": 1156
+   "f0": 1141,
+   "f1": 1163
   },
   {
    "text": "in Roblox,",
-   "f0": 1156,
-   "f1": 1179
+   "f0": 1163,
+   "f1": 1182
   },
   {
    "text": "and typed:",
-   "f0": 1179,
-   "f1": 1195
+   "f0": 1182,
+   "f1": 1202
   },
   {
    "text": "You're so skibidi",
-   "f0": 1207,
-   "f1": 1247
+   "f0": 1214,
+   "f1": 1251
   },
   {
    "text": "Stop fanum taxing",
-   "f0": 1247,
-   "f1": 1272
+   "f0": 1251,
+   "f1": 1278
   },
   {
    "text": "my heart",
-   "f0": 1272,
-   "f1": 1303
+   "f0": 1278,
+   "f1": 1306
   },
   {
    "text": "Will you",
-   "f0": 1303,
-   "f1": 1308
+   "f0": 1306,
+   "f1": 1311
   },
   {
    "text": "be my sigma?",
-   "f0": 1308,
-   "f1": 1327
+   "f0": 1311,
+   "f1": 1329
   },
   {
    "text": "And somehow",
-   "f0": 1361,
-   "f1": 1372
+   "f0": 1344,
+   "f1": 1355
   },
   {
    "text": "it worked",
    "f0": 1372,
-   "f1": 1404
+   "f1": 1389
   },
   {
    "text": "Her dad",
-   "f0": 1417,
-   "f1": 1426
+   "f0": 1401,
+   "f1": 1409
   },
   {
    "text": "is still trying",
-   "f0": 1426,
-   "f1": 1449
+   "f0": 1409,
+   "f1": 1430
   },
   {
    "text": "to figure out",
-   "f0": 1449,
-   "f1": 1464
+   "f0": 1430,
+   "f1": 1445
   },
   {
    "text": "what it means",
-   "f0": 1464,
-   "f1": 1479
+   "f0": 1445,
+   "f1": 1460
   }
  ]
 }
