@@ -10,15 +10,13 @@ import { B, TOTAL } from "./timeline";
 
 export const GEN_LABELS7 = [
   { name: "BOOMERS", year: "1962", color: "#8fc0ec", from: B.b1, to: B.x1 },
-  { name: "GEN X", year: "1986", color: "#6f9ee0", from: B.x1, to: B.millennials - 2 },
-  { name: "MILLENNIALS", year: "2001", color: "#f0b24a", from: B.millennials - 2, to: B.x2 },
-  { name: "GEN X", year: "1986", color: "#6f9ee0", from: B.x2, to: B.x3 },
-  { name: "MILLENNIALS", year: "2001", color: "#f0b24a", from: B.x3, to: B.z1 },
+  { name: "GEN X", year: "1986", color: "#6f9ee0", from: B.x1, to: B.m1 },
+  { name: "MILLENNIALS", year: "2001", color: "#f0b24a", from: B.m1, to: B.z1 },
   { name: "GEN Z", year: "2017", color: "#c4a8f4", from: B.z1, to: B.a1 },
   { name: "GEN ALPHA", year: "2026", color: "#ff9440", from: B.a1, to: TOTAL },
 ];
-/** the title: first phrase only ("Every generation faked being sick to skip school.") */
-export const TITLE7 = { lines: ["EVERY GENERATION", "FAKED BEING SICK"], from: 0, to: B.h2 };
+/** the title: the hook question ("How did every generation fake being sick to skip school?") */
+export const TITLE7 = { lines: ["HOW DID EVERY GENERATION", "FAKE BEING SICK?"], from: 0, to: B.b1 };
 
 const STROKE = "#1a120e";
 const SHADOW = "6px 7px 9px rgba(0,0,0,1), 6px 7px 9px rgba(0,0,0,0.9), 7px 9px 16px rgba(0,0,0,0.8)";
@@ -33,10 +31,10 @@ export const Title7: React.FC<{ top?: number }> = ({ top = 230 }) => {
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", opacity: Math.min(1, left / 5) }}>
         {TITLE7.lines.map((l, i) => {
-          const t = f - (i ? B.faked - 2 : 0);
+          const t = f - (i ? B.fake - 2 : 0);
           if (t < 0) return <div key={i} style={{ height: 100 }} />;
           return (
-            <div key={i} style={{ fontFamily: DISPLAY, fontSize: i ? 92 : 80, lineHeight: 1.08, color: i ? "#ffd84a" : "#fbf5e6", letterSpacing: 2,
+            <div key={i} style={{ fontFamily: DISPLAY, fontSize: i ? 92 : 66, lineHeight: 1.08, color: i ? "#ffd84a" : "#fbf5e6", letterSpacing: 2,
               WebkitTextStroke: `12px ${STROKE}`, paintOrder: "stroke fill", textShadow: SHADOW, transform: `scale(${POP[t] ?? 1})`, transformOrigin: "50% 50%" }}>{l}</div>
           );
         })}

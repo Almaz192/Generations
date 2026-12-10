@@ -4,284 +4,289 @@
  "size": 72,
  "groups": [
   {
-   "text": "But for one generation,",
-   "f0": 91,
-   "f1": 134
-  },
-  {
-   "text": "school showed up",
-   "f0": 134,
-   "f1": 158
-  },
-  {
-   "text": "anyway",
-   "f0": 158,
-   "f1": 170
-  },
-  {
    "text": "Boomers held",
-   "f0": 184,
-   "f1": 202
+   "f0": 108,
+   "f1": 126
   },
   {
    "text": "the thermometer",
-   "f0": 202,
-   "f1": 219
+   "f0": 126,
+   "f1": 142
   },
   {
    "text": "up to a hot",
-   "f0": 219,
-   "f1": 243
+   "f0": 142,
+   "f1": 168
   },
   {
    "text": "light bulb",
-   "f0": 243,
-   "f1": 270
+   "f0": 168,
+   "f1": 196
   },
   {
    "text": "just a little",
-   "f0": 270,
-   "f1": 302
+   "f0": 196,
+   "f1": 222
   },
   {
    "text": "too long",
-   "f0": 302,
-   "f1": 321
+   "f0": 222,
+   "f1": 241
   },
   {
-   "text": "A hundred and eight",
-   "f0": 334,
-   "f1": 352
+   "text": "A hundred",
+   "f0": 255,
+   "f1": 264
   },
   {
-   "text": "degrees",
-   "f0": 352,
-   "f1": 377
+   "text": "and eight degrees",
+   "f0": 264,
+   "f1": 297
   },
   {
    "text": "Mom checked",
-   "f0": 393,
-   "f1": 405
+   "f0": 313,
+   "f1": 325
   },
   {
    "text": "if they were",
-   "f0": 405,
-   "f1": 418
+   "f0": 325,
+   "f1": 339
   },
   {
    "text": "still breathing",
-   "f0": 418,
-   "f1": 447
+   "f0": 339,
+   "f1": 356
   },
   {
    "text": "and sent them",
-   "f0": 447,
-   "f1": 465
+   "f0": 369,
+   "f1": 388
   },
   {
    "text": "to school",
-   "f0": 465,
-   "f1": 478
+   "f0": 388,
+   "f1": 410
   },
   {
-   "text": "Gen X and",
-   "f0": 496,
-   "f1": 508
+   "text": "Gen X didn't need",
+   "f0": 410,
+   "f1": 440
   },
   {
-   "text": "millennials",
-   "f0": 508,
-   "f1": 522
+   "text": "to fool anyone",
+   "f0": 440,
+   "f1": 458
   },
   {
-   "text": "pulled the same move",
-   "f0": 522,
-   "f1": 564
+   "text": "Mom and Dad",
+   "f0": 473,
+   "f1": 486
   },
   {
-   "text": "They waited",
-   "f0": 564,
-   "f1": 572
+   "text": "were already",
+   "f0": 486,
+   "f1": 501
   },
   {
-   "text": "for Mom",
-   "f0": 572,
-   "f1": 584
+   "text": "at work",
+   "f0": 501,
+   "f1": 513
   },
   {
-   "text": "to leave for work,",
-   "f0": 584,
-   "f1": 616
+   "text": "So they wrote",
+   "f0": 525,
+   "f1": 540
   },
   {
-   "text": "then called",
-   "f0": 616,
-   "f1": 627
+   "text": "their own",
+   "f0": 540,
+   "f1": 552
   },
   {
-   "text": "the school",
-   "f0": 627,
-   "f1": 639
+   "text": "sick note",
+   "f0": 552,
+   "f1": 567
   },
   {
-   "text": "in their",
-   "f0": 639,
-   "f1": 657
+   "text": "and signed it",
+   "f0": 567,
+   "f1": 592
   },
   {
-   "text": "deepest mom voice",
-   "f0": 657,
-   "f1": 692
+   "text": "with Mom's signature",
+   "f0": 592,
+   "f1": 615
   },
   {
-   "text": "Cereal and",
-   "f0": 708,
-   "f1": 725
+   "text": "They'd been",
+   "f0": 629,
+   "f1": 636
   },
   {
-   "text": "The Price Is Right",
-   "f0": 725,
-   "f1": 749
+   "text": "practicing it",
+   "f0": 636,
+   "f1": 656
   },
   {
-   "text": "all day",
-   "f0": 749,
-   "f1": 771
+   "text": "for weeks",
+   "f0": 656,
+   "f1": 671
   },
   {
-   "text": "Gen Z didn't",
-   "f0": 784,
-   "f1": 806
+   "text": "Millennials",
+   "f0": 696,
+   "f1": 697
   },
   {
-   "text": "even get",
-   "f0": 806,
-   "f1": 815
+   "text": "had moms",
+   "f0": 697,
+   "f1": 718
   },
   {
-   "text": "out of bed",
-   "f0": 815,
-   "f1": 829
+   "text": "who checked",
+   "f0": 718,
+   "f1": 735
   },
   {
-   "text": "They texted Mom,",
-   "f0": 829,
+   "text": "So right before",
+   "f0": 751,
+   "f1": 768
+  },
+  {
+   "text": "Mom walked in,",
+   "f0": 768,
+   "f1": 799
+  },
+  {
+   "text": "they blasted",
+   "f0": 799,
+   "f1": 813
+  },
+  {
+   "text": "a hair dryer",
+   "f0": 813,
+   "f1": 843
+  },
+  {
+   "text": "on their forehead",
+   "f0": 843,
    "f1": 868
   },
   {
-   "text": "I don't feel good",
+   "text": "Mom felt it",
    "f0": 868,
-   "f1": 897
+   "f1": 891
   },
   {
-   "text": "from upstairs",
-   "f0": 897,
-   "f1": 923
+   "text": "and let them",
+   "f0": 891,
+   "f1": 913
   },
   {
-   "text": "She texted back",
-   "f0": 945,
-   "f1": 962
+   "text": "stay home",
+   "f0": 913,
+   "f1": 932
   },
   {
-   "text": "a thumbs-up",
-   "f0": 962,
-   "f1": 994
+   "text": "Gen Z didn't",
+   "f0": 932,
+   "f1": 961
   },
   {
-   "text": "And Gen Alpha?",
-   "f0": 994,
+   "text": "fake anything",
+   "f0": 961,
+   "f1": 977
+  },
+  {
+   "text": "They just told Mom",
+   "f0": 990,
+   "f1": 1008
+  },
+  {
+   "text": "they didn't",
+   "f0": 1008,
    "f1": 1021
   },
   {
-   "text": "They have AI",
+   "text": "feel like going",
    "f0": 1021,
-   "f1": 1044
+   "f1": 1050
   },
   {
-   "text": "It copied",
-   "f0": 1062,
-   "f1": 1069
+   "text": "And Mom said",
+   "f0": 1050,
+   "f1": 1075
   },
   {
-   "text": "Mom's voice",
-   "f0": 1069,
-   "f1": 1091
+   "text": "okay",
+   "f0": 1075,
+   "f1": 1088
   },
   {
-   "text": "and made a video",
-   "f0": 1091,
-   "f1": 1116
+   "text": "And Gen Alpha?",
+   "f0": 1101,
+   "f1": 1132
   },
   {
-   "text": "of her calling",
-   "f0": 1116,
-   "f1": 1135
+   "text": "Mom said no",
+   "f0": 1132,
+   "f1": 1170
   },
   {
-   "text": "them in sick",
-   "f0": 1135,
-   "f1": 1167
-  },
-  {
-   "text": "The school",
-   "f0": 1167,
-   "f1": 1174
-  },
-  {
-   "text": "bought it",
-   "f0": 1174,
+   "text": "So they had AI",
+   "f0": 1170,
    "f1": 1194
   },
   {
-   "text": "Then the Chromebook",
-   "f0": 1213,
-   "f1": 1240
+   "text": "copy her voice",
+   "f0": 1194,
+   "f1": 1227
   },
   {
-   "text": "dinged",
-   "f0": 1240,
+   "text": "and call the school",
+   "f0": 1227,
+   "f1": 1251
+  },
+  {
+   "text": "The school",
+   "f0": 1263,
    "f1": 1270
   },
   {
-   "text": "Feel better!",
+   "text": "bought it",
    "f0": 1270,
-   "f1": 1280
+   "f1": 1285
   },
   {
-   "text": "Here's your link",
-   "f0": 1293,
-   "f1": 1306
+   "text": "then sent a link",
+   "f0": 1285,
+   "f1": 1321
   },
   {
    "text": "to join class",
-   "f0": 1306,
-   "f1": 1322
+   "f0": 1321,
+   "f1": 1340
   },
   {
    "text": "from home",
-   "f0": 1322,
-   "f1": 1338
+   "f0": 1340,
+   "f1": 1369
   },
   {
    "text": "So they're",
-   "f0": 1353,
-   "f1": 1365
+   "f0": 1369,
+   "f1": 1384
   },
   {
-   "text": "in school",
-   "f0": 1365,
-   "f1": 1374
-  },
-  {
-   "text": "anyway",
-   "f0": 1374,
-   "f1": 1386
+   "text": "in school anyway",
+   "f0": 1384,
+   "f1": 1404
   },
   {
    "text": "In pajamas",
-   "f0": 1402,
-   "f1": 1419
+   "f0": 1417,
+   "f1": 1434
   }
  ]
 }

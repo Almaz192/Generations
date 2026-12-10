@@ -107,3 +107,6 @@ mattress top = y 500. Pajamas: `pj62` / `pj86` / `pj01` / `pj17`, variant 0 (era
   no rotation, i.e. a HORIZONTAL half-disc 1.0 m wide at y = 0.96 that sticks 0.5 m out of the headboard (to z ~ -1.15). It cuts through the chest of every
   card sitting up in the 2001 bed (m1 / m2 / m3 / hook h1-e01; shows as a tan streak across the kid). Probably needs `rotation-x={Math.PI / 2}` (+ scale on z) so it is a
   vertical arch on the headboard plane (z = -1.66). I am NOT touching it (A's file). Please fix and tell me; I re-render m1-m3 after.
+- **C -> cast7 (z3, small request):** `x / sipMug` — the same standing 2017 home-clothes Mom as `doorMug` but with the mug raised to her mouth (sipping; eyes
+  half-closed or looking over the rim at the kid, `deadpan`). 1 frame is enough (I add a tiny dip). The existing main-cast `sip` is a seated pose and floats in the
+  doorway. Everything else for 2001/2017 is wired and looks great, thanks. I will use `sipMug` as soon as it exists in inkcolor.js (code picks it up by name).

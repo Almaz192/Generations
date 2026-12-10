@@ -1,4 +1,4 @@
-// Video 07 "Every generation faked being sick to skip school" — the edit. The acts (one owner each, acts/*.tsx) are merged
+// Video 07 "How did every generation fake being sick to skip school?" — the edit. The acts (one owner each, acts/*.tsx) are merged
 // in time order and must tile [0, TOTAL) exactly; every frame comes from timeline.ts beats (anchored to the voice words).
 // Era changes crossfade (ERA_XFADE) with a grade wave (eras.ts eraGradeIn). Title + captions + generation label burned in
 // (Captions.tsx); SFX / music added in the mix. Director's file: agents do not edit it.
@@ -9,13 +9,14 @@ import { TOTAL } from "./timeline";
 import { actHook } from "./acts/hook";
 import { act62 } from "./acts/a62";
 import { actX } from "./acts/ax";
+import { actM } from "./acts/am";
 import { act17 } from "./acts/a17";
 import { act26 } from "./acts/a26";
 import { Gen07Text } from "./Captions";
 
 export const GEN07_FRAMES = TOTAL;
 
-export const SHOTS7: Shot[] = [...actHook(), ...act62(), ...actX(), ...act17(), ...act26()].sort((a, b) => a.from - b.from);
+export const SHOTS7: Shot[] = [...actHook(), ...act62(), ...actX(), ...actM(), ...act17(), ...act26()].sort((a, b) => a.from - b.from);
 
 SHOTS7.forEach((s, i) => {
   const prev = i ? SHOTS7[i - 1].to : 0;

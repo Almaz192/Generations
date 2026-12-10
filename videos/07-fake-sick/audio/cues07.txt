@@ -1,0 +1,115 @@
+   0.00s  f    0  (music: 1962 celesta swing, tape-stop on the uh-oh, deadpan vibes for Mom, sad music box on the porch)
+   0.00s  f    0  bed amb_bedroom98 -18 LU -> f370
+   0.00s  f    0  bed amb_suburb_morning -21 LU -> f111
+   0.03s  f    1  cough_boy[0.00-0.40] -4LU fake cough 1 (hook)
+   0.54s  f   16  cough_kid[1.99-2.50] -4LU fake cough 2 (hook)
+   0.57s  f   17  soft era shimmer -15LU
+   0.87s  f   26  cough_kid[2.56-3.05] -4LU fake cough 3 (hook)
+   1.34s  f   40  cough_boy[1.13-1.60] -4LU fake cough 4 (hook)
+   1.37s  f   41  soft era shimmer -15LU
+   1.94s  f   58  cough_kid[3.13-3.60] -4LU fake cough 5 (hook)
+   1.97s  f   59  soft era shimmer -15LU
+   2.53s  f   76  soft era shimmer -15LU
+   2.54s  f   76  cough_boy[2.29-2.70] -2LU fake cough 6 (hook)
+   2.77s  f   83  cough_boy[2.70-3.30] -1LU fake cough 7 (hook)
+   3.43s  f  103  bulb hum (swells to f259) -> f364
+   3.47s  f  104  soft era shimmer -14LU
+   3.90s  f  117  ~glass tick against the bulb -22LU
+   4.77s  f  143  ~glass tick against the bulb -20LU
+   5.77s  f  173  ~glass tick against the bulb -18LU
+   6.63s  f  199  ~the silver line climbs (rise) -10LU
+   7.17s  f  215  ~glass tick against the bulb -18LU
+   8.63s  f  259  ~top of the thermometer: ping at 108 -7LU
+   9.03s  f  271  ~uh-oh (falling plucks + gulp) -7LU
+  10.17s  f  305  ~Mom bends in (air) -22LU
+  10.40s  f  312  ~Mom's cardigan at the bedside -20LU
+  11.37s  f  341  ~Mom's hand under his nose: a held breath -14LU
+  11.53s  f  346  ~the dread: he freezes (dun-dun) -11LU
+  11.80s  f  354  ~he gulps -16LU
+  11.90s  f  357  bus_stop[1.20-3.00] -12LU the school bus brakes at the curb (key)
+  12.07s  f  362  bed amb_suburb_morning -13 LU -> f413
+  12.10s  f  363  screen_door[5.30-6.60] -8LU the porch screen door slaps shut (key)
+  12.20s  f  366  bus_stop[8.30-9.50] -12LU the bus door hisses open
+  12.49s  f  375  footsteps_concrete[0.16-0.50] -14LU a porch step, trudging
+  12.86s  f  386  footsteps_concrete[0.94-1.28] -14LU a porch step, trudging
+  13.22s  f  397  footsteps_concrete[1.66-2.00] -14LU a porch step, trudging
+  13.27s  f  398  ~sent to school: a gentle sad let-down -10LU
+  13.37s  f  401  bed amb_kitchen62 -15 LU -> f697
+  13.43s  f  403  fridge hum 1986 -> f693
+  13.50s  f  405  wall clock tick-tock every second (1986)
+  13.53s  f  406  car_backout[5.80-11.00] -24LU parents' car, far away, gone (before 'work')
+  13.53s  f  406  soft era shimmer -13LU
+  13.63s  f  409  cereal_crunch[0.50-1.45] -9LU cereal pours into the bowl
+  15.30s  f  459  ~spoon in the bowl -15LU
+  16.80s  f  504  ~note magnet -20LU
+  16.87s  f  506  paper_rustle[0.20-0.70] -22LU the note on the fridge
+  17.63s  f  529  pencil_writing[0.50-1.47] -11LU she writes the sick note (pencil)
+  18.87s  f  566  ~she swaps to the pen: click-click -12LU
+  19.17s  f  575  pen_writing[0.12-1.02] -9LU she signs 'Mom'
+  19.93s  f  598  ~the grown-up signature flourish: swish -8LU
+  20.84s  f  625  pages_flip_thud[0.80-1.70] -14LU the practice page is turned toward us (page flip)
+  20.98s  f  630  chair_creak[0.10-1.00] -10LU she leans back in the chair (proud)
+  21.30s  f  639  paper_rustle[0.15-0.90] -19LU the page settles
+  22.90s  f  687  bed amb_bedroom98 -14 LU -> f931
+  23.07s  f  692  soft era shimmer -13LU
+  23.54s  f  706  door_creak_steps[4.06-4.34] -19LU Mom's slow steps in the hall (far)
+  23.90s  f  717  ~the thermometer taps the mug in Mom's hand -21LU
+  24.14s  f  724  door_creak_steps[4.46-4.74] -19LU Mom's slow steps in the hall (far)
+  26.70s  f  801  hair_dryer on f801 -> off f856 (key)
+  28.44s  f  853  door_creak_steps[4.06-4.31] -11LU Mom's hurried footsteps in the hall
+  28.60s  f  858  ~he shoves the dryer under the blanket -12LU
+  28.60s  f  858  door_creak_steps[4.46-4.71] -11LU Mom's hurried footsteps in the hall
+  28.64s  f  859  door_creak_steps[0.10-1.70] -11LU the door creaks open (key)
+  28.70s  f  861  ~the dryer thuds into the bed -11LU
+  28.77s  f  863  door_creak_steps[4.68-4.93] -11LU Mom's hurried footsteps in the hall
+  28.90s  f  867  door_creak_steps[5.14-5.39] -11LU Mom's hurried footsteps in the hall
+  29.17s  f  875  ~her palm lands on his forehead -10LU
+  29.40s  f  882  ~Mom flinches: hot! -12LU
+  29.50s  f  885  ~'eep': a tiny cartoon yelp (not a voice) -11LU
+  30.53s  f  916  ~her hand lifts -18LU
+  30.53s  f  916  ~his tiny sly smile: a wink ting -12LU
+  30.77s  f  923  bed amb_bedroom98 -17 LU -> f1102
+  30.93s  f  928  soft era shimmer -13LU
+  31.17s  f  935  ~phone swipe -13LU
+  31.53s  f  946  ~phone swipe -13LU
+  31.87s  f  956  ~phone swipe -13LU
+  32.00s  f  960  ~a tap on the screen -22LU
+  32.30s  f  969  ~phone swipe -13LU
+  32.60s  f  978  ~phone swipe -13LU
+  33.10s  f  993  ~phone swipe -13LU
+  33.23s  f  997  ~a tap on the screen -22LU
+  33.47s  f 1004  ~phone swipe -13LU
+  33.90s  f 1017  ~phone swipe -13LU
+  34.17s  f 1025  ~'don't feel like it' shrug: a sigh -13LU
+  34.23s  f 1027  ~she shrugs (duvet) -16LU
+  35.07s  f 1052  ~an awkward tick-tock -20LU
+  35.57s  f 1067  ~an awkward tick-tock -20LU
+  35.73s  f 1072  ~Mom's shrug (cardigan) -15LU
+  36.00s  f 1080  ~Mom sips her coffee -9LU
+  36.02s  f 1081  footsteps_concrete[0.16-0.50] -17LU Mom walks off (wood floor)
+  36.29s  f 1089  footsteps_concrete[0.94-1.28] -17LU Mom walks off (wood floor)
+  36.47s  f 1094  bed amb_bedroom26 -16 LU -> f1263
+  36.50s  f 1095  ~the door settles -19LU
+  36.57s  f 1097  soft era shimmer -13LU
+  36.64s  f 1099  cough_boy[2.29-2.70] -3LU Alpha's theatrical cough 1
+  37.04s  f 1111  cough_kid[3.13-3.60] -3LU Alpha's theatrical cough 2
+  38.20s  f 1146  ~Mom shakes her head (hair + arms) -17LU
+  38.37s  f 1151  ~his face drops: a small let-down -9LU
+  39.17s  f 1175  ~he clicks the MIMIC app -9LU
+  39.30s  f 1179  ~the app opens: little sparkle -16LU
+  39.80s  f 1194  ~AI processing (copying her voice) -9LU
+  40.93s  f 1228  ~VOICE COPIED: success chime -6LU
+  41.10s  f 1233  ~the call rings (school office) -8LU
+  41.87s  f 1256  bed amb_office -12 LU -> f1303
+  42.33s  f 1270  ~the secretary clicks -8LU
+  42.43s  f 1273  ~EXCUSED: approved ding-ding -6LU
+  42.80s  f 1284  ~she clicks again: CLASS LINK SENT -8LU
+  43.23s  f 1297  bed amb_bedroom26 -17 LU -> f1478
+  43.30s  f 1299  ~NEW EMAIL: notification ding -5LU
+  44.50s  f 1335  ~he clicks JOIN CLASS -7LU
+  44.60s  f 1338  class_call[1.30-6.27] -10LU the class on his Chromebook speaker: chatter + the teacher
+  44.60s  f 1338  ~video-call join tone -6LU
+  45.00s  f 1350  ~his face falls: dead inside (wah-wah) -5LU
+  46.33s  f 1390  ~the slow pull back into the hook framing -19LU
+  47.40s  f 1422  ~a weak sigh in pajamas -14LU
+  48.80s  f 1464  ~the button: the tune's last notes (loops into the hook) -10LU
