@@ -116,11 +116,11 @@ function peopleX3(_f: number): CrowdPerson[] {
 const PAGE_AT: V3 = [0.74, TOP86, 0.3], PAGE_ROT = 0;
 const NOTE3_AT: V3 = [1.08, TOP86, 0.3], NOTE3_ROT = 0.1;
 function camX3() {
-  const m0 = X3 + 2, m1 = B.weeks + 8;
+  const m0 = X3 + 1, m1 = M1 - 1; // director: spread over the whole shot (QA: background speed was 18 px/frame)
   // start low and close, level with the top of the upright notebook page (her head is hidden behind it); then rise + pull back so her
   // whole face comes up over the page's top edge (never cut by the frame), ending high and wide with the papers out of the bottom
   const P0: V3 = [0.8, 0.98, 0.95], L0: V3 = [0.8, 0.99, 0.35];
-  const P1: V3 = [0.8, 1.62, 1.55], L1: V3 = [0.8, 1.1, -0.95];
+  const P1: V3 = [0.8, 1.5, 1.45], L1: V3 = [0.8, 1.08, -0.95];
   return { cam: [{ f: X3, pos: dolly(P0, P1, m0, m1), look: dolly(L0, L1, m0, m1), fov: 34 }], dof: { blur: 3, focus: (f: number) => lerp3([0.74, 0.92, 0.3], [0.8, 1.15, -0.95], glide((f - X3 - 8) / 36)) } };
 }
 
