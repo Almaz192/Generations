@@ -71,3 +71,5 @@ stern judge eyebrow deadpan despair excited joy tired uhoh smug`…). `mortified
 
 ## Requests
 (location agents append here: what they need, for which shot)
+- (agent A, s1 open = the loop frame, optional) `dad62` / `armchairPaper`: seated in the armchair (pts.seat, cell y 404), a folded
+  newspaper lowered onto the lap in both hands, a stern glance over it at the viewer; `stern`. Now: `sofaSit` + a 3D newspaper.
