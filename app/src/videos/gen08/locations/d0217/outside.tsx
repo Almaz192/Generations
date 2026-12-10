@@ -74,8 +74,8 @@ export const Outside: React.FC<{ tod: number }> = ({ tod }) => {
     <NoInk>
       <mesh material={sky} renderOrder={-10}><sphereGeometry args={[120, 32, 16]} /></mesh>
       {stars.map((s, i) => <mesh key={i} position={[s[0], s[1], s[2]]} material={m.star} renderOrder={-9}><circleGeometry args={[s[3], 6]} /></mesh>)}
-      <mesh position={[-14, 30, -100]} material={m.moon} renderOrder={-9}><circleGeometry args={[3.2, 28]} /></mesh>
-      <mesh position={[18, 34, -100]} material={m.sun} renderOrder={-9}><circleGeometry args={[5.5, 28]} /></mesh>
+      <mesh position={[-3, 20, -100]} material={m.moon} renderOrder={-9}><circleGeometry args={[4.4, 28]} /></mesh>
+      <mesh position={[3, 21, -100]} material={m.sun} renderOrder={-9}><circleGeometry args={[6, 28]} /></mesh>
       {Object.entries(g.geo).map(([k, geo]) => <mesh key={k} geometry={geo} material={(m as unknown as Record<string, THREE.Material>)[k]} />)}
       {g.wins.map((w, i) => <mesh key={i} position={w.p} material={w.lit ? m.lit : m.dark}><planeGeometry args={[w.w, w.h]} /></mesh>)}
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.02, -14]} material={m.lawn}><planeGeometry args={[90, 24]} /></mesh>
@@ -83,7 +83,7 @@ export const Outside: React.FC<{ tod: number }> = ({ tod }) => {
       <mesh position={[-1.5, 2.6, -11.5]} material={m.pole}><cylinderGeometry args={[0.07, 0.09, 5.2, 8]} /></mesh>
       <mesh position={[-1.5, 5.15, -11.9]} material={m.lamp}><boxGeometry args={[0.5, 0.12, 0.3]} /></mesh>
       {/* the big tree outside the window, a little to the right of it */}
-      <group position={[3.6, 0, -9]}>
+      <group position={[5.2, 0, -9]}>
         <mesh geometry={g.trunk.trunk} material={m.trunk} />
         {[[0, 5.2, 0, 2.3], [-1.3, 4.5, 0.4, 1.7], [1.4, 4.7, -0.3, 1.8]].map(([x, y, z, r], i) => <mesh key={i} position={[x, y, z]} material={m.leaf}><sphereGeometry args={[r, 14, 10]} /></mesh>)}
       </group>

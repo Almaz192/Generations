@@ -85,8 +85,8 @@ export function drawChat(g: CanvasRenderingContext2D, f: number, b: ChatBeats) {
   const lines: [string, string, string][] = [["jess_xo", "#c43a52", "hey!! did u see the new ep"], ["me", "#1f4fa8", "ya lol so good"], ["jess_xo", "#c43a52", "omg i know!! ok brb"]];
   let y = LY + 26;
   for (const [who, col, what] of lines) {
-    text(g, who + ":", LX + 10, y, { size: 27, color: col });
-    text(g, what, LX + 10 + textW(g, who + ":", 27) + 10, y, { size: 27, color: INK });
+    text(g, who + ":", LX + 10, y, { size: 29, color: col });
+    text(g, what, LX + 10 + textW(g, who + ":", 29) + 10, y, { size: 29, color: INK });
     y += 34;
   }
   if (sent) {
@@ -100,10 +100,10 @@ export function drawChat(g: CanvasRenderingContext2D, f: number, b: ChatBeats) {
   const IX = X + 10, IY = Y + 290, IW = W - 20, IH = 62;
   B.fill(g, rect(IX, IY, IW, IH), "#ffffff"); B.outline(g, rect(IX, IY, IW, IH), { w: 2.6, seed: 58, color: "#4a463a", k: 0.25 });
   const shown = sent ? "" : msg.slice(0, n);
-  text(g, shown, IX + 12, IY + 32, { size: 36, color: INK });
+  text(g, shown, IX + 12, IY + 33, { size: 44, color: INK });
   if (!sent && (n < msg.length || Math.floor(f / 8) % 2 === 0)) {
-    const cx = IX + 12 + textW(g, shown, 36) + 3;
-    B.stroke(g, [[cx, IY + 12], [cx, IY + 52]], { w: 3, seed: 59, color: INK, taper: [0, 0] });
+    const cx = IX + 12 + textW(g, shown, 44) + 3;
+    B.stroke(g, [[cx, IY + 10], [cx, IY + 54]], { w: 3, seed: 59, color: INK, taper: [0, 0] });
   }
   // ---- buttons + status
   const down = f >= b.send && f < b.send + 3;
@@ -122,18 +122,17 @@ export function drawChat(g: CanvasRenderingContext2D, f: number, b: ChatBeats) {
     const u = pop(clamp01((f - b.dead) / 5), 1.6), s = 0.82 + 0.18 * u;
     g.save(); g.translate(CW / 2, 240); g.scale(s, s); g.translate(-CW / 2, -240);
     g.fillStyle = "rgba(20,24,40,0.28)"; g.fillRect(0, 0, CW, CH);
-    panel(g, 118, 118, 404, 232, 8, GREY, { lw: 3.4, seed: 70, wob: 0.5 });
-    B.fill(g, B.roundPoly(rect(122, 122, 396, 38), 6), "#b02a2a");
-    text(g, "Chirp!", 138, 142, { size: 27, color: "#ffffff" });
-    // red circle with an X
-    const ci = B.blob(184, 232, 30, 30, { seed: 71, wob: 0.03 });
-    B.fill(g, ci, "#d33a2a"); B.outline(g, ci, { w: 3, seed: 72, color: INK, k: 0.3 });
-    B.stroke(g, [[170, 218], [198, 246]], { w: 7, seed: 73, color: "#ffffff", taper: [0.05, 0.05] });
-    B.stroke(g, [[198, 218], [170, 246]], { w: 7, seed: 74, color: "#ffffff", taper: [0.05, 0.05] });
-    text(g, "Connection lost", 232, 214, { size: 40, font: DISPLAY, color: INK });
-    text(g, "Your message was not sent.", 232, 254, { size: 27, color: "#3a362c" });
-    panel(g, 240, 288, 120, 42, 6, "#ece8dc", { lw: 2.6, seed: 75, wob: 0.4 });
-    text(g, "OK", 300, 310, { size: 30, color: INK, align: "center" });
+    panel(g, 70, 96, 500, 262, 8, GREY, { lw: 3.6, seed: 70, wob: 0.5 });
+    B.fill(g, B.roundPoly(rect(74, 100, 492, 42), 6), "#b02a2a");
+    text(g, "Chirp!", 92, 122, { size: 30, color: "#ffffff" });
+    const ci = B.blob(140, 226, 36, 36, { seed: 71, wob: 0.03 });
+    B.fill(g, ci, "#d33a2a"); B.outline(g, ci, { w: 3.4, seed: 72, color: INK, k: 0.3 });
+    B.stroke(g, [[123, 209], [157, 243]], { w: 8, seed: 73, color: "#ffffff", taper: [0.05, 0.05] });
+    B.stroke(g, [[157, 209], [123, 243]], { w: 8, seed: 74, color: "#ffffff", taper: [0.05, 0.05] });
+    text(g, "Connection lost", 198, 196, { size: 54, font: DISPLAY, color: INK });
+    text(g, "Your message was not sent.", 198, 250, { size: 34, color: "#3a362c" });
+    panel(g, 250, 296, 140, 44, 6, "#ece8dc", { lw: 2.8, seed: 75, wob: 0.4 });
+    text(g, "OK", 320, 319, { size: 32, color: INK, align: "center" });
     g.restore();
   }
 }

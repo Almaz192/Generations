@@ -175,8 +175,8 @@ export const Bedroom8: React.FC<Bedroom8Props> = ({ tod = 0, lights = 1, doorOpe
   return (
     <group>
       {rig ? (
-        <LookRig look="interior" keyColor={mixHex("#8fa8e8", "#ffe6bd", tod)} sunWorld={[0.15, 0.55, -1]} keyI={0.16 + 1.2 * tod} fillI={0.3 + 0.5 * tod}
-          sky={mixHex("#3a4668", "#e8f0ff", tod)} ground={mixHex("#2a2430", "#9a8a78", tod)} target={[0.9, 0.9, -1.0]} shadowSize={4.5} background={false} envI={0.22 + 0.2 * tod} />
+        <LookRig look="interior" keyColor={mixHex("#8fa8e8", "#ffe6bd", tod)} sunWorld={[0.15, 0.55, -1]} keyI={0.3 + 1.3 * tod} fillI={0.55 + 0.6 * tod}
+          sky={mixHex("#3a4668", "#e8f0ff", tod)} ground={mixHex("#2a2430", "#9a8a78", tod)} target={[0.9, 0.9, -1.0]} shadowSize={4.5} background={false} envI={0.3 + 0.3 * tod} />
       ) : null}
       <RoomShell dress="boy17" doorOpen={doorOpen} env={0.3 + 0.15 * tod} />
       <Outside tod={tod} />
@@ -193,7 +193,7 @@ export const Bedroom8: React.FC<Bedroom8Props> = ({ tod = 0, lights = 1, doorOpe
       <FairySwag a={[-0.2, H - 0.12, Z0 + 0.04]} b={[2.72, H - 0.12, Z0 + 0.04]} n={5} sag={0.16} light={0.55 * fairy} lights={3} />
       <FairySwag a={[X1 - 0.04, 1.56, -2.2]} b={[X1 - 0.04, 1.56, -0.5]} n={3} sag={0.12} light={0.45 * fairy} lights={2} seed={5} />
       {/* the window's light: cold moon glow by night, warm daylight by day (a visible source: the window) */}
-      <pointLight position={[0.9, 1.5, Z0 + 0.35]} color={mixHex("#4a6ac8", "#fff0d4", tod)} intensity={0.35 + 3.2 * tod} distance={4.5} decay={2} />
+      <pointLight position={[0.9, 1.5, Z0 + 0.35]} color={mixHex("#4a6ac8", "#fff0d4", tod)} intensity={0.5 + 4.5 * tod} distance={5} decay={2} />
     </group>
   );
 };
