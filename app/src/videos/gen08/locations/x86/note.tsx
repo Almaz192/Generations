@@ -39,13 +39,15 @@ export const noteTex = (stage: 0 | 1 | 2) => paintTex(`g08-note-${stage}`, PW, P
   }
 });
 /** the plain outside of the folded note (tiny blue scribble + heart doodle on the flap) */
-const foldTex = () => paintTex("g08-note-fold", 256, 256, (g) => {
-  g.fillStyle = "#fbf8ec"; g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 6; i++) { g.fillStyle = "rgba(100,140,200,0.5)"; g.fillRect(0, 30 + i * 40, 256, 3); }
-  heart(g, 128, 120, 34, PINK, 41, 0.1);
+const foldTex = () => paintTex("g08-note-fold2", 256, 256, (g) => {
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 6; i++) { g.fillStyle = "rgba(100,140,200,0.35)"; g.fillRect(0, 30 + i * 40, 256, 3); }
+  heart(g, 128, 150, 44, PINK, 41, 0.1);
+  // thin ink outline along the triangle's edges (uv (0,0) (1,0) (.5,1) = canvas (0,256) (256,256) (128,0))
+  g.strokeStyle = "#2c1a12"; g.lineWidth = 9; g.lineJoin = "round"; g.beginPath(); g.moveTo(4, 252); g.lineTo(252, 252); g.lineTo(128, 6); g.closePath(); g.stroke();
 });
 
-const mat = (map: THREE.Texture) => new THREE.MeshStandardMaterial({ map, roughness: 0.92, side: THREE.DoubleSide });
+const mat = (map: THREE.Texture, glow = 0) => new THREE.MeshStandardMaterial({ map, roughness: 0.92, side: THREE.DoubleSide, emissive: glow ? "#ffffff" : "#000000", emissiveMap: glow ? map : null, emissiveIntensity: glow });
 
 /** orientation (quaternion) with the plane's +z toward `normal` and its +y toward `up` */
 export function facing(normal: V3, up: V3 = [0, 1, 0]): THREE.Quaternion {
@@ -65,9 +67,9 @@ export type NoteProps = {
   curl?: number;           // 0..1 slight bend while it is shaken open / snatched
 };
 /** the note is a bit bigger folded (cartoon exaggeration so the hand-off reads in a wide shot) */
-export const foldScale = (fold: number) => 1 + 0.55 * Math.max(0, Math.min(1, fold / 3));
+export const foldScale = (fold: number) => 1 + 0.9 * Math.max(0, Math.min(1, fold / 3));
 export const Note: React.FC<NoteProps> = ({ pos, normal = [0, 1, 0], up = [0, 0, 1], stage = 2, fold = 0, scale = 1, roll = 0, curl = 0 }) => {
-  const mats = useMemo(() => ({ s0: mat(noteTex(0)), s1: mat(noteTex(1)), s2: mat(noteTex(2)), fold: mat(foldTex()) }), []);
+  const mats = useMemo(() => ({ s0: mat(noteTex(0)), s1: mat(noteTex(1)), s2: mat(noteTex(2)), fold: mat(foldTex(), 0.4) }), []);
   const tri = useMemo(() => {
     // a thin triangular prism (the classic football fold): front / back faces carry the paper texture, three sides
     const sd = 0.135, h = sd * 0.866, t = 0.004;
@@ -130,4 +132,21 @@ export const Pencil3: React.FC<{ pos: V3; dir?: V3; len?: number }> = ({ pos, di
       <mesh material={m.e} position-y={0.02 + len + 0.006}><cylinderGeometry args={[0.0042, 0.0042, 0.012, 8]} /></mesh>
     </group>
   );
+};
+
+/** the BACK of the note (plain lined paper, a faint heart showing through, no letters). It is laid over the teacher's
+ *  readNote card, whose own drawn note shows the writing faintly mirrored through the paper: this plane covers it. The
+ *  lower-left corner is cut out so the card's fist stays in front of the paper. 0.36 x 0.31 m, faces the viewer. */
+const backTex = () => paintTex("g08-note-back", 360, 310, (g) => {
+  g.clearRect(0, 0, 360, 310);
+  g.fillStyle = "#f6f2e4"; g.fillRect(0, 0, 360, 310);
+  for (let i = 0; i < 7; i++) { g.fillStyle = "rgba(110,140,190,0.30)"; g.fillRect(0, 46 + i * 38, 360, 2.2); }
+  heart(g, 180, 150, 46, "rgba(224,82,122,0.16)", 51, 0.1, 2);
+  // fist cut-out (alpha 0): the card's hand is drawn over the lower-left corner of its note
+  g.save(); g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000";
+  g.beginPath(); g.ellipse(34, 286, 64, 52, 0, 0, Math.PI * 2); g.fill(); g.restore();
+});
+export const BackNote: React.FC<{ pos: V3; yaw: number; w?: number; h?: number }> = ({ pos, yaw, w = 0.36, h = 0.31 }) => {
+  const m = useMemo(() => new THREE.MeshStandardMaterial({ map: backTex(), roughness: 0.92, alphaTest: 0.5, side: THREE.DoubleSide }), []);
+  return <mesh material={m} position={pos} rotation={[0, yaw, 0.0]}><planeGeometry args={[w, h]} /></mesh>;
 };

@@ -1,32 +1,36 @@
    0.00s  f    0  bed amb_suburb_morning -21 LU -> f80
-   0.07s  f    2  ~fast pull-back off her dad (key) -8LU
    0.13s  f    4  paper_rustle[0.15-0.70] -22LU dad's newspaper
-   0.80s  f   24  soft era shimmer -12LU
-   1.27s  f   38  soft era shimmer -12LU
-   1.73s  f   52  soft era shimmer -12LU
-   2.20s  f   66  soft era shimmer -12LU
+   0.13s  f    4  ~fast pull-back off her dad (key) -8LU
+   1.00s  f   30  soft era shimmer -12LU
+   1.40s  f   42  soft era shimmer -12LU
+   1.77s  f   53  soft era shimmer -12LU
+   2.17s  f   65  soft era shimmer -12LU
    2.57s  f   77  bed amb_suburb_sunset -13 LU -> f172
    2.63s  f   79  soft era shimmer -10LU
-   2.79s  f   84  footsteps_concrete[0.16-0.50] -12LU his footsteps on the sidewalk
-   3.23s  f   97  footsteps_concrete[0.91-1.25] -12LU his footsteps on the sidewalk
-   3.66s  f  110  footsteps_concrete[1.73-2.07] -12LU his footsteps on the sidewalk
-   4.09s  f  123  footsteps_concrete[2.41-2.75] -12LU his footsteps on the sidewalk
-   4.53s  f  136  footsteps_concrete[0.16-0.50] -12LU his footsteps on the sidewalk
-   4.96s  f  149  footsteps_concrete[0.91-1.25] -12LU his footsteps on the sidewalk
-   5.39s  f  162  footsteps_concrete[1.73-2.07] -12LU his footsteps on the sidewalk
+   2.76s  f   83  footsteps_concrete[0.16-0.50] -12LU his footsteps on the sidewalk
+   3.26s  f   98  footsteps_concrete[0.91-1.25] -12LU his footsteps on the sidewalk
+   3.76s  f  113  footsteps_concrete[1.73-2.07] -12LU his footsteps on the sidewalk
+   4.26s  f  128  footsteps_concrete[2.41-2.75] -12LU his footsteps on the sidewalk
+   4.76s  f  143  footsteps_concrete[0.16-0.50] -12LU his footsteps on the sidewalk
+   5.26s  f  158  footsteps_concrete[0.91-1.25] -12LU his footsteps on the sidewalk
    5.67s  f  170  bed amb_suburb_morning -15 LU -> f269
-   5.76s  f  173  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
-   6.22s  f  187  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
+   5.69s  f  171  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
+   5.86s  f  176  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
+   6.02s  f  181  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
+   6.29s  f  189  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
+   6.59s  f  198  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
+   6.89s  f  207  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
+   7.09s  f  213  footsteps_concrete[0.91-1.25] -11LU a porch step (wood)
    7.22s  f  217  door_knock[0.35-0.95] -1LU three knocks (key)
    7.87s  f  236  door_creak_steps[0.10-1.60] -7LU the front door creaks open (key)
    8.00s  f  240  ~her dad! (dun-dun) -9LU
    8.90s  f  267  TV baseball game 1962 (small speaker)
-   9.77s  f  293  ~the mantel clock spins an hour -11LU
-  10.63s  f  319  ~the clock chimes once -14LU
-  11.87s  f  356  ~she waves; he never sees her (wah-wah) -9LU
+  10.27s  f  308  ~the mantel clock spins an hour -11LU
+  10.87s  f  326  ~the clock chimes once -14LU
+  11.17s  f  335  ~she waves; he never sees her (wah-wah) -9LU
   12.13s  f  364  bed amb_classroom -14 LU -> f612
+  12.13s  f  364  pencil_writing[0.50-1.17] -11LU she writes the note
   12.20s  f  366  soft era shimmer -10LU
-  12.33s  f  370  pencil_writing[0.50-0.97] -11LU she writes the note
   12.87s  f  386  paper_rustle[0.10-0.90] -10LU the note is folded
   13.22s  f  397  ~the note passes a desk -15LU
   13.30s  f  399  paper_rustle[0.15-0.50] -14LU hand to hand
@@ -34,8 +38,8 @@
   13.67s  f  410  paper_rustle[0.30-0.65] -14LU hand to hand
   13.95s  f  419  ~the note passes a desk -15LU
   14.03s  f  421  paper_rustle[0.45-0.80] -14LU hand to hand
-  14.57s  f  437  paper_rustle[0.20-1.10] -8LU he unfolds it
-  15.67s  f  470  pencil_writing[2.00-2.35] -10LU the pencil touches the YES box
+  14.47s  f  434  paper_rustle[0.20-1.10] -8LU he unfolds it
+  15.53s  f  466  pencil_writing[2.00-2.35] -10LU the pencil touches the YES box
   16.98s  f  509  ~the teacher's hand (key) -7LU
   17.00s  f  510  paper_slap[0.50-1.00] -5LU the note is snatched (key)
   17.23s  f  517  ~the class inhales -13LU
@@ -43,36 +47,36 @@
   19.33s  f  580  class_laugh[0.15-2.00] +0LU the whole class laughs (key)
   20.27s  f  608  bed amb_bedroom98 -19 LU -> f888
   20.33s  f  610  soft era shimmer -10LU
-  20.83s  f  625  laptop_typing[0.20-2.67] -9LU typing on the family computer
-  24.20s  f  726  dial-up modem screech (key)
-  27.13s  f  814  ~Mom picks up the kitchen phone (click) -9LU
-  27.33s  f  820  modem_dialup[4.40-6.00] -11LU modem noise in her ear
+  20.93s  f  628  laptop_typing[0.20-2.53] -9LU typing on the family computer
+  24.13s  f  724  dial-up modem screech (key)
+  27.07s  f  812  ~Mom picks up the kitchen phone (click) -9LU
+  27.27s  f  818  modem_dialup[4.40-6.00] -11LU modem noise in her ear
   29.07s  f  872  ~the internet dies (key) -1LU
   29.17s  f  875  ~screen powers down -9LU
   29.53s  f  886  bed amb_bedroom98 -14 LU -> f1135
   29.60s  f  888  soft era shimmer -10LU
-  31.17s  f  935  phone_typing[0.00-1.00] -9LU she types 'hey'
-  32.30s  f  969  ~sent (key) -3LU
-  32.60s  f  978  bed amb_dusk_crickets -18 LU -> f1013
+  31.20s  f  936  phone_typing[0.00-0.93] -9LU she types 'hey'
+  32.23s  f  967  ~sent (key) -3LU
+  32.60s  f  978  bed amb_dusk_crickets -18 LU -> f1011
   32.87s  f  986  ~'Seen' -10LU
-  33.67s  f 1010  bed amb_suburb_morning -18 LU -> f1028
-  33.67s  f 1010  phone_typing[0.00-0.25] -12LU she checks the phone again
-  34.17s  f 1025  bed amb_dusk_crickets -18 LU -> f1039
+  33.60s  f 1008  bed amb_suburb_morning -18 LU -> f1028
+  33.60s  f 1008  phone_typing[0.00-0.25] -12LU she checks the phone again
+  34.17s  f 1025  bed amb_dusk_crickets -18 LU -> f1037
   34.17s  f 1025  phone_typing[0.00-0.25] -12LU she checks the phone again
-  34.53s  f 1036  bed amb_suburb_morning -18 LU -> f1047
-  34.53s  f 1036  phone_typing[0.00-0.25] -12LU she checks the phone again
-  34.80s  f 1044  phone_typing[0.00-0.25] -12LU she checks the phone again
+  34.47s  f 1034  bed amb_suburb_morning -18 LU -> f1045
+  34.47s  f 1034  phone_typing[0.00-0.25] -12LU she checks the phone again
+  34.73s  f 1042  phone_typing[0.00-0.25] -12LU she checks the phone again
   36.10s  f 1083  ~a reply! (ping, key) -1LU
-  36.97s  f 1109  ~lol. (dead thump) -8LU
+  36.43s  f 1093  ~lol. (dead thump) -8LU
   37.73s  f 1132  bed amb_bedroom26 -16 LU -> f1427
   37.80s  f 1134  soft era shimmer -10LU
   38.37s  f 1151  ~gift sparkle (key) -7LU
   39.47s  f 1184  ~a RARE pet (game fanfare) -8LU
-  41.23s  f 1237  phone_typing[0.30-1.43] -10LU tablet typing
+  41.27s  f 1238  phone_typing[0.30-1.40] -10LU tablet typing
   42.43s  f 1273  ~chat line appears -11LU
   42.73s  f 1282  phone_typing[1.30-2.67] -10LU tablet typing
   44.17s  f 1325  ~chat line appears -11LU
-  44.47s  f 1334  phone_typing[2.20-2.70] -10LU tablet typing
+  44.47s  f 1334  phone_typing[2.20-2.87] -10LU tablet typing
   45.07s  f 1352  ~SEND (key) -2LU
   45.90s  f 1377  ~the wait: heartbeat -9LU
   46.37s  f 1391  ~the wait: heartbeat -9LU
@@ -81,8 +85,8 @@
   47.23s  f 1417  ~hearts pop up -10LU
   47.24s  f 1417  kid_yes[0.60-1.60] +0LU Alpha: 'Yesss!' (key)
   47.47s  f 1424  bed amb_bedroom26 -19 LU -> f1523
+  47.57s  f 1427  ~tablet tap -12LU
   48.00s  f 1440  ~tablet tap -12LU
-  48.47s  f 1454  ~tablet tap -12LU
-  48.57s  f 1457  ~tablet tap -12LU
-  48.83s  f 1465  ~dad's confused 'hmm' (cartoon accent, not a voice) -5LU
+  48.43s  f 1453  ~tablet tap -12LU
+  49.20s  f 1476  ~dad's confused 'hmm' (cartoon accent, not a voice) -5LU
   49.77s  f 1493  ~the tune's first notes: loops into the hook -11LU

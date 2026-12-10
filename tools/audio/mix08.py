@@ -754,23 +754,23 @@ def build_music():
 
 # ============================================================ event frames (defaults on word beats; the picture replaces them)
 s_ = B
-EV = dict(
-    pull1=(2, 26), wave1=(24, 38, 52, 66),
-    steps2=tuple(range(s_["s2"] + 8, s_["s3"] - 4, 13)),
-    climb3=(s_["s3"] + 4, s_["s3"] + 18), knock3=s_["knocked"] + 8, door3=s_["dad"] + 5,
-    tv4=(s_["s4"], s_["s5"]), clock4=(s_["hour"] - 18, s_["hour"] + 8), wave4=s_["saw"] + 16,
-    write5=(s_["s5"] + 6, s_["passed"] + 2), fold5=s_["passed"] + 4, pass5=(s_["note"] - 2, s_["note"] + 9, s_["klass"] + 8),
-    unfold5b=s_["s5b"] + 3, check5b=s_["check"] + 4,
-    snatch6=s_["caught"] - 2, read6=s_["read1"] + 2, laugh6=s_["whole"] + 2,
-    type7=(s_["aim"] - 20, s_["computer"] - 2), modem8=(s_["s8"] + 2, s_["s9"] + 4),
-    pickup9=s_["mom2"] + 6, died9=s_["died"] + 10,
-    type10=(s_["dms"] - 4, s_["hey"] - 4), send10=s_["hey"] + 3, seen11=s_["s11"] + 8,
-    days11=(s_["read"] + 6, s_["three"] + 4, s_["days"] + 6, s_["days"] + 14), ping12=s_["replied"] + 10, lol12=s_["lol"],
-    gift13=s_["gifted"] + 4, pet13=s_["pet"] + 2,
-    type14=((s_["typed"] + 14, s_["skibidi"] + 18), (s_["stop"], s_["heart"] + 8)), line14=(s_["skibidi"] + 20, s_["heart"] + 10),
-    type14b=(s_["s14b"] + 2, s_["sigma"]), send14b=s_["sigma"] + 6, beat15=(s_["somehow"] + 2, s_["somehow"] + 16),
-    worked15=s_["worked"] + 5, yes15=s_["worked"] + 13,
-    taps16=(s_["s16"] + 16, s_["s16"] + 30, s_["figure"] - 6), hm16=s_["figure"] + 2, end16=s_["means"] + 12,
+EV = dict(   # exact frames from the picture agents' reports (draft 1)
+    pull1=(4, 27), wave1=(30, 42, 53, 65),
+    steps2=tuple(range(84, 166, 15)),
+    climb3=(172, 177, 182, 190, 199, 208, 214), knock3=219, door3=240,
+    tv4=(s_["s4"], s_["s5"]), clock4=(308, 326), wave4=335,
+    write5=(364, 384), fold5=386, pass5=(399, 410, 421),
+    unfold5b=434, check5b=466,
+    snatch6=513, read6=547, laugh6=580,
+    type7=(628, 698), modem8=(724, 796),
+    pickup9=812, died9=872,
+    type10=(936, 964), send10=970, seen11=986,
+    days11=(1008, 1025, 1034, 1042), ping12=1083, lol12=1089,
+    gift13=1151, pet13=1184,
+    type14=((1238, 1271), (1282, 1323)), line14=(1273, 1325),
+    type14b=(1334, 1354), send14b=1355, beat15=(1377, 1391),
+    worked15=1413, yes15=1421,
+    taps16=(1427, 1440, 1453), hm16=1476, end16=s_["means"] + 12,
 )
 
 

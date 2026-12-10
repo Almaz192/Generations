@@ -2,7 +2,8 @@
 // tighter four rows (layout.ts SEATS86). Nothing of video 04 is edited: everything is imported.
 import React from "react";
 import { Classroom, DeskClutter } from "../../../gen04/locations/school/classroom";
-import { Desks } from "../../../gen04/locations/school/desks";
+import { Desks86 } from "./Desks86";
+import { Floor86 } from "./Floor86";
 import { Backpack, TrashCan } from "../../../gen04/locations/school/parts";
 import { SEATS86, ERA86 } from "./layout";
 
@@ -11,7 +12,8 @@ const ALL20 = Array.from({ length: 20 }, (_, i) => i);
 export const Room86: React.FC<{ lf: number; clutterSkip?: number[]; shafts?: number; hide?: number[] }> = ({ lf, clutterSkip = [], shafts = 0.07, hide = [] }) => (
   <group>
     <Classroom era={ERA86} lf={lf} hideDesks={ALL20} hideChairs={ALL20} clutter={false} shafts={shafts} />
-    <Desks era={ERA86} seats={SEATS86} hide={hide} hideChairs={hide} />
+    <Floor86 />
+    <Desks86 seats={SEATS86} hide={hide} />
     <DeskClutter era={ERA86} seats={SEATS86} skip={[...clutterSkip, ...hide]} />
     {/* the aisle between the board and the front row: lived-in, not an empty floor */}
     <Backpack pos={[1.9, 0, -1.25]} rot={[0, 0.5, 0.04]} color="#3a5a9a" seed={3} />

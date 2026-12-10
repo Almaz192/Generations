@@ -14,7 +14,7 @@ import { B } from "../timeline";
 import { ERA_XFADE, eraGradeIn, ERA_GRADE } from "../eras";
 import { SEATS86, SEAT, CHAIN, LIGHT } from "../locations/x86/layout";
 import { Room86 } from "../locations/x86/Room86";
-import { Note } from "../locations/x86/note";
+import { Note, BackNote } from "../locations/x86/note";
 import { Arm3 } from "../locations/x86/arm";
 import { cellWorld, anchorsOf } from "../locations/x86/props";
 import { ramp, keyAt } from "./common";
@@ -116,7 +116,8 @@ function noteFlight(f: number, cam: V3): { pos: V3 | null; fold: number; stage: 
 }
 
 // ================================================================ s5: the note travels along the row
-const CAM5 = { a: [1.25, 1.1, -3.95] as V3, b: [-0.1, 1.1, -3.95] as V3, la: [1.2, 1.3, -0.1] as V3, lb: [-0.15, 1.3, -0.1] as V3 };
+// tight on the row (faces ~12% of the frame height): a very slow, soft creep from girl+k1+k2 to k2+boy (a fast glide strobes the desk edges)
+const CAM5 = { a: [0.75, 1.15, -3.5] as V3, b: [0.2, 1.15, -3.5] as V3, la: [0.75, 1.0, -0.1] as V3, lb: [0.2, 1.0, -0.1] as V3 };
 function s5People(f: number): CrowdPerson[] {
   const g = SEAT.girl, k1 = SEAT.k1, k2 = SEAT.k2, bo = SEAT.boy;
   const writing = f < T_FOLD - 2, folding = f < P1 - 4, passing = f < P1 + 3;
@@ -143,13 +144,13 @@ const FoldHands: React.FC<{ f: number; note: V3 }> = ({ f, note }) => {
 };
 const s5Shot = (): Shot => ({
   id: "s5", from: B.s5, to: B.s5b, xfade: ERA_XFADE, look: "interior", grade: eraGradeIn("e86", "e62", B.s5), bloom: 0.55,
-  cam: [{ f: B.s5, pos: dolly(CAM5.a, CAM5.b, B.s5, B.s5b), look: dolly(CAM5.la, CAM5.lb, B.s5, B.s5b), fov: 50 }],
-  dof: { blur: 5, focus: (f: number) => noteFlight(f, [0.4, 1.1, -3.95]).pos ?? SEAT.girl.card },
+  cam: [{ f: B.s5, pos: dolly(CAM5.a, CAM5.b, B.s5, B.s5b, ease.inOut), look: dolly(CAM5.la, CAM5.lb, B.s5, B.s5b, ease.inOut), fov: 60 }],
+  dof: { blur: 5, focus: (f: number) => noteFlight(f, [0.4, 1.1, -3.5]).pos ?? SEAT.girl.card },
   scene: ({ f, lf, cam }: ShotCtx) => {
     const n = noteFlight(f, cam.pos);
     return (<>
       <Room86 lf={lf} clutterSkip={CHAIN.map((s) => s.i)} />
-      <Crowd people={s5People(f)} maxNear={12} shadow={0.6} cull={false} />
+      <Crowd people={s5People(f)} maxNear={40} shadow={0.6} cull={false} />
       {n.pos ? <Note pos={n.pos} stage={n.stage} fold={n.fold} normal={n.air ? [0, 0.12, -1] : [0, 0.9, -0.4]} up={n.air ? [0, 1, 0] : [0, 0.4, 0.9]} roll={n.air ? Math.sin(n.spin * 0.7) * 0.25 : 0} /> : null}
       {n.pos ? <FoldHands f={f} note={n.pos} /> : null}
       <Arms5 f={f} note={n.pos ?? passNote(cam.pos)} />
@@ -172,19 +173,21 @@ function s5bPeople(f: number, wide: boolean): CrowdPerson[] {
 }
 const s5bScene = (wide: boolean) => ({ f, lf }: ShotCtx) => (<>
   <Room86 lf={lf} clutterSkip={CHAIN.map((s) => s.i)} />
-  <Crowd people={s5bPeople(f, wide)} maxNear={14} shadow={0.6} cull={false} />
+  <Crowd people={s5bPeople(f, wide)} maxNear={40} shadow={0.6} cull={false} />
 </>);
 const NB: V3 = [SEAT.boy.card[0] - 0.02, 0.77, SEAT.boy.card[2]];
 const s5bShotA = (): Shot => ({
   id: "s5b", from: B.s5b, to: T_CUT5B, look: "interior", grade: ERA_GRADE.e86, bloom: 0.55,
-  cam: [{ f: B.s5b, pos: dolly([-0.55, 0.95, -2.0], [-0.62, 0.93, -1.75], B.s5b, T_CUT5B), look: [NB[0] - 0.02, 0.98, NB[2]], fov: 32 }],
+  cam: [{ f: B.s5b, pos: dolly([-0.62, 0.95, -3.3], [-0.66, 0.95, -3.0], B.s5b, T_CUT5B), look: [-0.7, 0.95, NB[2]], fov: 36 }],
   dof: { blur: 7, focus: NB },
   scene: s5bScene(false),
 });
 const s5bShotB = (): Shot => ({
   id: "s5b2", from: T_CUT5B, to: B.s6, look: "interior", grade: ERA_GRADE.e86, bloom: 0.55,
-  cam: [{ f: T_CUT5B, pos: dolly([0.42, 1.2, -4.1], [0.38, 1.2, -3.7], T_CUT5B, B.s6), look: [0.38, 1.3, -0.1], fov: 62 }],
-  dof: { blur: 5, focus: (f: number) => mix3(SEAT.girl.card, SEAT.boy.card, sm((f - T_CUT5B) / 20)) },
+  // medium two-shot from her side of the row: she is in the foreground (half-turned, looking along the row at him), he is
+  // behind in soft focus smiling at the note. Her head ~16% of the frame height.
+  cam: [{ f: T_CUT5B, pos: dolly([2.8, 1.3, -2.3], [2.65, 1.28, -2.2], T_CUT5B, B.s6), look: [0.6, 1.1, 0.16], fov: 60 }],
+  dof: { blur: 16, focus: (f: number) => [SEAT.girl.card[0], 1.15, SEAT.girl.card[2]] as V3 },
   scene: s5bScene(true),
 });
 
@@ -204,13 +207,13 @@ const s6Shot = (): Shot => ({
         P({ ...K1, pose: "sitDesk", expr: "neutral", look: 0.5, pos: SEAT.k1.card, seed: 4 }),
         P({ ...K2, pose: "sitDesk", expr: "neutral", look: 0.5, pos: SEAT.k2.card, seed: 5, flip: true }),
         P({ ...BOY, pose: sn ? "sitDesk" : "deskRead", frame: 1, expr: sn ? "shock" : "shySmile", look: 0, pos: [SEAT.boy.card[0], 0.04, SEAT.boy.card[2]], seed: 6 }),
-        P({ ...TEACHER, ...LIGHT.teacher, pose: f < T_SNATCH - 2 ? "stand" : "snatchNote", frame: f < T_SNATCH + 3 ? 0 : 1, expr: "stern", pos: TP, seed: 78 })]} maxNear={12} shadow={0.6} cull={false} />
+        P({ ...TEACHER, ...LIGHT.teacher, pose: f < T_SNATCH - 2 ? "stand" : "snatchNote", frame: f < T_SNATCH + 3 ? 0 : 1, expr: "stern", pos: TP, seed: 78 })]} maxNear={40} shadow={0.6} cull={false} />
     </>);
   },
 });
 
 // ================================================================ s6b: read out loud
-const CAM6B = { a: [0.34, 1.35, -4.15] as V3, b: [0.95, 1.3, -3.0] as V3, la: [0.34, 1.0, 0.0] as V3, lb: [1.25, 0.95, 0.0] as V3 };
+const CAM6B = { a: [0.34, 1.35, -4.15] as V3, b: [0.5, 1.32, -3.9] as V3, la: [0.34, 1.0, 0.0] as V3, lb: [0.7, 0.98, 0.0] as V3 };
 const TEACH_FRONT: V3 = [0.34, 0, -1.9];
 function s6bPeople(f: number): CrowdPerson[] {
   const laughing = f >= T_LAUGH, sunk = f >= T_SINK;
@@ -227,12 +230,18 @@ function s6bPeople(f: number): CrowdPerson[] {
 }
 const s6bShot = (): Shot => ({
   id: "s6b", from: B.s6b, to: B.s7, look: "interior", grade: ERA_GRADE.e86, bloom: 0.55,
-  cam: [{ f: B.s6b, pos: dolly(CAM6B.a, CAM6B.b, B.s6b, B.s7), look: dolly(CAM6B.la, CAM6B.lb, B.s6b, B.s7), fov: (f: number) => 66 - 10 * ease.inOut((f - B.s6b) / (B.s7 - B.s6b)) }],
+  cam: [{ f: B.s6b, pos: dolly(CAM6B.a, CAM6B.b, B.s6b, B.s7), look: dolly(CAM6B.la, CAM6B.lb, B.s6b, B.s7), fov: (f: number) => 66 - 4 * ease.inOut((f - B.s6b) / (B.s7 - B.s6b)) }],
   dof: { blur: 4, focus: (f: number) => mix3(TEACH_FRONT, SEAT.girl.card, sm((f - B.s6b - 8) / 40)) },
-  scene: ({ f, lf }: ShotCtx) => (<>
-    <Room86 lf={lf} />
-    <Crowd people={s6bPeople(f)} maxNear={14} shadow={0.6} cull={false} />
-  </>),
+  scene: ({ f, lf, cam }: ShotCtx) => {
+    // cover the writing that shows mirrored through the card's drawn note: plain paper (see BackNote)
+    const c = anchorsOf("teach85", "readNote", 0).pts.note ?? [233, 218], w = cellWorld(c[0], c[1], TEACH_FRONT, cam.pos);
+    const yaw = Math.atan2(cam.pos[0] - TEACH_FRONT[0], cam.pos[2] - TEACH_FRONT[2]);
+    return (<>
+      <Room86 lf={lf} />
+      <Crowd people={s6bPeople(f)} maxNear={40} shadow={0.6} cull={false} />
+      <BackNote pos={[w[0], w[1], w[2] - 0.03]} yaw={yaw} />
+    </>);
+  },
 });
 
 export const act86 = (): Shot[] => [s5Shot(), s5bShotA(), s5bShotB(), s6Shot(), s6bShot()];
