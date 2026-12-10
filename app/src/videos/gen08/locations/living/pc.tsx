@@ -12,7 +12,7 @@ import { PC } from "./layout";
 const std = (color: string, roughness = 0.6, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
 
 /** local x of the monitor (screen-left of the teen so his face stays clear), and the screen glow colour */
-export const PC_MON_X = -0.24;
+export const PC_MON_X = -0.3;
 export const PcCorner: React.FC<{ f?: number; on?: number }> = ({ f = 0, on = 1 }) => {
   const wood = useSoft("wood", "#c08a52", 1.2, 0.6, 0.55);
   const g = useMemo(() => {
@@ -42,15 +42,15 @@ export const PcCorner: React.FC<{ f?: number; on?: number }> = ({ f = 0, on = 1 
         <NoInk><mesh material={m.glow} position={[0, 0.235, -0.127]} rotation-y={Math.PI}><planeGeometry args={[0.31, 0.25]} /></mesh></NoInk>
       </group>
       {/* keyboard (toward the teen), mouse pad + mouse */}
-      <mesh material={m.keys} position={[-0.06, T + 0.013, -0.17]} rotation-y={0.05} castShadow><boxGeometry args={[0.44, 0.025, 0.16]} /></mesh>
-      <mesh material={m.pad} position={[0.27, T + 0.002, -0.16]} rotation-x={-Math.PI / 2}><planeGeometry args={[0.2, 0.17]} /></mesh>
+      <mesh material={m.keys} position={[0.08, T + 0.013, -0.17]} rotation-y={0.05} castShadow><boxGeometry args={[0.44, 0.025, 0.16]} /></mesh>
+      <mesh material={m.pad} position={[0.4, T + 0.002, -0.16]} rotation-x={-Math.PI / 2}><planeGeometry args={[0.2, 0.17]} /></mesh>
       {/* speakers, the modem (blinking), a CD spindle */}
-      {[-0.46, 0.0].map((x, i) => <mesh key={i} geometry={g.spk} material={m.beige} position={[x, T + 0.08, 0.06]} castShadow />)}
+      {[-0.02, 0.44].map((x, i) => <mesh key={i} geometry={g.spk} material={m.beige} position={[x, T + 0.08, 0.06]} castShadow />)}
       <group position={[0.3, T, 0.1]}>
         <mesh geometry={g.modem} material={m.dark} position-y={0.018} castShadow />
         {[0, 1, 2, 3].map((k) => <mesh key={k} material={m.led[blink(k)]} position={[-0.05 + k * 0.03, 0.03, -0.066]}><boxGeometry args={[0.012, 0.008, 0.004]} /></mesh>)}
       </group>
-      <group position={[0.42, T, -0.05]}>
+      <group position={[0.12, T, 0.18]}>
         <mesh material={m.dark} position-y={0.004}><cylinderGeometry args={[0.065, 0.065, 0.008, 20]} /></mesh>
         <mesh material={m.cd} position-y={0.03}><cylinderGeometry args={[0.06, 0.06, 0.045, 24]} /></mesh>
       </group>

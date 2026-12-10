@@ -49,7 +49,7 @@ export const EraClock: React.FC<{ era: Era8; time: number }> = ({ era, time }) =
   if (era === "e62") return (
     <group position={F.c}>
       {/* brass rays (alternating long / short), a teak ring, the dial */}
-      {Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, L = i % 2 ? 0.17 : 0.27; return <mesh key={i} material={m.brass} position={[Math.cos(a) * (F.r + 0.02 + L / 2), Math.sin(a) * (F.r + 0.02 + L / 2), -0.025]} rotation-z={a} castShadow><boxGeometry args={[L, 0.014, 0.01]} /></mesh>; })}
+      {Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, L = i % 2 ? 0.17 : 0.27; return <mesh key={i} material={m.brass} position={[Math.cos(a) * (F.r + 0.02 + L / 2), Math.sin(a) * (F.r + 0.02 + L / 2), -0.025]} rotation-z={a}><boxGeometry args={[L, 0.02, 0.012]} /></mesh>; })}
       {Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2 + Math.PI / 12; return <mesh key={`b${i}`} material={m.brass} position={[Math.cos(a) * (F.r + 0.33), Math.sin(a) * (F.r + 0.33), -0.025]}><sphereGeometry args={[0.018, 10, 8]} /></mesh>; })}
       <mesh material={m.teak} position-z={-0.012} rotation-x={Math.PI / 2} castShadow><cylinderGeometry args={[F.r + 0.035, F.r + 0.035, 0.03, 40]} /></mesh>
       <group position-z={0.0045}><Dial style="starburst" r={F.r} /><Hands time={time} r={F.r} /></group>

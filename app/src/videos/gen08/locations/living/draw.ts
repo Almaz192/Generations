@@ -26,6 +26,15 @@ export function tex8(key: string, w: number, h: number, draw: (g: CanvasRenderin
   return t;
 }
 const rnd = (s: number) => B.rng(s);
+/** blur a canvas in place; `wrap` repeats the tile around so seamless tiles stay seamless (flicker rule: no hairline texture detail) */
+function blur(g: CanvasRenderingContext2D, w: number, h: number, px: number, wrap = false) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  c.getContext("2d")!.drawImage(g.canvas, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.save(); g.filter = `blur(${px}px)`;
+  if (wrap) { for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) g.drawImage(c, dx, dy); } else g.drawImage(c, 0, 0);
+  g.restore();
+}
 
 // ---------------------------------------------------------------- wallpapers (tile 512, repeat ~0.6 m)
 export const wallpaper = (era: Era8) => tex8(`wall-${era}`, 512, 512, (g) => {
@@ -35,8 +44,8 @@ export const wallpaper = (era: Era8) => tex8(`wall-${era}`, 512, 512, (g) => {
     g.fillStyle = "#e6e4c4"; g.fillRect(0, 0, 512, 512);
     for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
       const cx = x * 128 + (y % 2) * 64 + 32, cy = y * 128 + 48;
-      for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; B.stroke(g, [[cx, cy], [cx + Math.cos(a) * 14, cy + Math.sin(a) * 14]], { w: 2, seed: x * 7 + y + k, color: "#b07a4a" }); }
-      B.dab(g, cx, cy, 3, 3, "#c0563f", x + y * 5);
+      for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; B.stroke(g, [[cx, cy], [cx + Math.cos(a) * 14, cy + Math.sin(a) * 14]], { w: 4, seed: x * 7 + y + k, color: "#b07a4a" }); }
+      B.dab(g, cx, cy, 5, 5, "#c0563f", x + y * 5);
       const bx = cx + 52, by = cy + 52;
       B.fill(g, B.wobble([[bx - 16, by], [bx, by - 9], [bx + 16, by], [bx, by - 3]], 0.6, x + y * 3, true), "#6f9a8a");
     }
@@ -63,6 +72,7 @@ export const wallpaper = (era: Era8) => tex8(`wall-${era}`, 512, 512, (g) => {
     g.fillStyle = "#e9e1d4"; g.fillRect(0, 0, 512, 512);           // warm white limewash
     for (let k = 0; k < 600; k++) { g.fillStyle = `rgba(${r() > 0.5 ? "255,250,240" : "120,100,80"},0.03)`; g.fillRect(r() * 512, r() * 512, 6, 6); }
   }
+  blur(g, 512, 512, era === "e62" || era === "e02" ? 1.6 : 2.4, true);   // soft motifs: no hairline dots that sparkle when the camera drifts
 }, true);
 
 // ---------------------------------------------------------------- rugs
@@ -72,9 +82,8 @@ export const braidedRug = () => tex8("rug62", 1024, 512, (g) => {
   for (let i = 0; i < 22; i++) {
     const k = 1 - i / 22, rx = 505 * k, ry = 250 * k;
     g.beginPath(); g.ellipse(512, 256, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = cols[(i * 3) % cols.length]; g.fill();
-    const n = Math.round(rx * 0.25);
-    for (let q = 0; q < n; q++) { const a = (q / n) * Math.PI * 2; const x = 512 + Math.cos(a) * (rx - 5), y = 256 + Math.sin(a) * (ry - 5); g.strokeStyle = "rgba(0,0,0,0.18)"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a + 0.9) * 6, y + Math.sin(a + 0.9) * 6); g.stroke(); }
   }
+  blur(g, 1024, 512, 2.2);   // braid ticks removed + soft ring edges (they shimmered)
 });
 /** 2002 / 2017 / 2026 area rug patterns (512, whole rug) */
 export const areaRug = (era: Era8) => tex8(`rug-${era}`, 512, 512, (g) => {
@@ -274,7 +283,8 @@ export const newsPage = (side: 0 | 1) => tex8(`news-${side}`, 512, 704, (g) => {
   g.fillStyle = "#6e6860"; for (let i = 0; i < 5; i++) g.fillRect(56 + R() * (side ? 150 : 380), 200 + R() * 90, 20 + R() * 40, 10 + R() * 40);
   // columns of text lines
   const cols = side ? [[260, 160], [40, 330], [260, 330]] : [[40, 330], [190, 330], [340, 330]];
-  for (const [x0, y0] of cols) for (let y = y0; y < 680; y += 14) { const w = (side && x0 === 260 && y0 === 160 ? 212 : 132) * (0.75 + R() * 0.25); g.fillStyle = `rgba(40,36,32,${0.45 + R() * 0.2})`; g.fillRect(x0, y, w, 5); }
+  for (const [x0, y0] of cols) for (let y = y0; y < 680; y += 38) { const w = (side && x0 === 260 && y0 === 160 ? 212 : 132) * (0.75 + R() * 0.25); g.fillStyle = `rgba(40,36,32,${0.28 + R() * 0.1})`; g.fillRect(x0, y, w, 18); }
+  blur(g, 512, 704, 3);   // bars, not hairline type (no shimmer)
 });
 
 /** his bouquet (256 x 512, transparent; the hand grip at (128, 470)): a paper cone, stems and five carnations / daisies.

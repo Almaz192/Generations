@@ -37,7 +37,7 @@ export function teenX(frame: number, expr: string, o: Partial<CrowdPerson> = {})
 /** 2002: the Millennial teen behind the family PC desk (stand-in: kidMill crtSit) */
 export function teenMill(frame: number, expr: string, o: Partial<CrowdPerson> = {}): CrowdPerson {
   const id = xId("teenMill", "kidMill"), pose = xPose("typeCRT", "crtSit");
-  const at = pcPt([0.04, PC.top + 0.002, -PC.d / 2 - 0.02]);
+  const at = pcPt([0.1, PC.top + 0.002, -PC.d / 2 - 0.02]);
   return deskAt(id, xOutfit("teen02", "kid02"), pose, frame, at, { expr: xExpr(expr, "focus"), scale: 1, ...LIGHT, ...o });
 }
 /** 2017: the Gen Z teen BOY curled up on the sofa under a throw, phone up (cast8 bedPhone: bed contract, the soles line =

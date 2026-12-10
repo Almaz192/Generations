@@ -38,7 +38,7 @@ export const SOFA = { pos: [1.14, 0, -0.34] as V3, rotY: -0.42, len: 2.0 };
 /** THE ARMCHAIR (the loop spot: dad 1962 in s1 / s4, dad 2026 in s16) */
 export const ARMCHAIR = { pos: [-0.64, 0, 0.02] as V3, rotY: 0.36 };
 /** the 2002 family PC desk (in the sofa's place, screen toward -z: the teen sits behind it facing the room) */
-export const PC = { pos: [0.6, 0, -0.12] as V3, rotY: -0.18, w: 1.0, d: 0.56, top: 0.7 };
+export const PC = { pos: [0.3, 0, -0.12] as V3, rotY: -0.18, w: 1.0, d: 0.56, top: 0.7 };
 
 const rotXZ = (p: V3, rotY: number, l: V3): V3 => {
   const c = Math.cos(rotY), s = Math.sin(rotY);

@@ -106,19 +106,16 @@ export type LivingShellProps = { era: Era8; tod: Tod; front?: boolean; env?: num
 export const LivingShell: React.FC<LivingShellProps> = ({ era, tod, front = false, env = 0.45, lite = false, hallLight = 1 }) => {
   const fin = FIN8[era];
   const wallTex = wallpaper(era);
-  const wallM = usePBR(TX("painted_plaster_wall", "arm", { color: "#ffffff", normalScale: era === "e86" ? 0.25 : 0.4, repeat: [1, 1] }));
   const ceilM = usePBR(TX("plastered_wall_04", "arm", { color: "#f2ede2", repeat: [2, 2] }));
   const floorSet = fin.floor === "carpet" ? TX("curly_teddy_natural", "arm", { color: fin.floorTint, repeat: [W / fin.floorRep, D / fin.floorRep], normalScale: 1.2 })
     : fin.floor === "oak" ? TX("wood_floor", "arm", { color: fin.floorTint, repeat: [W / fin.floorRep, D / fin.floorRep], normalScale: 0.8 })
     : TX("laminate_floor_02", "arm", { color: fin.floorTint, repeat: [W / fin.floorRep, D / fin.floorRep], normalScale: 0.8 });
   const floorM = usePBR(floorSet);
+  // flat drawn wallpaper, NO photo-scan normal map (flicker rule: the plaster normal map sparkled under the key light)
   const wallEra = useMemo(() => {
-    if (!wallM) return null;
-    const m = wallM.clone();
     const t = wallTex.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 0.6, 1 / 0.6); t.needsUpdate = true;
-    m.map = t; m.color.set(fin.wallTint); m.roughness = era === "e86" ? 0.6 : 0.9;
-    return m;
-  }, [wallM, wallTex, fin.wallTint, era]);
+    return new THREE.MeshStandardMaterial({ map: t, color: fin.wallTint, roughness: era === "e86" ? 0.6 : 0.9, metalness: 0 });
+  }, [wallTex, fin.wallTint, era]);
   const plain = useMemo(() => ({ trim: paint(fin.trim, 0.45), plate: paint("#f4f1ea", 0.35), wains: paint(fin.wainscot ?? fin.trim, 0.55) }), [fin]);
   const geo = useMemo(() => {
     const b = new Build();
@@ -143,7 +140,7 @@ export const LivingShell: React.FC<LivingShellProps> = ({ era, tod, front = fals
     b.box("trim", DOOR.x0 - cw - X0, bb, bt, [(X0 + DOOR.x0 - cw) / 2, bb / 2, Z0 + bt / 2]);
     b.box("trim", X1 - DOOR.x1 - cw, bb, bt, [(DOOR.x1 + cw + X1) / 2, bb / 2, Z0 + bt / 2]);
     if (front) b.box("trim", W, bb, bt, [XC, bb / 2, Z1 - bt / 2]);
-    for (const [w, d, p] of [[cr, D, [X0 + cr / 2, H - cr / 2, ZC]], [cr, D, [X1 - cr / 2, H - cr / 2, ZC]], [W, cr, [XC, H - cr / 2, Z0 + cr / 2]]] as [number, number, V3][]) b.box("trim", w, cr, d, p);
+    for (const [w, d, p] of [[cr, D, [X0 + cr / 2, H - cr / 2, ZC]], [cr, D, [X1 - cr / 2, H - cr / 2, ZC]], [W, cr, [XC, H - cr / 2, Z0 + cr / 2]]] as [number, number, V3][]) b.box("crown", w, cr, d, p);
     // 2002: a chair rail with a cream wainscot below (side walls + the back wall outside the doorway)
     if (fin.wainscot) {
       b.box("wains", 0.012, 0.8, D, [X0 + 0.008, 0.4, ZC]).box("wains", 0.012, 0.8, D, [X1 - 0.008, 0.4, ZC]);
@@ -157,12 +154,14 @@ export const LivingShell: React.FC<LivingShellProps> = ({ era, tod, front = fals
     return b.done();
   }, [front, era, lite, fin]);
   if (!wallEra || !ceilM || !floorM) return null;
-  const mats: Record<string, THREE.Material> = { wall: wallEra, ceil: ceilM, ...plain };
+  const mats: Record<string, THREE.Material> = { wall: wallEra, ceil: ceilM, ...plain, crown: plain.trim };
   return (
     <group>
       {!lite ? <RoomEnv tod={tod} intensity={env} /> : null}
       <mesh rotation-x={-Math.PI / 2} position={[XC, 0, ZC]} material={floorM} receiveShadow><planeGeometry args={[W, D]} /></mesh>
-      {Object.entries(geo).map(([k, g]) => <mesh key={k} geometry={g} material={mats[k]} castShadow={false} receiveShadow />)}
+      {Object.entries(geo).filter(([k]) => k !== "crown").map(([k, g]) => <mesh key={k} geometry={g} material={mats[k]} castShadow={false} receiveShadow />)}
+      {/* the crown moulding: no ink line (its 6 cm lower edge crawled along the whole frame width in the flicker probe) */}
+      <NoInk><mesh geometry={geo.crown} material={mats.crown} receiveShadow /></NoInk>
       <Hall era={era} tod={tod} lite={lite} light={hallLight} />
     </group>
   );
