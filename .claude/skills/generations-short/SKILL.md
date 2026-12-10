@@ -76,7 +76,10 @@ description: Make a 55-70 s vertical animated short for the Generations channel 
    - Проверка: голос ≥ 6 LU над фоном в полосе речи на каждом слове (печатает `mix0N.py`).
    - Итог −14 LUFS, true peak ≤ −1 dBTP и в копии для телефона.
 9. **Финал.**
-   - `. .\tools\env.ps1`, затем рендер, затем звук через ffmpeg.
+   - **Перед финальным рендером — commit + push всего**: если ПК упадёт посреди рендера, работа не пропадёт.
+   - `. .\tools\env.ps1`, затем рендер, затем звук через ffmpeg. **Рендер — только `--concurrency=1`** и с запущенным
+     `tools/gpu_guard.ps1`; финалы двух роликов одновременно не идут (см. `docs/OWNER_RULES.md` → «Рендер — тихо и
+     без перегрева»).
    - `python reference/claude-animated-shorts/templates/scripts/short_qa.py …`.
    - `python tools/qa/cut_glitch.py video.mp4` — битый первый кадр шота (сцена не успела собраться, ролик 02 кадр 36);
      такой кадр перерендерить `--frames=N-N` и вклеить.
