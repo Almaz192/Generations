@@ -197,51 +197,56 @@ const hearts = (g: CanvasRenderingContext2D, age: number, n: number, x0: number,
 };
 
 // ------------------------------------------------------------ chat UI
-export const CHAT = { x: 18, y: 18, w: 760, rowH: 62 };
-function chat(g: CanvasRenderingContext2D, s: GameState) {
-  const rows = s.msgs.slice(-4);
-  const extra = s.dots >= 0 && s.yes < 0 ? 1 : 0;
-  const n = rows.length + extra;
-  if (!n) return;
-  const h = n * CHAT.rowH + 16;
-  g.save(); g.globalAlpha = 0.92;
-  panel(g, CHAT.x, CHAT.y, CHAT.w, h, 22, "rgba(30,24,60,0.86)", { ink: NAVY, lw: 4, seed: 7, wob: 0 });
-  g.restore();
-  rows.forEach((m, i) => {
-    const y = CHAT.y + 8 + i * CHAT.rowH, u = pop(clamp01(m.age / 6), 1.8);
-    g.save(); g.translate(CHAT.x + 20, y + CHAT.rowH / 2); g.scale(1, Math.max(0.01, u)); g.globalAlpha *= clamp01(m.age / 3);
-    const isYes = m.who === "lily" && m.text === "YES";
-    const nm = m.who === "kai" ? "KAI" : "LILY", col = m.who === "kai" ? "#5ac8ff" : "#ff7ab8";
-    text(g, nm, 0, 2, { size: 34, font: DISPLAY, color: col, ink: "#1a1238", lw: 2 });
-    const nx = textW(g, nm, 34, DISPLAY) + 16;
-    if (isYes) {
-      text(g, "YES", nx + 8, 2, { size: 52, font: DISPLAY, color: "#ffe45a", ink: "#7a3a00", lw: 3 });
-      const P = heartPts(nx + 134, 0, 22, 0, 9); B.fill(g, P, "#ff3d7a"); B.outline(g, P, { w: 5, seed: 8, color: "#a0184a", k: 0.2 });
-    } else text(g, m.text, nx, 3, { size: 44, font: HAND, color: "#ffffff" });
-    g.restore();
-  });
-  if (extra) {
-    const y = CHAT.y + 8 + rows.length * CHAT.rowH + CHAT.rowH / 2;
-    text(g, "LILY", CHAT.x + 20, y + 2, { size: 34, font: DISPLAY, color: "#ff7ab8", ink: "#1a1238", lw: 2 });
-    for (let k = 0; k < 3; k++) {
-      const on = (Math.floor(s.dots / 6) % 4) > k;
-      B.fill(g, B.blob(CHAT.x + 150 + k * 40, y + (on ? -6 : 2), 11, 11, { seed: k, wob: 0.03 }), on ? "#ffffff" : "#7a74a0");
-    }
+export const CHAT = { x: 30, y: 34, w: 860, size: 88, lineH: 94, gap: 18 };
+/** word-wrap `s` to `maxW` canvas px at `size` */
+function wrap(g: CanvasRenderingContext2D, s: string, size: number, maxW: number): string[] {
+  const out: string[] = []; let cur = "";
+  for (const w of s.split(" ")) {
+    const t = cur ? cur + " " + w : w;
+    if (cur && textW(g, t, size) > maxW) { out.push(cur); cur = w; } else cur = t;
   }
+  if (cur) out.push(cur);
+  return out;
+}
+/** the chat is the hero: big opaque bubbles stacked in the upper-middle of the screen, each new line pops in */
+function chat(g: CanvasRenderingContext2D, s: GameState) {
+  if (s.yes >= 0) return;                                   // the reply screen is the big YES
+  type Row = { who: "kai" | "lily"; lines: string[]; age: number; dots: boolean };
+  const rows: Row[] = s.msgs.map((m) => ({ who: m.who, lines: wrap(g, m.text, CHAT.size, CHAT.w - 70), age: m.age, dots: false }));
+  if (s.dots >= 0) rows.push({ who: "lily", lines: [""], age: s.dots, dots: true });
+  if (!rows.length) return;
+  const hOf = (r: Row) => (r.dots ? 120 : r.lines.length * CHAT.lineH + 36);
+  let keep = rows.slice(), tot = 0;
+  const total = () => keep.reduce((a, r) => a + hOf(r) + CHAT.gap, 0);
+  while (keep.length > 1 && (tot = total()) > 600) keep = keep.slice(1);
+  let y = CHAT.y;
+  keep.forEach((r) => {
+    const h = hOf(r), u = 0.3 + 0.7 * pop(clamp01(r.age / 6), 1.9), kai = r.who === "kai";
+    const w = r.dots ? 230 : Math.min(CHAT.w, Math.max(...r.lines.map((l) => textW(g, l, CHAT.size))) + 70);
+    const x = kai ? CHAT.x : CHAT.x;
+    g.save(); g.translate(x, y + h); g.scale(u, u); g.translate(0, -h); g.globalAlpha *= clamp01((r.age + 1) / 3);
+    panel(g, 6, 8, w, h, 34, "rgba(30,24,60,0.4)", { ink: null, seed: 3, wob: 0 });                 // soft shadow
+    panel(g, 0, 0, w, h, 34, kai ? "#2f8ae8" : "#ff6fa8", { ink: NAVY, lw: 6, seed: 5, wob: 0 });
+    if (r.dots) {
+      for (let k = 0; k < 3; k++) { const on = (Math.floor(s.dots / 6) % 4) > k; B.fill(g, B.blob(60 + k * 54, h / 2 + (on ? -8 : 4), 17, 17, { seed: k, wob: 0.03 }), on ? "#ffffff" : "#ffc2dc"); }
+    } else r.lines.forEach((l, i) => text(g, l, 35, 36 + CHAT.lineH * i + CHAT.lineH / 2 - 4, { size: CHAT.size, font: HAND, color: "#ffffff", ink: NAVY, lw: 3.2 }));
+    g.restore();
+    y += h + CHAT.gap;
+  });
 }
 function inputBar(g: CanvasRenderingContext2D, s: GameState, chatOn: boolean) {
-  if (!chatOn) return;
-  const x = 18, y = 690, w = 988, h = 62;
-  panel(g, x, y, w - 190, h, 18, "#ffffff", { ink: NAVY, lw: 5, seed: 13, wob: 0 });
+  if (!chatOn || s.yes >= 0) return;
+  const x = 18, y = 644, w = 988, h = 104;
+  panel(g, x, y, w - 236, h, 28, "#ffffff", { ink: NAVY, lw: 6, seed: 13, wob: 0 });
   if (s.typed) {
-    text(g, s.typed, x + 24, y + h / 2 + 2, { size: 44, font: HAND, color: "#1e1a3a" });
-    if (Math.floor(s.f / 8) % 2 === 0) B.fill(g, rect(x + 28 + textW(g, s.typed, 44), y + 12, 4, h - 24), "#1e1a3a");
-  } else text(g, "Say something...", x + 24, y + h / 2 + 2, { size: 40, font: HAND, color: "#a8a4c0" });
+    text(g, s.typed, x + 30, y + h / 2 + 3, { size: 72, font: HAND, color: "#1e1a3a" });
+    if (Math.floor(s.f / 8) % 2 === 0) B.fill(g, rect(x + 34 + textW(g, s.typed, 72), y + 18, 6, h - 36), "#1e1a3a");
+  } else text(g, "Say something...", x + 30, y + h / 2 + 3, { size: 64, font: HAND, color: "#a8a4c0" });
   const p = s.press >= 0 && s.press < 8 ? Math.sin((s.press / 8) * Math.PI) : 0;
-  const bw = 166, bx = x + w - 176 + p * 3, by = y + p * 4;
-  panel(g, bx, by, bw, h - p * 4, 18, p > 0 ? "#6af08a" : "#3ad65e", { ink: NAVY, lw: 5, seed: 15, wob: 0 });
-  if (p > 0) glowDisc(g, bx + bw / 2, by + h / 2, 120, "rgba(255,255,255,0.9)", p * 0.6);
-  text(g, "SEND", bx + bw / 2, by + (h - p * 4) / 2 + 2, { size: 44, font: DISPLAY, color: "#ffffff", ink: "#1a6a30", lw: 3, align: "center" });
+  const bw = 216, bx = x + w - 222 + p * 3, by = y + p * 5;
+  panel(g, bx, by, bw, h - p * 5, 28, p > 0 ? "#6af08a" : "#3ad65e", { ink: NAVY, lw: 6, seed: 15, wob: 0 });
+  if (p > 0) glowDisc(g, bx + bw / 2, by + h / 2, 150, "rgba(255,255,255,0.9)", p * 0.6);
+  text(g, "SEND", bx + bw / 2, by + (h - p * 5) / 2 + 3, { size: 66, font: DISPLAY, color: "#ffffff", ink: "#1a6a30", lw: 4, align: "center" });
 }
 function sideButtons(g: CanvasRenderingContext2D) {
   const items: [string, string][] = [["#ffb62a", "bag"], ["#5ac8ff", "shop"], ["#ff7ab8", "emote"]];
@@ -260,32 +265,32 @@ export function drawGame(g: CanvasRenderingContext2D, s: GameState) {
   paste(g, layer("g08e-plaza", GW, GH, k, plaza), 0, 0, GW, GH);
   const t = s.gift;
   // Kai walks in and holds the gift; Lily waits, then hops
-  const walk = clamp01(t / 14), kx = 170 + 300 * smoothstep(walk) + (t > 24 ? -30 * smoothstep((t - 24) / 12) : 0);
+  const walk = clamp01(t / 14), kx = 170 + 240 * smoothstep(walk) + (t > 24 ? -30 * smoothstep((t - 24) / 12) : 0);
   const kHop = t >= 0 && t < 14 ? Math.abs(Math.sin(t * 0.9)) * 12 : t > 34 ? Math.max(0, Math.sin((t - 34) * 0.5)) * 18 : 0;
   const lHop = t > 22 ? Math.abs(Math.sin((t - 22) * 0.42)) * 26 * (t < 60 ? 1 : 0.5) : 0;
   const lMood = t > 22 ? "wow" : "shy";
-  const FY = 640, LX = 690;
-  nameTag(g, "KAI", kx, FY - 330 - kHop, "#2f9be8"); nameTag(g, "LILY", LX, FY - 330 - lHop, "#e8408a");
+  const FY = 650, LX = 760;
+  nameTag(g, "KAI", kx, FY - 345 - kHop, "#2f9be8"); nameTag(g, "LILY", LX, FY - 345 - lHop, "#e8408a");
   avatar(g, LX, FY, LILY, { hop: lHop, arm: 0, mood: s.yes >= 0 ? "joy" : t > 60 ? "joy" : lMood, seed: 200 });
   avatar(g, kx, FY, KAI, { hop: kHop, arm: t >= 4 && t < 20 ? 1 : 0, mood: t > 30 ? "proud" : "shy", seed: 100 });
   if (t >= 4 && t < 19) {                        // the gift box: held out, then passed toward Lily
     const u = clamp01((t - 4) / 15);
-    giftBox(g, kx + 120 + 40 * u, FY - 130 - 20 * Math.sin(u * Math.PI), 0.9 + 0.1 * u, 0);
+    giftBox(g, kx + 120 + 90 * u, FY - 130 - 20 * Math.sin(u * Math.PI), 0.9 + 0.1 * u, 0);
   }
   if (t >= 19) {                                // it opens: lid pops, light burst, the pet rises
     const a = t - 19;
-    if (a < 8) giftBox(g, 600, FY - 140, 1, a * 5);
-    glowDisc(g, 590, FY - 170, 380 * easeOut(clamp01(a / 10)), "rgba(255,246,190,1)", 1 - clamp01((a - 6) / 20));
+    if (a < 8) giftBox(g, 640, FY - 140, 1, a * 5);
+    glowDisc(g, 600, FY - 170, 380 * easeOut(clamp01(a / 10)), "rgba(255,246,190,1)", 1 - clamp01((a - 6) / 20));
     const grow = pop(clamp01((a - 2) / 20), 2.2);
-    const py = FY - 150 - 190 * easeOut(clamp01(a / 24));
-    pet(g, 600 - 20 * smoothstep(a / 40), py, 0.85 * grow, s.f);
-    sparkles(g, 590, FY - 190, a, 26, 300, 5);
-    if (a > 8) sparkles(g, 590, FY - 230, a - 8, 14, 220, 9);
+    const py = FY - 140 - 200 * easeOut(clamp01(a / 24));
+    pet(g, 640 - 70 * smoothstep(a / 40), py, 1.1 * grow, s.f);
+    sparkles(g, 620, FY - 190, a, 26, 320, 5);
+    if (a > 8) sparkles(g, 600, FY - 250, a - 8, 14, 240, 9);
   }
   if (s.rare >= 0) {                            // RARE PET! banner
     const u = pop(clamp01(s.rare / 9), 2.6), fade = 1 - s.rareOut;
-    g.save(); g.globalAlpha *= fade; g.translate(512, 250); g.rotate(-0.05); g.scale(u, u);
-    for (let i = 0; i < 16; i++) { g.save(); g.rotate((i / 16) * Math.PI * 2 + s.rare * 0.02); g.fillStyle = i % 2 ? "rgba(255,240,150,0.5)" : "rgba(255,190,60,0.4)"; g.beginPath(); g.moveTo(0, 0); g.lineTo(-30, -300); g.lineTo(30, -300); g.closePath(); g.fill(); g.restore(); }
+    g.save(); g.globalAlpha *= fade; g.translate(512, 118); g.rotate(-0.05); g.scale(u * 0.78, u * 0.78);
+    for (let i = 0; i < 16; i++) { g.save(); g.rotate((i / 16) * Math.PI * 2 + s.rare * 0.02); g.fillStyle = i % 2 ? "rgba(255,240,150,0.5)" : "rgba(255,190,60,0.4)"; g.beginPath(); g.moveTo(0, 0); g.lineTo(-30, -240); g.lineTo(30, -240); g.closePath(); g.fill(); g.restore(); }
     const bw = 640, bh = 150;
     const P: Pt[] = B.wobble(B.roundPoly(rect(-bw / 2, -bh / 2, bw, bh), 34), 0.6, 41);
     B.fill(g, B.movePts(P, 8, 10), "rgba(42,31,74,0.5)");
@@ -295,7 +300,7 @@ export function drawGame(g: CanvasRenderingContext2D, s: GameState) {
     text(g, "RARE PET!", 0, 6, { size: 112, font: DISPLAY, color: "#ffe45a", ink: "#7a1a4a", lw: 7, align: "center" });
     for (const [x, y, r, c] of [[-bw / 2 - 20, -bh / 2 + 10, 34, "#ffffff"], [bw / 2 + 24, bh / 2 - 6, 30, "#ffe45a"], [bw / 2 - 40, -bh / 2 - 14, 22, "#ffffff"]] as [number, number, number, string][]) star4(g, x, y, r, c, s.rare * 0.07);
     g.restore();
-    sparkles(g, 512, 250, s.rare, 22, 420, 15);
+    sparkles(g, 512, 140, s.rare, 18, 380, 15);
   } else if (t >= 62) { /* nothing */ }
   sideButtons(g);
   chat(g, s);
@@ -305,6 +310,14 @@ export function drawGame(g: CanvasRenderingContext2D, s: GameState) {
     glowDisc(g, 512, 380, 700, "rgba(255,120,170,1)", 0.55 * (1 - clamp01((s.yes - 14) / 30)) * u);
     hearts(g, s.yes, 22, 40, 984, 3);
     hearts(g, s.yes - 10, 14, 200, 820, 11);
+    // the big reply: "YES" + a heart, popping in the middle of the screen
+    const u2 = pop(clamp01(s.yes / 9), 2.4);
+    g.save(); g.translate(512, 360); g.rotate(-0.06); g.scale(u2, u2);
+    const hp = heartPts(290, -20, 96, 0.1, 21);
+    B.fill(g, B.movePts(hp, 8, 10), "rgba(42,31,74,0.45)");
+    B.fill(g, hp, "#ff3d7a"); B.outline(g, hp, { w: 9, seed: 22, color: "#a0184a", k: 0.2 });
+    text(g, "YES", -90, 0, { size: 330, font: DISPLAY, color: "#ffe45a", ink: "#7a1a4a", lw: 16, align: "center" });
+    g.restore();
   }
 }
 /** key for the texture cache: every field that changes the picture */

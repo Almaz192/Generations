@@ -77,8 +77,8 @@ const ots = (a: { d: number; side: number; yaw: number; pitch?: number }) => cam
 /** screen aim: a touch below the tablet centre puts the screen in the upper-middle of the frame (key band y 560-1200) */
 const aim = (o: ReturnType<typeof camOts>, dv = 0.03): V3 => [TAB_C[0] - o.u[0] * dv, TAB_C[1] - o.u[1] * dv, TAB_C[2] - o.u[2] * dv];
 
-const O13a = ots({ d: 0.8, side: -0.03, yaw: -0.07 }), O13b = ots({ d: 0.68, side: 0.0, yaw: -0.02 }), O13m = ots({ d: 0.74, side: -0.015, yaw: -0.045 });
-const O14a = ots({ d: 0.72, side: 0.0, yaw: -0.03 }), O14b = ots({ d: 0.6, side: 0.02, yaw: 0.03 }), O14m = ots({ d: 0.66, side: 0.01, yaw: 0 });
+const O13a = ots({ d: 0.92, side: 0, yaw: 0 }), O13b = ots({ d: 0.8, side: 0, yaw: 0 }), O13m = ots({ d: 0.86, side: 0, yaw: 0 });
+const O14a = ots({ d: 0.76, side: 0, yaw: 0 }), O14b = ots({ d: 0.67, side: 0, yaw: 0 }), O14m = ots({ d: 0.71, side: 0, yaw: 0 });
 const HEAD13 = otsCard(O13m, [-10, 1600], 38, 0.45), HEAD14 = otsCard(O14m, [-20, 1620], 38, 0.45);
 
 // ================================================================ s15: the cheer (screen turned to us)
@@ -94,22 +94,23 @@ export function act26(): Shot[] {
     dof: { blur: 3.5, focus: TAB_C },
   };
   const c14a: Cam = {
-    cam: [{ f: S14, pos: dolly([0.95, 1.14, 2.75], [0.92, 1.12, 2.4], S14, S14C + 2, glide), look: dolly([AX, 1.0, AZ], [AX, 1.04, AZ], S14, S14C + 2, glide), fov: 36 }],
+    cam: [{ f: S14, pos: dolly([AX + 0.1, 1.12, AZ + 3.1], [AX + 0.08, 1.12, AZ + 2.75], S14, S14C + 2, glide), look: dolly([AX, 0.98, AZ], [AX, 1.0, AZ], S14, S14C + 2, glide), fov: 36 }],
     dof: { blur: 5, focus: faceAt() },
   };
   const c14c: Cam = {
-    cam: [{ f: S14C, pos: dolly(O14a.pos, O14b.pos, S14C, S15 + 2, glide), look: dolly(aim(O14a), aim(O14b), S14C, S15 + 2, glide), fov: 38 }],
+    cam: [{ f: S14C, pos: dolly(O14a.pos, O14b.pos, S14C, S15 + 2, glide), look: dolly(aim(O14a, 0.03), aim(O14b, 0.03), S14C, S15 + 2, glide), fov: 38 }],
     dof: { blur: 3.5, focus: TAB_C },
   };
   const c15: Cam = {
-    cam: [{ f: S15, pos: dolly([0.95, 1.18, 2.55], [0.9, 1.2, 2.1], S15, S16 + 2, glide), look: (f: number): V3 => [AX + 0.1, 1.06 + 0.4 * jump(f), AZ], fov: 36 }],
+    cam: [{ f: S15, pos: (f: number): V3 => [AX + 0.0 + 0.2 * glide((f - S15) / (CHEER_AT - S15)), 1.22, AZ + 3.55 - 0.15 * glide((f - S15) / (S16 - S15))], look: (f: number): V3 => [AX + 0.02 + 0.2 * glide((f - S15) / (CHEER_AT - S15)), 1.1 + 0.4 * jump(f), AZ], fov: 36 }],
     dof: { blur: 5, focus: (f: number): V3 => faceAt(jump(f)) },
   };
   const alphaCard = (pose: string, expr: string, lift = 0, scale = ALPHA_S, look = 0) => (
     <SeatedCard gen="alpha" pose={pose} expr={expr} scale={scale} seat={[SEAT[0], SEAT[1] + lift, SEAT[2]]} shadow={0} look={look} {...LIGHT} />
   );
-  const room = (_f: number, front: boolean, children?: React.ReactNode) => <Room26 front={front} chairOut={0}>{children}</Room26>;
-  const tab = (f: number) => <Tablet26 pos={TAB_C} rot={TAB_ROT} state={gameKeyF(f)} />;
+  const SUN_BACK: V3 = [-0.3, 1, -0.5], SUN_FRONT: V3 = [0.3, 1, 0.6];
+  const room = (_f: number, front: boolean, children?: React.ReactNode) => <Room26 front={front} chairOut={0} rigOverrides={{ sunWorld: front ? SUN_BACK : SUN_FRONT, fillI: front ? 1.5 : 2.6, keyI: front ? 1.0 : 1.7, envI: front ? 0.5 : 0.9 }}>{children}</Room26>;
+  const tab = (f: number) => <Tablet26 pos={TAB_C} rot={TAB_ROT} state={gameKeyF(f)} k={1.5} />;
   const HOLD = aPose("tabletHold", "sit"), TYPE = aPose("tabletType", HOLD), TYPEB = aPose("tabletTypeB", TYPE), SQUINT = aPose("sendSquint", HOLD), CHEER = aPose("cheerTablet", HOLD);
   const camO = (c: ReturnType<typeof otsCard>) => c;
   return [
@@ -139,7 +140,7 @@ export function act26(): Shot[] {
       return (<>
         {room(f, false)}
         {alphaCard(pose, expr, jump(f), ALPHA_S * (1 + 0.012 * pulse(f)))}
-        {cheer ? <group position={[AX + 0.4, SEAT[1] + 0.62 + jump(f), AZ + 0.05]} rotation={[0, 0, -0.3]} scale={1.25}><Tablet26 pos={[0, 0, 0]} state={gameAt(f)} k={1} /></group> : null}
+        {cheer ? <group position={[AX + 0.5, SEAT[1] + 0.6 + jump(f), AZ + 0.05]} rotation={[0, -0.12, -0.1]} scale={1.55}><Tablet26 pos={[0, 0, 0]} state={gameAt(f)} k={1} /></group> : null}
       </>);
     }),
   ];

@@ -20,7 +20,7 @@ export const Tablet26: React.FC<{ pos: V3; rot?: V3; state: GameState; glow?: nu
   m.scr.map = tex; m.scr.color.setScalar(glow); m.scr.needsUpdate = true;
   return (
     <group position={pos} rotation={rot}>
-      <mesh geometry={g.bumper} material={m.bumper} position-z={-0.004} castShadow />
+      <mesh geometry={g.bumper} material={m.bumper} position-z={-0.0085} castShadow />
       <mesh geometry={g.body} material={m.body} position-z={0.002} />
       <NoInk><mesh material={m.scr} position-z={TAB26.t / 2 + 0.0035}><planeGeometry args={[TAB26.sw, TAB26.sh]} /></mesh></NoInk>
       {light > 0 ? <pointLight position={[0, 0, 0.2]} color={lightColor} intensity={0.3 * light * glow} distance={1.4} decay={2} /> : null}

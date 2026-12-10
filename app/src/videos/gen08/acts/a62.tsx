@@ -23,9 +23,9 @@ const soft = (u: number) => 0.5 * clamp01(u) + 0.5 * smooth(u);
 
 // ---------------------------------------------------------------- s2: the sidewalk
 /** the street is far and full of thin vertical parts (pickets, corner boards, casings): thin silhouettes fade out instead of crawling */
-const S2_INK = { thinLo: 1.4, thinHi: 4.0, gapLo: 1.2, gapHi: 4.0, creaseScale: 0.65 };
+const S2_INK = { thinLo: 1.4, thinHi: 4.5, gapLo: 1.2, gapHi: 4.5, creaseScale: 0.65, widthNear: 3.4, widthFar: 2.4, strength: 0.8 };
 const S2_Z = 8.15;                                   // sidewalk centre line (z 7.4 .. 8.9)
-const OFF0 = -0.75, OFF1 = 0.75;                     // the boy's offset from the frame centre (m): left -> right
+const OFF0 = -0.65, OFF1 = 0.65;                     // the boy's offset from the frame centre (m): left -> right
 const camX = (f: number) => -1.85 + 1.1 * soft((f - B.s2) / (B.s3 - B.s2));     // the camera drifts 1.1 m east, the boy walks past it
 const boyX = (f: number) => camX(f) + OFF0 + (OFF1 - OFF0) * clamp01((f - B.s2) / (B.s3 - B.s2));
 
@@ -75,8 +75,8 @@ export const act62 = (): Shot[] => [
     id: "s2", from: B.s2, to: B.s3, xfade: ERA_XFADE, look: "sunset", grade: eraGradeIn("e62", "e26", B.s2), bloom: 0.55, ink: S2_INK,
     cam: [{
       f: B.s2,
-      pos: (f): V3 => [camX(f), 1.0, 14.0],
-      look: (f): V3 => [camX(f) + 0.05, 0.95, S2_Z],
+      pos: (f): V3 => [camX(f), 1.0, 14.8],
+      look: (f): V3 => [camX(f) + 0.05, 1.1, S2_Z],
       fov: 36,
     }],
     dof: { blur: 9, focus: (f) => [boyX(f), 1.1, S2_Z] },

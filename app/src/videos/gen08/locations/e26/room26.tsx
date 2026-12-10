@@ -50,7 +50,7 @@ const Env26: React.FC<{ intensity?: number }> = ({ intensity = 0.4 }) => {
 // ================================================================ shell
 const Shell: React.FC<{ front: boolean; ceiling: boolean; lite: boolean; ceilingOn: number }> = ({ front, ceiling, lite, ceilingOn }) => {
   const wallM = usePBR(TX("painted_plaster_wall", "arm", { color: "#d4d2e2", normalScale: 0.4, repeat: [1.2, 1] }));
-  const accM = usePBR(TX("painted_plaster_wall", "arm", { color: "#4e5f86", normalScale: 0.4, repeat: [1.2, 1] }));
+  const accM = usePBR(TX("painted_plaster_wall", "arm", { color: "#7388b8", normalScale: 0.4, repeat: [1.2, 1] }));
   const ceilM = usePBR(TX("plastered_wall_04", "arm", { color: "#e8e6ee", repeat: [2, 2] }));
   const floorM = usePBR(TX("laminate_floor_02", "arm", { color: "#d2b48e", repeat: [(X1 - X0) / 1.7, (Z1 - Z0) / 1.7], normalScale: 0.8 }));
   const plain = useMemo(() => ({
@@ -315,13 +315,10 @@ const LeftSide: React.FC<{ lite: boolean }> = ({ lite }) => {
 
 // ================================================================ the front wall (the over-the-shoulder shots look at it: its lower 1 m shows)
 const FrontDecor: React.FC<{ lite?: boolean }> = ({ lite }) => {
-  const m = useMemo(() => ({ cub: std("#f2f0ec", 0.5), bins: ["#ff8a3d", "#3ab0e8", "#ffd23a", "#8ae04a", "#ff5a8a", "#7a4cff", "#3ab0e8", "#ff8a3d"].map((c) => std(c, 0.85)), cup: metal("#d8b04a", 0.3), fig: std("#3ad6c2", 0.6), fig2: std("#ff5a8a", 0.6), plush: std("#b8a0e8", 0.9), lampB: std("#f4f2ee", 0.5), shade: new THREE.MeshStandardMaterial({ color: "#ffe9b8", emissive: "#ffd48a", emissiveIntensity: 0.7, roughness: 0.8 }), pot: std("#d8724a", 0.7), leaf: std("#4a8a4a", 0.8) }), []);
-  const zw = Z1 - 0.004, zc = Z1 - 0.19;
+  const m = useMemo(() => ({ cub: std("#f2f0ec", 0.5), bins: ["#e8935a", "#6aa8d8", "#e6c25a", "#8cbf5a", "#d8708a", "#8a78d8", "#6aa8d8", "#e8935a"].map((c) => std(c, 0.85)), cup: metal("#d8b04a", 0.3), fig: std("#3ad6c2", 0.6), fig2: std("#ff5a8a", 0.6), plush: std("#b8a0e8", 0.9), lampB: std("#f4f2ee", 0.5), shade: new THREE.MeshStandardMaterial({ color: "#ffe9b8", emissive: "#ffd48a", emissiveIntensity: 0.7, roughness: 0.8 }), pot: std("#d8724a", 0.7), leaf: std("#4a8a4a", 0.8) }), []);
+  const zc = Z1 - 0.19;
   return (
     <group>
-      <Poster map={posterRacer()} pos={[0.2, 1.22, zw]} rotY={Math.PI} w={0.44} tilt={-0.02} />
-      <Poster map={posterHoops()} pos={[0.78, 1.18, zw]} rotY={Math.PI} w={0.4} tilt={0.025} />
-      <Poster map={posterSlime()} pos={[-0.35, 1.3, zw]} rotY={Math.PI} w={0.36} tilt={0.01} />
       {/* a long toy cubby: 4 x 2 fabric bins, with a plush, figures, books, a lamp and a plant on top */}
       <group position={[0.95, 0, zc]} rotation-y={Math.PI}>
         <mesh material={m.cub} position-y={0.33} castShadow receiveShadow><boxGeometry args={[1.5, 0.66, 0.34]} /></mesh>
@@ -352,7 +349,7 @@ export type Room26Props = {
   chairOut?: number; chair?: boolean; lamp?: number; light?: number; spill?: number; children?: React.ReactNode;
 };
 /** Alpha's room by DAY (video 05's geometry): sun through the window, LED strip off, the lamp off */
-export const RIG26D = { look: "interior" as const, keyColor: "#fff3e0", sunWorld: [-0.3, 1, -0.5] as V3, keyI: 1.0, fillI: 1.1, sky: "#c4d8f2", ground: "#6a5a4c", target: [0.6, 0.6, -0.4] as V3, shadowSize: 4, background: false, envI: 0.5 };
+export const RIG26D = { look: "interior" as const, keyColor: "#fff3e0", sunWorld: [-0.3, 1, -0.5] as V3, keyI: 1.0, fillI: 1.5, sky: "#c4d8f2", ground: "#6a5a4c", target: [0.6, 0.6, -0.4] as V3, shadowSize: 4, background: false, envI: 0.5 };
 export const Room26: React.FC<Room26Props> = ({ lite = false, rig, rigOverrides, front, ceiling = true, led = 0, laptop = true, screen = "desktop", t = 0, opts, chairOut = 1, chair = true, lamp = 0, light = 0.55, spill = 0.4, children }) => {
   const withRig = rig ?? !lite, withFront = front ?? !lite;
   const c0 = BED26.chairIn, c1 = BED26.chairOut, u = Math.max(0, Math.min(1, chairOut));
@@ -366,8 +363,6 @@ export const Room26: React.FC<Room26Props> = ({ lite = false, rig, rigOverrides,
       <Desk26 lite={lite} />
       <DeskLamp pos={BED26.lamp} on={lamp} light={!lite} />
       <Shelf lite={lite} />
-      <Poster map={posterRacer()} pos={[0.55, 1.92, Z0 + 0.004]} w={0.4} tilt={0.02} />
-      <Poster map={posterHoops()} pos={[1.4, 1.95, Z0 + 0.004]} w={0.4} tilt={-0.025} />
       <Poster map={posterSlime()} pos={[X0 + 0.004, 1.6, -0.75]} rotY={Math.PI / 2} w={0.42} tilt={0.02} />
       {withFront ? <FrontDecor lite={lite} /> : null}
       {chair ? <GamingChair pos={cp} rotY={c0.rotY + (c1.rotY - c0.rotY) * u} /> : null}
