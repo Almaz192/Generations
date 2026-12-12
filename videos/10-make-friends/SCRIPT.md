@@ -1,4 +1,6 @@
-# 10 — «How did every generation make friends?» — сценарий v2 (2026-12-12, ЧЕРНОВИК, ждёт «да»)
+# 10 — «How did every generation make friends?» — сценарий v3 (2026-12-12, ЧЕРНОВИК, ждёт «да»)
+
+v3 (человек): проще и бытовее. Gen Z — подписались → подписался в ответ → начали переписываться. Миллениалы — Facebook через «mutual friends» вместо poke.
 
 v2 (правки человека): миллениалы — через Facebook (вместо Top 8); Gen Z — заменить: Instagram/TikTok, вместе танцевали, коллабы.
 Эпохи сдвинуты под платформы: миллениалы ≈ 2008 (ноутбук), Gen Z ≈ 2020.
@@ -18,10 +20,10 @@ In 1962, a new family moved in across the street. A Boomer kid walked over with 
 That was it. Best friends. They learned each other's names three days later.
 Gen X made friends at the arcade. A quarter on the machine meant: I'm next.
 The kid beat you nine times in a row. You came back the next day. And the next. Friends for life.
-Millennials met at a party. The next morning: a friend request.
-Too shy to write? You poked them. Nobody ever knew what a poke meant.
-Gen Z met in the comments on Instagram. A week later, they were filming a dance together.
-Forty-seven takes. Twelve views. Nine were their moms.
+Millennials got a friend request from a stranger. Twelve mutual friends? Accept.
+They've never met... but every year, they write: Happy birthday!!
+Gen Z got a new follower. They followed back. Then came a meme in the DMs. Then another.
+Two thousand memes later... best friends.
 Gen Alpha's best friend is ShadowWolf. Three hundred hours in the same game. Mom asked: Where does he live?
 He checked. Across the street.
 So he walked over and knocked. The door opened... Grandpa.
@@ -37,15 +39,9 @@ Seventy-six years old. And he said it just like in 1962: Wanna play?
 - ★ A. Аркада: монетка на автомате = «я следующий»; проиграл 9 раз подряд — и приходил каждый день. Друзья на всю жизнь.
 - B. «Whoever sat next to you on the bus on the first day was your best friend. For twelve years. Nobody chose.»
 
-**Миллениалы (Facebook)**
-- ★ A. Познакомились на вечеринке → утром заявка в друзья; стесняешься написать — «poke». Никто так и не понял, что значит poke.
-- B. «They had nine hundred Facebook friends. They talked to four.»
-- C. «A real friend tagged you in two hundred photos from one party. Including the bad ones.»
+**Миллениалы (Facebook, v3)** — заявка от незнакомца, «12 mutual friends» → Accept; так и не встретились, но каждый год пишут «Happy birthday!!».
 
-**Gen Z (Instagram / TikTok)**
-- ★ A. Познакомились в комментариях в Instagram → через неделю снимают танец вместе: 47 дублей, 12 просмотров, 9 — их мамы.
-- B. «They did TikTok duets for a year, from two different states. Then they finally met... and were too shy to dance.»
-- C. Вместе играют в одну игру каждый вечер — не советую: повторяет игру у Alpha в финале.
+**Gen Z (Instagram, v3)** — новый подписчик → подписка в ответ → мем в личку, ещё один… 2000 мемов — лучшие друзья.
 
 **Gen Alpha + финал**
 - ★ A. Лучший друг — ShadowWolf из игры, 300 часов; живёт через улицу; дверь открывает дедушка (тот самый бумер из 1962)
@@ -57,15 +53,15 @@ Seventy-six years old. And he said it just like in 1962: Wanna play?
 ## SEE (основная версия)
 | # | Фраза | Что в кадре |
 |---|---|---|
-| 1 | How did every generation make friends? | Шапка «HOW EVERY GENERATION / MADE FRIENDS». Волна эпох на одной улице пригорода (улица 03): на том же газоне ребёнок каждой эпохи в своей «дружбе» — бумер с мячом, Gen X у игрового автомата/с монеткой, миллениал с ноутбуком, Gen Z снимает танец на телефон, Alpha в гарнитуре с планшетом. У каждого плашка с годами. |
+| 1 | How did every generation make friends? | Шапка «HOW EVERY GENERATION / MADE FRIENDS». Волна эпох на одной улице пригорода (улица 03): на том же газоне ребёнок каждой эпохи в своей «дружбе» — бумер с мячом, Gen X у игрового автомата/с монеткой, миллениал с ноутбуком, Gen Z со смартфоном, Alpha в гарнитуре с планшетом. У каждого плашка с годами. |
 | 2 | new family moved in across the street... Wanna play? | 1962: грузовик переезда, новый мальчик сидит на коробке; наш бумер переходит улицу с мячом, протягивает его. |
 | 3 | Best friends. ...names three days later. | Двое играют на газоне до заката; через три дня: «I'm Tommy» — «Bill» — оба удивлены. |
 | 4 | Gen X... arcade. A quarter on the machine meant: I'm next. | 1986: аркада (новая лёгкая сцена из готовых стен/неона), девочка/мальчик Gen X кладёт монетку на край автомата за спиной играющего. |
 | 5 | beat you nine times... next day. And the next. Friends for life. | Экран «GAME OVER» ×9 (счётчик), смена дней — свет/одежда, они уже вдвоём у одного автомата, смеются. |
-| 6 | Millennials met at a party. The next morning: a friend request. | ≈2008: вечеринка в гостиной (огоньки, кассетник → MP3-колонка), двое смеются; утро — спальня (08), ноутбук, своя синяя соцсеть без логотипа: «Add friend». |
-| 7 | Too shy to write? You poked them. Nobody ever knew what a poke meant. | Курсор зависает над «Write», уходит на «Poke»; у второго на экране «You were poked» — он чешет голову и… покает в ответ. |
-| 8 | Gen Z met in the comments on Instagram. ...filming a dance together. | ≈2020: телефон, своя лента с комментариями, сердечки, «omg same»; через неделю — кухня, телефон на стопке книг, две девочки/мальчик+девочка репетируют танец. |
-| 9 | Forty-seven takes. Twelve views. Nine were their moms. | Счётчик дублей 1→47, усталость, смех; экран: 12 просмотров; монтаж: мама на кухне пересматривает видео снова и снова. |
+| 6 | Millennials got a friend request from a stranger. Twelve mutual friends? Accept. | ≈2008: спальня (08), ноутбук, своя синяя соцсеть без логотипа: заявка с незнакомым фото, строка «12 mutual friends», миллениал пожимает плечами — клик «Accept». |
+| 7 | They've never met... but every year, they write: Happy birthday!! | Календарь листает годы; каждый год тот же экран — «Happy birthday!!» на стене; миллениал взрослеет от кадра к кадру (2009 → 2014 → 2024). |
+| 8 | Gen Z got a new follower. They followed back. Then came a meme in the DMs. | ≈2020: Gen Z на кровати, уведомление «started following you» → «Follow back»; в личке первый мем, ответ «LMAO». |
+| 9 | Then another. Two thousand memes later... best friends. | Мемы летят пачкой, счётчик сообщений растёт; оба смеются каждый у себя — сплит-экран двух комнат. |
 | 10 | Gen Alpha's best friend is ShadowWolf... Where does he live? | 2026, комната Alpha (07/08): гарнитура, блочная игра, аватар-волк рядом; мама в дверях с вопросом. |
 | 11 | He checked. Across the street. | Карта в игре/профиль: «0.1 mi»; Alpha смотрит в окно — дом напротив (тот же, что в 1962). |
 | 12 | walked over and knocked. The door opened... Grandpa. | Alpha переходит ту же улицу, что бумер в 1962; дверь открывает дедушка (бумер основного состава) в гарнитуре. |
@@ -74,8 +70,8 @@ Seventy-six years old. And he said it just like in 1962: Wanna play?
 ## Факты
 - Дети 1950–60-х знакомились на улице/во дворе, без договорённостей родителей.
 - Аркады 80-х: монетка (quarter) на автомате — общепринятое «я следующий».
-- Facebook открыт для всех с 13 лет с сентября 2006; «poke» — функция без объяснённого смысла (Facebook сам его не объяснял).
-- Gen Z: знакомство в комментариях Instagram, совместные танцы и дуэты в TikTok (пик — 2019–2020).
+- Facebook открыт для всех с 13 лет с сентября 2006; «mutual friends» в заявке и напоминания о днях рождения — его стандартные функции.
+- Gen Z: взаимные подписки в Instagram и обмен мемами в личке как способ дружить.
 - Gen Alpha: друзья в онлайн-играх с никами; многие бабушки/дедушки-бумеры играют в видеоигры (это правда, не выдумка).
 - Бренды только голосом; на экранах свои интерфейсы и игра без логотипов.
 
