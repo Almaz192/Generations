@@ -1,3 +1,26 @@
+# 09 — «How did every generation get punished?» — v3: варианты на выбор (2026-12-12, ждёт выбора)
+
+Человек по v2: бумеры — вариант А оставить; мыло (вариант Б) — миллениалам (сказал сначала «на Gen X», затем
+«мыло переходит на миллениалов» — берём последнее); Gen X — новые наказания (варианты); Gen Z — «больше наказания»
+(варианты); Gen Alpha — «мама нажимает кнопку» скучно (варианты). Джойстик в шкафу выпал.
+
+## v3 — неизменное
+- HOOK: How did every generation get punished?
+- BOOMERS (A): Boomers heard the scariest words in the house: Wait till your father gets home. So before six, they
+  mowed the lawn, washed the car, and set the table. Dad saw the shiny car... and asked: What did you break?
+- MILLENNIALS (мыло): Millennials learned a new word at school... and said it at dinner. Mom didn't yell. She just
+  pointed to the bathroom. The cucumber melon soap. They blew bubbles all evening... and never said that word again.
+- FINAL: Every generation swore they'd never punish their kids like that. Then Mom looked up and said: Wait till your
+  father gets home.
+
+## v3 — варианты
+GEN X: X1 дверь снята с петель (занавеска) · X2 счёт 1-900 и отработка газонами · X3 шнур телефона на работу (из v2)
+GEN Z: Z1 потеря стрика · Z2 отобрали всё, неделя с семьёй · Z3 телефон-обманка раскрыт → роутер уезжает с мамой
+ALPHA: A1 мама зашла в их игру с голосовым чатом · A2 бан игры + ИИ-извинение · A3 заказ через умную колонку
+(тексты — в сообщении человеку; после выбора собираю чистовик здесь)
+
+---
+# (ниже — v2)
 # 09 — «How did every generation get punished?» — сценарий v2 (2026-12-12, ЧЕРНОВИК, ждёт «да»)
 
 ## Требования канала (человек, 2026-12-12)
