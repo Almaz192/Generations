@@ -1,5 +1,6 @@
-# 09 — «What happened when every generation said a bad word?» — сценарий v4 (2026-12-12, ждёт «да»)
+# 09 — «What happened when every generation said a bad word?» — сценарий v4 (2026-12-12, УТВЕРЖДЁН: «утверждаю сценарий. Let's go»)
 
+Правки при утверждении: бумеры «What did you do?» (не «say»); Gen Z — «Snapstreak» (не «streak»).
 Человек по v3: «у всех поколений один и тот же косяк, из-за которого их ругают». Косяк — **сказал плохое слово**
 (никогда не звучит: одинаковый «бип» у всех). Только он сводит в одно уже выбранное: бумеры А, мыло у миллениалов,
 стрик у Gen Z, мама в игре у Alpha. Gen X — подслушала по второму телефону → шнур на работу.
@@ -10,10 +11,10 @@ BOOMERS 1946–1964 · GEN X 1965–1980 · MILLENNIALS 1981–1996 · GEN Z 199
 ## Текст диктора
 ```
 What happened when every generation said a bad word?
-Boomers said it in the kitchen. Mom said only: Wait till your father gets home. So by six, they'd mowed the lawn and washed the car. Dad saw the shiny car... and asked: What did you say?
+Boomers said it in the kitchen. Mom said only: Wait till your father gets home. So by six, they'd mowed the lawn and washed the car. Dad saw the shiny car... and asked: What did you do?
 Gen X said it on the phone. Mom was listening on the other line. Two weeks, no phone... and Mom took the cord to work.
 Millennials said it at dinner. Mom didn't yell. She just pointed to the bathroom. The cucumber melon soap. They blew bubbles all evening.
-Gen Z typed it into the family group chat. By accident. Mom took the phone for three days. Worst part? The streak. Four hundred days. Gone.
+Gen Z typed it into the family group chat. By accident. Mom took the phone for three days. Worst part? The Snapstreak. Four hundred days. Gone.
 Gen Alpha said it on voice chat. So Mom joined the game. Mic on. In front of all their friends. And she called them sweetie.
 Every generation swore they'd never punish their kids like that. Then Mom leaned into the mic: Wait till your father gets home.
 ```
